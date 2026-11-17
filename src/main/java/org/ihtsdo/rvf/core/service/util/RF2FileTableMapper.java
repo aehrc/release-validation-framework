@@ -37,6 +37,8 @@ public class RF2FileTableMapper {
 	private static final String CCS_REFSET_FILE_HEADER = "der2_ccsRefset_";
 	private static final String CCI_REFSET_FILE_HEADER = "der2_cciRefset_";
 	private static final String C_REFSET_FILE_HEADER = "der2_cRefset_";
+	private static final String COMPONENT_ANNOTATION_FILE_HEADER = "der2_scsRefset_.*ComponentAnnotationStringValue";
+	private static final String MEMBER_ANNOTATION_FILE_HEADER = "der2_sscsRefset_.*MemberAnnotationStringValue";
 
 	private static final Map<String,String> tableNameMap = new LinkedHashMap<>();
 	private static final String DELTA = ".*Delta.*_*_\\d{8}.txt";
@@ -75,6 +77,8 @@ public class RF2FileTableMapper {
 		tableNameMap.put(CCS_REFSET_FILE_HEADER + DELTA, "ccsrefset_d");
 		tableNameMap.put(CCI_REFSET_FILE_HEADER + DELTA, "ccirefset_d");
 		tableNameMap.put(C_REFSET_FILE_HEADER + DELTA, "crefset_d");
+		tableNameMap.put(COMPONENT_ANNOTATION_FILE_HEADER + DELTA, "componentannotationstringvaluerefset_d");
+		tableNameMap.put(MEMBER_ANNOTATION_FILE_HEADER + DELTA, "memberannotationstringvaluerefset_d");
 
 		//Full
 		tableNameMap.put(CONCEPT_FILE_HEADER + FULL, "concept_f");
@@ -107,6 +111,8 @@ public class RF2FileTableMapper {
 		tableNameMap.put(CCS_REFSET_FILE_HEADER + FULL, "ccsrefset_f");
 		tableNameMap.put(CCI_REFSET_FILE_HEADER + FULL, "ccirefset_f");
 		tableNameMap.put(C_REFSET_FILE_HEADER + FULL, "crefset_f");
+		tableNameMap.put(COMPONENT_ANNOTATION_FILE_HEADER + FULL, "componentannotationstringvaluerefset_f");
+		tableNameMap.put(MEMBER_ANNOTATION_FILE_HEADER + FULL, "memberannotationstringvaluerefset_f");
 
 		//Snapshot
 		tableNameMap.put(CONCEPT_FILE_HEADER + SNAPSHOT, "concept_s");
@@ -139,6 +145,8 @@ public class RF2FileTableMapper {
 		tableNameMap.put(CCS_REFSET_FILE_HEADER + SNAPSHOT, "ccsrefset_s");
 		tableNameMap.put(CCI_REFSET_FILE_HEADER + SNAPSHOT, "ccirefset_s");
 		tableNameMap.put(C_REFSET_FILE_HEADER + SNAPSHOT, "crefset_s");
+		tableNameMap.put(COMPONENT_ANNOTATION_FILE_HEADER + SNAPSHOT, "componentannotationstringvaluerefset_s");
+		tableNameMap.put(MEMBER_ANNOTATION_FILE_HEADER + SNAPSHOT, "memberannotationstringvaluerefset_s");
 	}
 
 	private RF2FileTableMapper () {
