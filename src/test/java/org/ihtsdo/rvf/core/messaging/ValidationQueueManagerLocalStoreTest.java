@@ -8,6 +8,7 @@ import org.ihtsdo.rvf.core.service.config.ValidationJobResourceConfig;
 import org.ihtsdo.rvf.core.service.config.ValidationRunConfig;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.InOrder;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -21,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -161,5 +163,19 @@ class ValidationQueueManagerLocalStoreTest {
 		// decides which worker pool sees the message.
 		assertEquals(true, config.isProspectiveFileInS3(),
 				"the flag still means 'already in the store' and must survive queueing");
+	}
+
+	@Test
+	void theRunChannelIsOnDiskBeforeTheRunIsQueued() throws Exception {
+		// A worker can pick the message up at once. Writing the channel after
+		// sending it would leave a window where the run lists without one, and
+		// a listing filtered by channel would miss it.
+		when(jobStore.doesObjectExist(anyString())).thenReturn(true);
+
+		queueManager.queueValidationRequest(alreadyInStore("builds/int/release.zip").addRunChannel("prod"), new HashMap<>());
+
+		InOrder order = inOrder(reportService, jmsTemplate);
+		order.verify(reportService).writeRunChannel("prod", "loc");
+		order.verify(jmsTemplate).convertAndSend(anyString(), any(Object.class));
 	}
 }

@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 ### Breaking
 - MySQL schema change: the `identifier_*` tables declare their columns in the RF2 Identifier file's order (alternateIdentifier first), because releases are loaded by position. MySQL binary archives (`rvf.release.mysql.binary.storage`) written before this hold the old order; remove them and let RVF repopulate them. Also drop any `rvf_*` MySQL schemas loaded before this version: a release held by schema name is reused as it is, and the merges copy its `identifier_*` rows by position.
 
+### Added
+- Optional `runChannel` parameter on `/run-post` and `/run-post-via-s3`: a caller's label for the stream a run belongs to, such as a daily build or a production release. RVF stores it in `rvf/runChannel.txt` and in the report's `validationConfig`, and gives it no other meaning. There is no default: a run submitted without one has no run channel. Values are letters, digits, `.`, `_` and `-`, starting with a letter or digit, up to 64 characters; anything else is refused with 400. It is unrelated to assertion-pack channels (`rvf.assertion.channels`).
+- `GET /result` returns each run's `runChannel` and accepts `?runChannel=` to list only the runs that carry it. The filter is applied before `limit`. The listing sidecar moves to version 3, so each run's sidecar is rebuilt once from its report on the first listing after upgrade.
+
 ## 9.0.0
 
 ### Breaking

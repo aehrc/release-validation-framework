@@ -68,6 +68,10 @@ public class ValidationQueueManager {
 				Gson gson = new Gson();
 				String configJson = gson.toJson(config);
 				LOGGER.info("Send Jms message to queue for validation config {}", config.toString());
+				// Before the message is sent, so the label is on disk before any
+				// state is: a listing filtered by channel never sees the run
+				// without it.
+				reportService.writeRunChannel(config.getRunChannel(), config.getStorageLocation());
 				updateRvfStateTo(config, State.QUEUED);
 				String queueSuffix = "";
 				if (config.getResponseQueue() != null) {

@@ -105,6 +105,14 @@ public class TestUploadFileController {
 			+ "for a pack a configured channel (rvf.assertion.channels) serves. Repeat the parameter for several "
 			+ "packs. Anything else (a full pack spec, uri=, file:, authHeader) is refused with 400.";
 
+	private static final String RUN_CHANNEL = "runChannel";
+
+	private static final String RUN_CHANNEL_DESCRIPTION = "Optional label for the stream this run belongs to, "
+			+ "for example a daily build or a production release. RVF stores it with the run and gives it no "
+			+ "other meaning; GET /result?runChannel= lists only the runs that carry it. Letters, digits, '.', '_' "
+			+ "and '-', starting with a letter or digit, up to 64 characters; anything else is refused with 400. "
+			+ "Not related to assertion-pack channels (rvf.assertion.channels).";
+
 	private static final String MANIFEST = "manifest";
 
 	private static final String WRITE_SUCCESSES = "writeSuccesses";
@@ -238,6 +246,7 @@ public class TestUploadFileController {
 			@Parameter(description = "Base timestamp of content branch, used for traceability rebase changes summary report.") @RequestParam(required = false) final Long contentBaseTimestamp,
 			@Parameter(description = "Head timestamp of content branch, used for stale state detection.") @RequestParam(required = false) final Long contentHeadTimestamp,
 			@Parameter(description = "Name of the response queue.") @RequestParam(value = RESPONSE_QUEUE, required = false) final String responseQueue,
+			@Parameter(description = RUN_CHANNEL_DESCRIPTION) @RequestParam(value = RUN_CHANNEL, required = false) final String runChannel,
 			@Parameter(description = "User name.") @RequestParam(value = USER_NAME, required = false) final String username,
 			@Parameter(description = "Authentication token.") @RequestParam(value = AUTH_TOKEN, required = false) final String authenticationToken,
 			UriComponentsBuilder uriComponentsBuilder
@@ -245,6 +254,12 @@ public class TestUploadFileController {
 		List<String> invalidPacks = AssertionPackChannels.invalidRunPins(assertionPacks);
 		if (!invalidPacks.isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("failureMessage", AssertionPackChannels.runPinMessage(invalidPacks)));
+		}
+		// An empty value means no channel, so a pipeline can always send the
+		// parameter and leave its variable blank.
+		final String normalised = StringUtils.hasText(runChannel) ? runChannel : null;
+		if (!ValidationRunConfig.isValidRunChannel(normalised)) {
+			return ResponseEntity.badRequest().body(Map.of("failureMessage", invalidRunChannelMessage(normalised)));
 		}
 		ValidationRunConfig vrConfig = new ValidationRunConfig();
 		String urlPrefix = URI.create(uriComponentsBuilder.toUriString()).toURL().toString();
@@ -274,6 +289,7 @@ public class TestUploadFileController {
 				.setContentHeadTimestamp(contentHeadTimestamp)
 				.setContentBaseTimestamp(contentBaseTimestamp)
 				.addResponseQueue(responseQueue)
+				.addRunChannel(normalised)
 				.setUsername(username)
 				.setAuthenticationToken(authenticationToken);
 
@@ -325,12 +341,19 @@ public class TestUploadFileController {
 			@Parameter(description = "Terminology Server content branch path, used for traceability validation.") @RequestParam(value = BRANCH_PATH, required = false) final String branchPath,
 			@Parameter(description = "Refset Descriptor members are being excluded, used for traceability check.") @RequestParam(value = EXCLUDED_REFSET_DESCRIPTOR_MEMBERS, required = false) final String excludedRefsetDescriptorMembers,
 			@Parameter(description = "Name of the response queue.") @RequestParam(value = RESPONSE_QUEUE, required = false) final String responseQueue,
+			@Parameter(description = RUN_CHANNEL_DESCRIPTION) @RequestParam(value = RUN_CHANNEL, required = false) final String runChannel,
 			@Parameter(description = "User name.") @RequestParam(value = USER_NAME, required = false) final String username,
 			@Parameter(description = "Authentication token.") @RequestParam(value = AUTH_TOKEN, required = false) final String authenticationToken,
 			UriComponentsBuilder uriComponentsBuilder) throws IOException {
 		List<String> invalidPacks = AssertionPackChannels.invalidRunPins(assertionPacks);
 		if (!invalidPacks.isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("failureMessage", AssertionPackChannels.runPinMessage(invalidPacks)));
+		}
+		// An empty value means no channel, so a pipeline can always send the
+		// parameter and leave its variable blank.
+		final String normalised = StringUtils.hasText(runChannel) ? runChannel : null;
+		if (!ValidationRunConfig.isValidRunChannel(normalised)) {
+			return ResponseEntity.badRequest().body(Map.of("failureMessage", invalidRunChannelMessage(normalised)));
 		}
 		ValidationRunConfig vrConfig = new ValidationRunConfig();
 		String urlPrefix = URI.create(uriComponentsBuilder.toUriString()).toURL().toString();
@@ -365,6 +388,7 @@ public class TestUploadFileController {
 				.setContentHeadTimestamp(contentHeadTimestamp)
 				.setContentBaseTimestamp(contentBaseTimestamp)
 				.addResponseQueue(responseQueue)
+				.addRunChannel(normalised)
 				.setUsername(username)
 				.setAuthenticationToken(authenticationToken);
 
@@ -385,6 +409,11 @@ public class TestUploadFileController {
 		}
 	}
 		
+	private static String invalidRunChannelMessage(final String runChannel) {
+		return "Invalid runChannel '" + runChannel + "': use letters, digits, '.', '_' and '-', starting with a"
+				+ " letter or digit, up to 64 characters.";
+	}
+
 	private boolean isAssertionGroupsValid(List<String> validationGroups,
 			Map<String, String> responseMap) {
 		// check assertion groups

@@ -43,6 +43,7 @@ public class ValidationReportService {
 	private String resultsFilePath;
 	private String progressFilePath;
 	private String submittedFilePath;
+	private String runChannelFilePath;
 	private String summaryFilePath;
 	private String structureTestReportPath;
 	private String failureArchivePath;
@@ -60,6 +61,7 @@ public class ValidationReportService {
 		resultsFilePath = rvfRoot + "results.json";
 		progressFilePath = rvfRoot + "progress.txt";
 		submittedFilePath = rvfRoot + "submitted.txt";
+		runChannelFilePath = rvfRoot + "runChannel.txt";
 		summaryFilePath = rvfRoot + "summary.json";
 		structureTestReportPath = rvfRoot + "structure_validation.txt";
 		failureArchivePath = rvfRoot + "failures.parquet";
@@ -124,6 +126,29 @@ public class ValidationReportService {
 		}
 	}
 	
+	/**
+	 * Records the channel a run was submitted with, or removes any earlier one.
+	 *
+	 * <p>A file of its own, beside {@code submitted.txt}, for the same reason:
+	 * the listing can read it for a run that has no report yet, and filtering by
+	 * channel then costs one small read per run rather than a report parse.
+	 * Removing it when there is no channel matters because a storage location
+	 * can be reused, and a leftover file would label the new run with the old
+	 * run's channel.
+	 */
+	public void writeRunChannel(final String runChannel, String storageLocation) throws IOException, NoSuchAlgorithmException, DecoderException {
+		String path = storageLocation + runChannelFilePath;
+		if (runChannel != null) {
+			writeToS3(runChannel, path);
+			return;
+		}
+		try {
+			resourceManager.deleteResource(path);
+		} catch (IOException e) {
+			logger.debug("No run channel file to remove for {}: {}", storageLocation, e.toString());
+		}
+	}
+
 	public void writeProgress(final String progress,  String storageLocation) {
 		String filePath = storageLocation + progressFilePath;
 		try {

@@ -113,4 +113,35 @@ class ValidationReportServiceStateTest {
 		assertFalse(Files.exists(submitted("run_c")),
 				"a run that was never queued has no submission time");
 	}
+
+	private Path runChannel(String location) {
+		return store.resolve(location).resolve("rvf").resolve("runChannel.txt");
+	}
+
+	@Test
+	void aRunSubmittedWithAChannelRecordsIt() throws Exception {
+		service.writeRunChannel("prod", "run_e");
+
+		assertEquals("prod", Files.readString(runChannel("run_e")));
+	}
+
+	@Test
+	void reusingALocationWithoutAChannelDropsTheOldRunsChannel() throws Exception {
+		// Storage locations are chosen by the caller and can be reused. If the
+		// earlier run's file survived, the new run would list under a channel
+		// it was never given.
+		service.writeRunChannel("prod", "run_f");
+
+		service.writeRunChannel(null, "run_f");
+
+		assertFalse(Files.exists(runChannel("run_f")));
+	}
+
+	@Test
+	void noRunChannelOnAFreshLocationIsNotAnError() throws Exception {
+		// The common case today: nothing sends a channel yet, and there is no
+		// earlier file to remove.
+		assertDoesNotThrow(() -> service.writeRunChannel(null, "run_g"));
+		assertFalse(Files.exists(runChannel("run_g")));
+	}
 }
