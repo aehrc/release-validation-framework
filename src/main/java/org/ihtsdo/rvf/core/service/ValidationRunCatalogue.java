@@ -191,8 +191,9 @@ public class ValidationRunCatalogue {
 			// submitted before that existed, and for those the caller has only
 			// lastModified - which is the last state change, not the run's age.
 			submitted = readTrimmed(dir.resolve(SUBMITTED));
-			// A finished run carries its channel in the report (and so in the
-			// sidecar); one in flight has no report yet, so read the file.
+			// The file, not the report or sidecar: a reused storage location
+			// still holds the previous run's report until this run writes its
+			// own, and the channel filter reads the file. See readSummary.
 			runChannel = readTrimmed(dir.resolve(RUN_CHANNEL));
 			modified = Math.max(stateModified, lastModified(dir.resolve(PROGRESS)));
 		}
@@ -225,14 +226,17 @@ public class ValidationRunCatalogue {
 			LOGGER.warn("Ignoring unreadable {}: {}", digest, e.toString());
 		}
 
+		// A finished run is about to be summarised from its report. The file is
+		// the fallback for a report that records no channel - one written by an
+		// older worker during a rollout, or a run refused before it had a report -
+		// and it is read once here, because the sidecar written below keeps
+		// the answer.
+		if (runChannel == null) {
+			runChannel = readTrimmed(dir.resolve(RUN_CHANNEL));
+		}
 		Path results = dir.resolve(RESULTS);
 		if (!Files.isRegularFile(results)) {
 			// Queued or running: the state is written before the report exists.
-			// Also a run refused before it ran, which is terminal but reportless,
-			// so its channel can only come from the file.
-			if (runChannel == null) {
-				runChannel = readTrimmed(dir.resolve(RUN_CHANNEL));
-			}
 			return new RunSummary(storageLocation, null, state, runChannel, progress, null, null, null,
 					null, null, null, null, null, submitted, modified);
 		}
@@ -355,8 +359,11 @@ public class ValidationRunCatalogue {
 	private record ParsedSummary(RunSummary summary, int version) {}
 
 	/**
-	 * @param runChannel the run's channel from {@code runChannel.txt}, used only when
-	 *                the file being read does not record one
+	 * @param runChannel the run's channel from {@code runChannel.txt}. For a run in
+	 *                flight it is the answer whatever {@code file} says, because a
+	 *                reused storage location still holds the previous run's report
+	 *                and sidecar. For a finished run it is used only when
+	 *                {@code file} records no channel.
 	 */
 	private ParsedSummary readSummary(Path file, String storageLocation, String state,
 			String runChannel, String progress, String submitted, long modified) throws IOException {
@@ -365,7 +372,7 @@ public class ValidationRunCatalogue {
 			readResultObject(in, f);
 		}
 		RunSummary summary = new RunSummary(storageLocation, f.runId, state,
-				f.runChannel != null ? f.runChannel : runChannel, progress,
+				!isTerminal(state) || f.runChannel == null ? runChannel : f.runChannel, progress,
 				f.testFileName, f.groups, f.assertionPacks, f.totalTestsRun, f.totalFailures,
 				f.totalWarnings, f.startTime, f.endTime, submitted, modified);
 		return new ParsedSummary(summary, f.summaryVersion);
