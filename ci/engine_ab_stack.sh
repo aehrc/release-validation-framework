@@ -37,6 +37,7 @@ CORPUS="${CORPUS:-./snomed-release-validation-assertions/}"
 # assertion sets and call the difference a divergence.
 DUCK_STORE="${DUCK_STORE:-}"
 BASELINES="${BASELINES:-}"
+RUN_CHANNEL="${RUN_CHANNEL:-}"
 # How many failing components each report carries per assertion. The default is
 # a sample, which is enough to compare COUNTS - and counts are not parity: a
 # transpiled regex can match the wrong rows and still match as many. Raise it
@@ -247,5 +248,8 @@ for b in $BASELINES; do ARGS+=(--baseline "$b"); done
 [ -n "$PREVIOUS" ] && ARGS+=(--previous-release "$PREVIOUS")
 [ -n "$DEPENDENCY" ] && ARGS+=(--dependency-release "$DEPENDENCY")
 [ -n "$EFFECTIVE_TIME" ] && ARGS+=(--effective-time "$EFFECTIVE_TIME")
+# Submits both legs with this run channel and fails unless each keeps it. The
+# fixture arm sets it; the nightly leaves it unset.
+[ -n "$RUN_CHANNEL" ] && ARGS+=(--run-channel "$RUN_CHANNEL")
 
 python3 ci/engine_ab.py "${ARGS[@]}"
