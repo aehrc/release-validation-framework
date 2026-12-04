@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.*;
+import java.util.regex.Pattern;
 
 public class ValidationRunConfig implements Serializable {
 
@@ -57,6 +58,15 @@ public class ValidationRunConfig implements Serializable {
 	private String excludedRefsetDescriptorMembers;
 	private List<String> excludedRF2Files;
 	private String responseQueue;
+	/**
+	 * The caller's label for the stream this run belongs to, such as a daily
+	 * build or a production release, or null when the caller gave none.
+	 *
+	 * <p>Unrelated to assertion-pack channels ({@code rvf.assertion.channels}),
+	 * which say where packs are fetched from. This one only labels a run so a
+	 * listing can be filtered by it; RVF gives it no meaning of its own.
+	 */
+	private String runChannel;
 	private Long contentHeadTimestamp;
 
 	private Long contentBaseTimestamp;
@@ -186,6 +196,28 @@ public class ValidationRunConfig implements Serializable {
 		return this;
 	}
 
+	/**
+	 * Letters, digits, dot, underscore and hyphen, starting with a letter or
+	 * digit, up to 64 characters. The value is written to a file in the job
+	 * store and compared byte for byte when listing, so a narrow alphabet keeps
+	 * it free of path separators, whitespace and case-folding surprises.
+	 */
+	public static final Pattern RUN_CHANNEL_PATTERN = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,63}");
+
+	/** True for null (no channel) or a value matching {@link #RUN_CHANNEL_PATTERN}. */
+	public static boolean isValidRunChannel(final String runChannel) {
+		return runChannel == null || RUN_CHANNEL_PATTERN.matcher(runChannel).matches();
+	}
+
+	public String getRunChannel() {
+		return runChannel;
+	}
+
+	public ValidationRunConfig addRunChannel(final String runChannel) {
+		this.runChannel = runChannel;
+		return this;
+	}
+
 	@Override
 	public String toString() {
 		return new StringJoiner(", ", ValidationRunConfig.class.getSimpleName() + "[", "]")
@@ -214,6 +246,7 @@ public class ValidationRunConfig implements Serializable {
 				.add("branchPath='" + branchPath + "'")
 				.add("excludedRefsetDescriptorMembers='" + excludedRefsetDescriptorMembers + "'")
 				.add("responseQueue='" + responseQueue + "'")
+				.add("runChannel='" + runChannel + "'")
 				.add("contentHeadTimestamp=" + contentHeadTimestamp)
 				.add("contentBaseTimestamp=" + contentBaseTimestamp)
 				.add("username='" + username + "'")

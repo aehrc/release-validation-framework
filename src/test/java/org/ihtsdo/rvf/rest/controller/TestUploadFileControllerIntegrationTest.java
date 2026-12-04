@@ -214,4 +214,29 @@ class TestUploadFileControllerIntegrationTest extends IntegrationTest {
 				.andExpect(status().isBadRequest()).andReturn();
 		assertTrue(viaS3.getResponse().getContentAsString().contains("accepts only name@version"));
 	}
+
+	/**
+	 * The channel is written to a file in the job store and compared byte for
+	 * byte, so a value with a path separator or spaces is refused before
+	 * anything is queued, on both endpoints.
+	 */
+	@Test
+	public void aRunChannelOutsideTheAllowedCharactersIsRefused() throws Exception {
+		MvcResult upload = mockMvc.perform(multipart("/run-post")
+						.file(new MockMultipartFile("file", "SnomedCT_test2_INT_20140131.zip", "application/zip",
+								getClass().getResourceAsStream("/SnomedCT_test2_INT_20140131.zip")))
+						.param("runId", "4")
+						.param("storageLocation", "runChannel-refused")
+						.param("runChannel", "../prod"))
+				.andExpect(status().isBadRequest()).andReturn();
+		assertTrue(upload.getResponse().getContentAsString().contains("Invalid runChannel"));
+
+		mockMvc.perform(post("/run-post-via-s3")
+						.param("bucketName", "unused")
+						.param("releaseFileS3Path", "unused.zip")
+						.param("runId", "5")
+						.param("storageLocation", "runChannel-refused")
+						.param("runChannel", "daily build"))
+				.andExpect(status().isBadRequest());
+	}
 }

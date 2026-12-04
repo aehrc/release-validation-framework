@@ -2,6 +2,8 @@ package org.ihtsdo.rvf.core.service;
 
 import org.ihtsdo.otf.resourcemanager.ResourceConfiguration;
 import org.ihtsdo.rvf.core.service.config.ValidationJobResourceConfig;
+import org.ihtsdo.rvf.core.service.config.ValidationRunConfig;
+import org.ihtsdo.rvf.core.service.pojo.ValidationStatusReport;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -193,7 +195,7 @@ class ValidationRunCatalogueTest {
 
 		assertEquals("international", r.assertionPacks().get(0).name());
 		String upgraded = Files.readString(summary);
-		assertTrue(upgraded.contains("\"summaryVersion\":2"), upgraded);
+		assertTrue(upgraded.contains("\"summaryVersion\":3"), upgraded);
 		assertTrue(upgraded.contains("\"version\":\"2026.09.2\""), upgraded);
 	}
 
@@ -406,5 +408,144 @@ class ValidationRunCatalogueTest {
 				java.nio.file.attribute.FileTime.fromMillis(9_000_000_000L));
 
 		assertEquals("running", catalogue().list(50).get(0).storageLocation());
+	}
+
+	private void writeRunChannel(String location, String runChannel) throws IOException {
+		Files.writeString(store.resolve(location).resolve("rvf").resolve("runChannel.txt"), runChannel);
+	}
+
+	/** The service that writes a real run's files, pointed at this store. */
+	private ValidationReportService reportWriter() {
+		ValidationJobResourceConfig config = new ValidationJobResourceConfig();
+		config.setUseCloud(false);
+		config.setLocal(new ResourceConfiguration.Local(relativeStore(store)));
+		ValidationReportService writer = new ValidationReportService();
+		ReflectionTestUtils.setField(writer, "jobResourceConfig", config);
+		writer.init();
+		return writer;
+	}
+
+	private static List<String> locations(List<ValidationRunCatalogue.RunSummary> runs) {
+		return runs.stream().map(ValidationRunCatalogue.RunSummary::storageLocation).toList();
+	}
+
+	@Test
+	void aRunInFlightShowsItsRunChannelBeforeItHasAReport() throws IOException {
+		writeRun("run_live", "RUNNING", null, "loading");
+		writeRunChannel("run_live", "daily");
+
+		ValidationRunCatalogue.RunSummary r = catalogue().list(50).get(0);
+
+		assertEquals("daily", r.runChannel());
+	}
+
+	@Test
+	void aRunWithoutAChannelListsWithNone() throws IOException {
+		// Every run in the store today, and every run from a caller that does
+		// not send one. Listed as before, with no channel rather than a guess.
+		writeRun("run_plain", "COMPLETE", report(5L, "plain.zip", 3, 0));
+
+		ValidationRunCatalogue.RunSummary r = catalogue().list(50).get(0);
+
+		assertNull(r.runChannel());
+		assertEquals(Long.valueOf(5L), r.runId());
+	}
+
+	@Test
+	void theRunChannelOfAFinishedRunComesFromWhatTheServerWrote() throws Exception {
+		// Not a hand-written fixture: the report service writes the files the
+		// way a real run does, and the catalogue reads them back. This is what
+		// catches the channel being dropped between the request and the report.
+		ValidationReportService writer = reportWriter();
+		ValidationRunConfig run = new ValidationRunConfig().addRunId(31L).addStorageLocation("run_prod")
+				.addRunChannel("prod");
+
+		writer.writeRunChannel(run.getRunChannel(), "run_prod");
+		writer.writeState(ValidationReportService.State.QUEUED, "run_prod");
+		writer.writeResults(new ValidationStatusReport(run), ValidationReportService.State.COMPLETE, "run_prod");
+		// The file is gone, so only the report and its sidecar can answer.
+		Files.delete(store.resolve("run_prod").resolve("rvf").resolve("runChannel.txt"));
+
+		ValidationRunCatalogue c = catalogue();
+		assertEquals("prod", c.list(50).get(0).runChannel(), "read from the report");
+		assertEquals("prod", c.list(50).get(0).runChannel(), "read from the sidecar the first listing wrote");
+	}
+
+	@Test
+	void aSidecarFromBeforeRunChannelsIsReplacedSoTheRunChannelShows() throws IOException {
+		// Version 2 sidecars hold no channel. Trusting one would hide the
+		// channel of every run listed before this change, even though each
+		// report records it.
+		writeRun("run_v2", "COMPLETE", report(45L, "v2.zip", 9, 0)
+				.replace("\"runId\": 45,", "\"runId\": 45, \"runChannel\": \"prod\","));
+		Files.writeString(store.resolve("run_v2/rvf/summary.json"), """
+				{"summaryVersion": 2, "validationConfig": {"runId": 45}, "TestResult": {"assertionPacks": []}}
+				""");
+
+		assertEquals("prod", catalogue().list(50).get(0).runChannel());
+	}
+
+	@Test
+	void filteringByRunChannelHappensBeforeTheLimit() throws IOException {
+		// Daily runs outnumber production ones about thirty to one. Filtering
+		// after the limit would return no production run at all whenever the
+		// newest page held only daily ones.
+		writeRun("prod_old", "COMPLETE", report(1L, "p.zip", 1, 0));
+		writeRunChannel("prod_old", "prod");
+		store.resolve("prod_old/rvf/state.txt").toFile().setLastModified(1_000_000L);
+		for (int i = 0; i < 3; i++) {
+			writeRun("daily_" + i, "COMPLETE", report(10L + i, "d.zip", 1, 0));
+			writeRunChannel("daily_" + i, "daily");
+		}
+
+		List<ValidationRunCatalogue.RunSummary> runs = catalogue().list(1, "prod");
+
+		assertEquals(List.of("prod_old"), locations(runs));
+	}
+
+	@Test
+	void aRunChannelFilterMatchesExactlyAndSkipsRunsWithoutOne() throws IOException {
+		writeRun("a", "COMPLETE", report(1L, "a.zip", 1, 0));
+		writeRunChannel("a", "prod");
+		writeRun("b", "COMPLETE", report(2L, "b.zip", 1, 0));
+		writeRunChannel("b", "prod-backtest");
+		writeRun("c", "COMPLETE", report(3L, "c.zip", 1, 0));
+
+		assertEquals(List.of("a"), locations(catalogue().list(50, "prod")));
+		assertEquals(3, catalogue().list(50, null).size(), "no filter lists every run");
+	}
+
+	@Test
+	void aRunQueuedIntoAReusedLocationShowsItsOwnRunChannel() throws Exception {
+		// The previous run's report and sidecar stay until the new run writes
+		// its own report. The row must agree with the filter, which reads the
+		// file, rather than show the old run's channel.
+		ValidationReportService writer = reportWriter();
+		ValidationRunConfig old = new ValidationRunConfig().addRunId(1L).addStorageLocation("reused")
+				.addRunChannel("daily");
+		writer.writeRunChannel("daily", "reused");
+		writer.writeState(ValidationReportService.State.QUEUED, "reused");
+		writer.writeResults(new ValidationStatusReport(old), ValidationReportService.State.COMPLETE, "reused");
+		ValidationRunCatalogue c = catalogue();
+		assertEquals("daily", c.list(50).get(0).runChannel(), "the first listing writes the sidecar");
+
+		writer.writeRunChannel("prod", "reused");
+		writer.writeState(ValidationReportService.State.QUEUED, "reused");
+
+		assertEquals("prod", c.list(50).get(0).runChannel());
+		assertEquals(List.of("reused"), locations(c.list(50, "prod")));
+	}
+
+	@Test
+	void aFinishedRunWhoseReportHasNoRunChannelTakesItFromTheFile() throws IOException {
+		// A report written by an older worker during a rollout records no
+		// channel, though the API wrote the file at submission.
+		writeRun("rollout", "COMPLETE", report(7L, "r.zip", 2, 0));
+		writeRunChannel("rollout", "daily");
+		ValidationRunCatalogue c = catalogue();
+
+		assertEquals("daily", c.list(50).get(0).runChannel());
+		Files.delete(store.resolve("rollout/rvf/runChannel.txt"));
+		assertEquals("daily", c.list(50).get(0).runChannel(), "kept in the sidecar the first listing wrote");
 	}
 }

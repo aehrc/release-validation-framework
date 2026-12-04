@@ -79,6 +79,8 @@ def submit(base: str, run_id: int, storage: str, args) -> None:
         fields.append(("dependencyRelease", args.dependency_release))
     if args.effective_time:
         fields.append(("effectiveTime", args.effective_time))
+    if args.run_channel:
+        fields.append(("runChannel", args.run_channel))
 
     body = urllib.parse.urlencode(fields).encode()
     request = urllib.request.Request(
@@ -113,6 +115,35 @@ def poll(base: str, run_id: int, storage: str, timeout: int, label: str) -> dict
     raise SystemExit(f"{label}: still {last} after {timeout}s")
 
 
+def listed_locations(base: str, run_channel: str) -> set[str]:
+    """The storage locations ``GET /result?runChannel=`` lists for one run channel."""
+    query = urllib.parse.urlencode({"runChannel": run_channel, "limit": 1000})
+    request = urllib.request.Request(f"{base}/result?{query}", headers=AUTH)
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return {run.get("storageLocation") for run in json.loads(response.read())}
+
+
+def run_channel_problems(base: str, storage: str, report: dict, run_channel: str) -> list[str]:
+    """What is wrong with how this leg kept the run's run channel; empty when nothing is.
+
+    The release server tells daily runs from prod runs by this label, read from
+    the report's validationConfig and from the run listing. Checked on every
+    push so that a change which stops RVF keeping it fails here, not on the
+    first nightly that cannot be told apart.
+    """
+    problems = []
+    config = (report.get("rvfValidationResult") or {}).get("validationConfig") or {}
+    if config.get("runChannel") != run_channel:
+        problems.append(f"report validationConfig.runChannel is {config.get('runChannel')!r}, "
+                        f"expected {run_channel!r}")
+    if storage not in listed_locations(base, run_channel):
+        problems.append(f"GET /result?runChannel={run_channel} does not list {storage}")
+    # A filter that ignored its argument would pass the check above.
+    if storage in listed_locations(base, f"not-{run_channel}"):
+        problems.append(f"GET /result?runChannel=not-{run_channel} lists {storage}")
+    return problems
+
+
 def summarise(label: str, report: dict) -> None:
     result = (report.get("rvfValidationResult") or {}).get("TestResult") or {}
     print(f"  {label:8} status={report.get('status')} "
@@ -144,6 +175,8 @@ def main() -> int:
     ap.add_argument("--failure-export-max", type=int, default=10)
     ap.add_argument("--run-id", type=int, help="defaults to the current epoch millis")
     ap.add_argument("--storage-prefix", default="engine-ab")
+    ap.add_argument("--run-channel",
+                    help="submit both legs with this runChannel and fail unless each keeps it")
     ap.add_argument("--timeout", type=int, default=5400,
                     help="per-leg wait; the MySQL leg loads whole editions and is slow")
     ap.add_argument("--submit-timeout", type=int, default=300)
@@ -186,6 +219,18 @@ def main() -> int:
         if report.get("status") != "COMPLETE":
             print(f"\n{label} did not complete: {json.dumps(report.get('failureMessages'))[:400]}")
             return 1
+
+    if args.run_channel:
+        # A reused MySQL report came from an earlier run, so only legs run now are checked.
+        legs = [("duckdb", args.duck_url, f"{args.storage_prefix}-duck", duck_report)]
+        if not args.skip_mysql:
+            legs.insert(0, ("mysql", args.mysql_url, f"{args.storage_prefix}-mysql", mysql_report))
+        problems = [f"{label}: {problem}" for label, base, storage, report in legs
+                    for problem in run_channel_problems(base, storage, report, args.run_channel)]
+        if problems:
+            print("\nrun channel not kept:\n  " + "\n  ".join(problems))
+            return 1
+        print(f"\nrun channel {args.run_channel!r} kept by: {', '.join(label for label, *_ in legs)}")
 
     print("\n--- gate ---", flush=True)
     # Every baseline given, in order. An arm running two corpora is judged by

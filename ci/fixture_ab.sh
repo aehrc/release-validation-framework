@@ -112,7 +112,9 @@ rm -f "store/binaryArchives/$PREVIOUS.zip"
 # which is a defect in an engine rather than a fact about a release, so it
 # applies to any package with an Identifier file including this one. The AU
 # baseline is deliberately NOT loaded: those causes are about real editions.
-HEAP="${HEAP:-3g}" BASELINES="${BASELINES:-ci/known-engine-divergences.json ci/known-fixture-divergences.json}" \
+# RUN_CHANNEL: every push also proves RVF keeps a submitted run channel, which
+# the release server relies on to tell daily runs from prod runs.
+HEAP="${HEAP:-3g}" RUN_CHANNEL="${RUN_CHANNEL:-ci-fixture}" BASELINES="${BASELINES:-ci/known-engine-divergences.json ci/known-fixture-divergences.json}" \
   exec ci/engine_ab_stack.sh \
   --release "releases/$PROSPECTIVE.zip" \
   --previous "$PREVIOUS.zip" \

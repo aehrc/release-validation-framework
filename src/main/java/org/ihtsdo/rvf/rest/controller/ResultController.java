@@ -45,8 +45,12 @@ public class ResultController {
 					+ "The report itself is not included: fetch it from /result/{runId}.")
 	public ResponseEntity<List<ValidationRunCatalogue.RunSummary>> listResults(
 			@Parameter(description = "How many runs to return, newest first. Defaults to 50.")
-			@RequestParam(value = "limit", required = false, defaultValue = "50") final int limit) {
-		return ResponseEntity.ok(runCatalogue.list(Math.clamp(limit, 1, 500)));
+			@RequestParam(value = "limit", required = false, defaultValue = "50") final int limit,
+			@Parameter(description = "Only runs submitted with this run channel. Applied before the limit, so up to "
+					+ "'limit' runs of that channel are returned. Runs submitted without a run channel match none.")
+			@RequestParam(value = "runChannel", required = false) final String runChannel) {
+		String filter = runChannel == null || runChannel.isBlank() ? null : runChannel;
+		return ResponseEntity.ok(runCatalogue.list(Math.clamp(limit, 1, 500), filter));
 	}
 
 	@RequestMapping(value = "{runId}", method = RequestMethod.GET)

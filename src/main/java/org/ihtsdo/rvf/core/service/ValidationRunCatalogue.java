@@ -48,8 +48,10 @@ public class ValidationRunCatalogue {
 	private static final String RESULTS = "rvf/results.json";
 	private static final String PROGRESS = "rvf/progress.txt";
 	private static final String SUBMITTED = "rvf/submitted.txt";
+	private static final String RUN_CHANNEL = "rvf/runChannel.txt";
 	private static final String SUMMARY = "rvf/summary.json";
-	private static final int SUMMARY_VERSION = 2;
+	/** 2 added assertion-pack identity; 3 added the channel. */
+	private static final int SUMMARY_VERSION = 3;
 
 	@Autowired
 	private ValidationJobResourceConfig jobResourceConfig;
@@ -65,6 +67,8 @@ public class ValidationRunCatalogue {
 			String storageLocation,
 			Long runId,
 			String state,
+			/** The channel the run was submitted with, or null when it gave none or predates channels. */
+			String runChannel,
 			/** The most recent line of progress.txt: what the run is doing now. */
 			String progress,
 			String testFileName,
@@ -87,6 +91,22 @@ public class ValidationRunCatalogue {
 	 *              are opened.
 	 */
 	public List<RunSummary> list(int limit) {
+		return list(limit, null);
+	}
+
+	/**
+	 * The most recently written runs submitted with {@code runChannel}, newest first.
+	 *
+	 * <p>The filter is applied before the limit, so asking for 50 runs of one
+	 * channel returns up to 50 of that channel however many other runs are newer.
+	 * It reads each run's {@code runChannel.txt} - one small read per run, newest
+	 * first, until the limit is filled - rather than its summary, so a run with
+	 * no report yet is matched as well. Runs submitted without a channel, and
+	 * runs from before channels existed, match no channel.
+	 *
+	 * @param runChannel the channel to keep, or null for every run
+	 */
+	public List<RunSummary> list(int limit, String runChannel) {
 		if (jobResourceConfig.isUseCloud()) {
 			// The cloud path would need a prefix listing through ResourceManager,
 			// which has no such call. Saying so beats returning an empty list
@@ -138,6 +158,9 @@ public class ValidationRunCatalogue {
 			if (out.size() >= limit) {
 				break;
 			}
+			if (runChannel != null && !runChannel.equals(readTrimmed(dir.resolve(RUN_CHANNEL)))) {
+				continue;
+			}
 			out.add(summarise(dir, stateModified.getOrDefault(dir, 0L)));
 		}
 		return out;
@@ -158,6 +181,7 @@ public class ValidationRunCatalogue {
 		// round trip per run whether anything displays it or not.
 		String progress = null;
 		String submitted = null;
+		String runChannel = null;
 		long modified = stateModified;
 		if (!isTerminal(state)) {
 			// The last line, not the first: RVF appends a line per phase, so the
@@ -167,6 +191,10 @@ public class ValidationRunCatalogue {
 			// submitted before that existed, and for those the caller has only
 			// lastModified - which is the last state change, not the run's age.
 			submitted = readTrimmed(dir.resolve(SUBMITTED));
+			// The file, not the report or sidecar: a reused storage location
+			// still holds the previous run's report until this run writes its
+			// own, and the channel filter reads the file. See readSummary.
+			runChannel = readTrimmed(dir.resolve(RUN_CHANNEL));
 			modified = Math.max(stateModified, lastModified(dir.resolve(PROGRESS)));
 		}
 
@@ -179,14 +207,15 @@ public class ValidationRunCatalogue {
 			// Read it rather than asking whether it exists first: absence is an
 			// exception either way, and probing would double the round trips on
 			// the path this exists to make cheap.
-			ParsedSummary cached = readSummary(digest, storageLocation, state, progress,
+			ParsedSummary cached = readSummary(digest, storageLocation, state, runChannel, progress,
 					submitted, modified);
 			if (cached.version() == SUMMARY_VERSION) {
 				return cached.summary();
 			}
-			// Version 1 predates assertion-pack identity. Re-read the report once,
-			// then replace it with a v2 sidecar; otherwise every existing run would
-			// keep saying nothing even though its report records the answer.
+			// An older sidecar lacks a field this version shows (pack identity in
+			// v2, the channel in v3). Re-read the report once and replace it;
+			// otherwise every existing run would keep saying nothing even though
+			// its report records the answer.
 			LOGGER.trace("Ignoring stale listing sidecar for {}", storageLocation);
 		} catch (NoSuchFileException e) {
 			// Never listed before, or invalidated by a rewritten report.
@@ -197,20 +226,28 @@ public class ValidationRunCatalogue {
 			LOGGER.warn("Ignoring unreadable {}: {}", digest, e.toString());
 		}
 
+		// A finished run is about to be summarised from its report. The file is
+		// the fallback for a report that records no channel - one written by an
+		// older worker during a rollout, or a run refused before it had a report -
+		// and it is read once here, because the sidecar written below keeps
+		// the answer.
+		if (runChannel == null) {
+			runChannel = readTrimmed(dir.resolve(RUN_CHANNEL));
+		}
 		Path results = dir.resolve(RESULTS);
 		if (!Files.isRegularFile(results)) {
 			// Queued or running: the state is written before the report exists.
-			return new RunSummary(storageLocation, null, state, progress, null, null, null,
+			return new RunSummary(storageLocation, null, state, runChannel, progress, null, null, null,
 					null, null, null, null, null, submitted, modified);
 		}
 		try {
-			RunSummary summary = readSummary(results, storageLocation, state, progress,
+			RunSummary summary = readSummary(results, storageLocation, state, runChannel, progress,
 					submitted, modified).summary();
 			cache(digest, summary);
 			return summary;
 		} catch (IOException | RuntimeException e) {
 			LOGGER.warn("Could not summarise {}: {}", results, e.toString());
-			return new RunSummary(storageLocation, null, state, progress, null, null, null,
+			return new RunSummary(storageLocation, null, state, runChannel, progress, null, null, null,
 					null, null, null, null, null, submitted, modified);
 		}
 	}
@@ -235,6 +272,9 @@ public class ValidationRunCatalogue {
 		}
 		if (s.testFileName() != null) {
 			config.put("testFileName", s.testFileName());
+		}
+		if (s.runChannel() != null) {
+			config.put("runChannel", s.runChannel());
 		}
 		if (s.groups() != null) {
 			// The parser joins this array with ", " and the record holds the
@@ -297,6 +337,7 @@ public class ValidationRunCatalogue {
 		Long runId;
 		String testFileName;
 		String groups;
+		String runChannel;
 		List<AssertionPackSummary> assertionPacks;
 		Integer totalTestsRun;
 		Integer totalFailures;
@@ -317,13 +358,21 @@ public class ValidationRunCatalogue {
 	 */
 	private record ParsedSummary(RunSummary summary, int version) {}
 
+	/**
+	 * @param runChannel the run's channel from {@code runChannel.txt}. For a run in
+	 *                flight it is the answer whatever {@code file} says, because a
+	 *                reused storage location still holds the previous run's report
+	 *                and sidecar. For a finished run it is used only when
+	 *                {@code file} records no channel.
+	 */
 	private ParsedSummary readSummary(Path file, String storageLocation, String state,
-			String progress, String submitted, long modified) throws IOException {
+			String runChannel, String progress, String submitted, long modified) throws IOException {
 		Fields f = new Fields();
 		try (JsonReader in = new JsonReader(Files.newBufferedReader(file, StandardCharsets.UTF_8))) {
 			readResultObject(in, f);
 		}
-		RunSummary summary = new RunSummary(storageLocation, f.runId, state, progress,
+		RunSummary summary = new RunSummary(storageLocation, f.runId, state,
+				!isTerminal(state) || f.runChannel == null ? runChannel : f.runChannel, progress,
 				f.testFileName, f.groups, f.assertionPacks, f.totalTestsRun, f.totalFailures,
 				f.totalWarnings, f.startTime, f.endTime, submitted, modified);
 		return new ParsedSummary(summary, f.summaryVersion);
@@ -357,6 +406,7 @@ public class ValidationRunCatalogue {
 							case "runId" -> f.runId = in.nextLong();
 							case "testFileName" -> f.testFileName = nextStringOrNull(in);
 							case "groupsList" -> f.groups = String.join(", ", readStringArray(in));
+							case "runChannel" -> f.runChannel = nextStringOrNull(in);
 							default -> in.skipValue();
 						}
 					}
