@@ -422,3 +422,25 @@ td.num, th.num { text-align: right; }
 
 /* A date that wraps mid-value reads as two dates. */
 .nowrap { white-space: nowrap; }
+
+/* Run channels. A solid badge per channel; --chan-h is set per element. White
+   on these fills stays above 4.5:1, in both themes, because the fill does not
+   follow the theme. */
+.chan {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  background: hsl(var(--chan-h) 55% 38%); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  white-space: nowrap; vertical-align: middle;
+}
+.chan.big { font-size: 14px; padding: 4px 14px; }
+.chan-banner {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  padding: 10px 14px; border-radius: 10px;
+  border: 1px solid hsl(var(--chan-h) 45% 70%); border-left: 6px solid hsl(var(--chan-h) 55% 38%);
+  background: hsl(var(--chan-h) 60% 96%); color: #1b1f24;
+}
+.chan-banner.none { border-color: var(--line, #d0d7de); border-left-color: var(--line, #d0d7de); background: transparent; color: inherit; opacity: .8; }
+@media (prefers-color-scheme: dark) {
+  .chan-banner:not(.none) { background: hsl(var(--chan-h) 35% 16%); border-color: hsl(var(--chan-h) 35% 35%); color: #e6edf3; }
+}
+.filters #runChannelFilter { width: auto; flex: 0 0 auto; font: inherit; }

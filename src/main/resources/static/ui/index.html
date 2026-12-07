@@ -124,6 +124,16 @@
             <small>The folder the report is written to.</small>
           </label>
         </div>
+        <div class="row">
+          <label class="field">
+            <span>Run channel <span class="dim">(optional)</span></span>
+            <input type="text" id="runChannel" list="runChannelOptions" autocomplete="off"
+                   pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,63}" maxlength="64"
+                   title="Letters, digits, dot, underscore and hyphen, starting with a letter or digit, up to 64 characters">
+            <datalist id="runChannelOptions"></datalist>
+            <small>Labels the stream this run belongs to, such as a daily build or a production release, so the run list can be filtered by it. Leave blank for none.</small>
+          </label>
+        </div>
       </fieldset>
     </div>
 
@@ -156,6 +166,7 @@
     <div class="filters">
       <input type="text" id="runFilter" placeholder="Filter by package, group or storage&hellip;">
       <label class="check" style="margin:0"><input type="checkbox" id="onlyFailures"> <span>Only runs with failures</span></label>
+      <select id="runChannelFilter" aria-label="Run channel" hidden></select>
     </div>
     <div id="runList"><p class="muted">loading&hellip;</p></div>
   </div>
