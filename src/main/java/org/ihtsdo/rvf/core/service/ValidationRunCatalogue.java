@@ -24,6 +24,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.Semaphore;
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 /**
@@ -53,8 +60,35 @@ public class ValidationRunCatalogue {
 	/** 2 added assertion-pack identity; 3 added the channel. */
 	private static final int SUMMARY_VERSION = 3;
 
+	/**
+	 * How many files are read at once. Every read is a network round trip on
+	 * the deployed store (blobfuse, caches off, about 16ms each), so a listing of
+	 * 97 runs measured 3.8s when read one after another. A bounded burst is
+	 * answered far faster than a sequence, and far better than a flood.
+	 */
+	private static final int READ_CONCURRENCY = 16;
+
 	@Autowired
 	private ValidationJobResourceConfig jobResourceConfig;
+
+	/**
+	 * What the state file looked like when it was read. The size is there as
+	 * well as the time because two writes inside one timestamp tick leave the
+	 * time unchanged, and COMPLETE is longer than the QUEUED a re-run writes.
+	 */
+	private record Stamp(long modified, long size) {}
+
+	/** A finished run's row, and the state file it was read from. */
+	private record Remembered(Stamp stamp, RunSummary summary) {}
+
+	/**
+	 * Rows of finished runs, by storage location. A finished run cannot change
+	 * without its state file being rewritten - a re-run into the same location
+	 * moves it through QUEUED and RUNNING, and every report write is followed by
+	 * a state write - so a row is reused only while that file is unchanged. Entries for runs no longer in the store are dropped on
+	 * every listing, so retention bounds this as it bounds the store.
+	 */
+	private final Map<String, Remembered> finished = new ConcurrentHashMap<>();
 
 	/**
 	 * One row of the list. Any field except the storage location may be absent:
@@ -127,43 +161,97 @@ public class ValidationRunCatalogue {
 		// on the same file. Reading the attributes once answers all three, and a
 		// directory with no state.txt is not a run, which is how the uploaded
 		// releases in files_to_validate are excluded.
-		Map<Path, Long> stateModified = new LinkedHashMap<>();
+		List<Path> dirs;
 		try (Stream<Path> entries = Files.list(root)) {
-			for (Path dir : (Iterable<Path>) entries::iterator) {
-				try {
-					BasicFileAttributes attrs = Files.readAttributes(dir.resolve(STATE), BasicFileAttributes.class);
-					if (attrs.isRegularFile()) {
-						stateModified.put(dir, attrs.lastModifiedTime().toMillis());
-					}
-				} catch (IOException e) {
-					// Not a run directory, or gone since the listing. Either way
-					// there is nothing to show for it.
-					LOGGER.trace("Skipping {}: {}", dir, e.toString());
-				}
-			}
+			dirs = entries.toList();
 		} catch (IOException e) {
 			LOGGER.warn("Could not list the job store at {}: {}", root.toAbsolutePath(), e.toString());
 			return List.of();
 		}
+		List<Stamp> stamps = readAll(dirs, ValidationRunCatalogue::stamp);
+		Map<Path, Stamp> stateFiles = new HashMap<>();
+		for (int i = 0; i < dirs.size(); i++) {
+			if (stamps.get(i) != null) {
+				stateFiles.put(dirs.get(i), stamps.get(i));
+			}
+		}
+		finished.keySet().retainAll(stateFiles.keySet().stream()
+				.map(dir -> dir.getFileName().toString()).toList());
 
 		// Newest first, by the state file rather than the directory: the
 		// directory's timestamp does not move when a run finishes, so ordering on
 		// it would sort by when a run STARTED and bury a run that has just
 		// completed beneath older ones.
-		List<Path> runDirs = new ArrayList<>(stateModified.keySet());
-		runDirs.sort(Comparator.comparingLong((Path d) -> stateModified.getOrDefault(d, 0L)).reversed());
+		List<Path> runDirs = new ArrayList<>(stateFiles.keySet());
+		runDirs.sort(Comparator.comparingLong((Path d) -> stateFiles.get(d).modified()).reversed());
 
-		List<RunSummary> out = new ArrayList<>(Math.min(limit, runDirs.size()));
-		for (Path dir : runDirs) {
-			if (out.size() >= limit) {
-				break;
+		if (runChannel != null) {
+			// The filter reads one small file per run, so it is read for every
+			// run at once rather than one by one until the limit fills.
+			List<String> channels = readAll(runDirs, dir -> {
+				RunSummary known = remembered(dir, stateFiles.get(dir));
+				return known != null ? known.runChannel() : readTrimmed(dir.resolve(RUN_CHANNEL));
+			});
+			List<Path> matching = new ArrayList<>();
+			for (int i = 0; i < runDirs.size(); i++) {
+				if (runChannel.equals(channels.get(i))) {
+					matching.add(runDirs.get(i));
+				}
 			}
-			if (runChannel != null && !runChannel.equals(readTrimmed(dir.resolve(RUN_CHANNEL)))) {
-				continue;
-			}
-			out.add(summarise(dir, stateModified.getOrDefault(dir, 0L)));
+			runDirs = matching;
 		}
-		return out;
+		List<Path> page = runDirs.subList(0, Math.min(limit, runDirs.size()));
+		return readAll(page, dir -> summarise(dir, stateFiles.get(dir)));
+	}
+
+	/** The run's state file as it is now, or null when the directory is not a run. */
+	private static Stamp stamp(Path dir) {
+		try {
+			BasicFileAttributes attrs = Files.readAttributes(dir.resolve(STATE), BasicFileAttributes.class);
+			return attrs.isRegularFile() ? new Stamp(attrs.lastModifiedTime().toMillis(), attrs.size()) : null;
+		} catch (IOException e) {
+			// Not a run directory, or gone since the listing. Either way there
+			// is nothing to show for it.
+			LOGGER.trace("Skipping {}: {}", dir, e.toString());
+			return null;
+		}
+	}
+
+	/** The remembered row for a finished run whose state file has not been rewritten since. */
+	private RunSummary remembered(Path dir, Stamp stamp) {
+		Remembered known = finished.get(dir.getFileName().toString());
+		return known != null && known.stamp().equals(stamp) ? known.summary() : null;
+	}
+
+	/**
+	 * Applies {@code read} to every item, at most {@link #READ_CONCURRENCY} at a
+	 * time, and returns the answers in the items' order.
+	 */
+	private static <T, R> List<R> readAll(List<T> items, Function<T, R> read) {
+		Semaphore permits = new Semaphore(READ_CONCURRENCY);
+		try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
+			List<Future<R>> pending = new ArrayList<>(items.size());
+			for (T item : items) {
+				pending.add(pool.submit(() -> {
+					permits.acquire();
+					try {
+						return read.apply(item);
+					} finally {
+						permits.release();
+					}
+				}));
+			}
+			List<R> out = new ArrayList<>(items.size());
+			for (Future<R> f : pending) {
+				out.add(f.get());
+			}
+			return out;
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			throw new IllegalStateException("Interrupted while listing the job store", e);
+		} catch (ExecutionException e) {
+			throw e.getCause() instanceof RuntimeException r ? r : new IllegalStateException(e.getCause());
+		}
 	}
 
 	/** A run whose state can no longer change: nothing about it needs re-reading. */
@@ -171,7 +259,21 @@ public class ValidationRunCatalogue {
 		return "COMPLETE".equals(state) || "FAILED".equals(state);
 	}
 
-	private RunSummary summarise(Path dir, long stateModified) {
+	private RunSummary summarise(Path dir, Stamp stamp) {
+		RunSummary known = remembered(dir, stamp);
+		if (known != null) {
+			return known;
+		}
+		RunSummary summary = readRun(dir, stamp.modified());
+		// Only a row read from a report: one that failed to read may have met a
+		// passing error, and remembering it would keep the error until a re-run.
+		if (isTerminal(summary.state()) && summary.runId() != null) {
+			finished.put(summary.storageLocation(), new Remembered(stamp, summary));
+		}
+		return summary;
+	}
+
+	private RunSummary readRun(Path dir, long stateModified) {
 		String storageLocation = dir.getFileName().toString();
 		String state = readTrimmed(dir.resolve(STATE));
 

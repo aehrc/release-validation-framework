@@ -548,4 +548,53 @@ class ValidationRunCatalogueTest {
 		Files.delete(store.resolve("rollout/rvf/runChannel.txt"));
 		assertEquals("daily", c.list(50).get(0).runChannel(), "kept in the sidecar the first listing wrote");
 	}
+
+	@Test
+	void aFinishedRunIsListedFromMemoryOnceRead() throws IOException {
+		// A finished run cannot change, so a listing that has read it once does
+		// not pay a network round trip for it again. Proved by taking away both
+		// files it could be read from.
+		writeRun("kept", "COMPLETE", report(31L, "kept.zip", 12, 2));
+		ValidationRunCatalogue c = catalogue();
+		c.list(50);
+		Path rvf = store.resolve("kept/rvf");
+		Files.delete(rvf.resolve("summary.json"));
+		Files.writeString(rvf.resolve("results.json"), "{ this is not json");
+
+		ValidationRunCatalogue.RunSummary again = c.list(50).get(0);
+
+		assertEquals(Long.valueOf(31L), again.runId());
+		assertEquals(Integer.valueOf(2), again.totalFailures());
+	}
+
+	@Test
+	void aLocationThatFinishesAgainIsReadAgain() throws IOException {
+		// A re-run into the same location rewrites the state file, and the row
+		// must then come from the new report, not from memory.
+		writeRun("again", "COMPLETE", report(1L, "first.zip", 5, 0));
+		ValidationRunCatalogue c = catalogue();
+		assertEquals(Long.valueOf(1L), c.list(50).get(0).runId());
+
+		writeRun("again", "COMPLETE", report(2L, "second.zip", 5, 3));
+		Files.delete(store.resolve("again/rvf/summary.json"));
+		Files.setLastModifiedTime(store.resolve("again/rvf/state.txt"),
+				java.nio.file.attribute.FileTime.fromMillis(System.currentTimeMillis() + 60_000L));
+
+		ValidationRunCatalogue.RunSummary row = c.list(50).get(0);
+		assertEquals(Long.valueOf(2L), row.runId());
+		assertEquals(Integer.valueOf(3), row.totalFailures());
+	}
+
+	@Test
+	void aRunWhoseReportCouldNotBeReadIsTriedAgain() throws IOException {
+		// The failure may have been a passing one on a network mount, so it is
+		// not remembered.
+		writeRun("flaky", "COMPLETE", "{ not yet json");
+		ValidationRunCatalogue c = catalogue();
+		assertNull(c.list(50).get(0).runId());
+
+		Files.writeString(store.resolve("flaky/rvf/results.json"), report(9L, "f.zip", 4, 1));
+
+		assertEquals(Long.valueOf(9L), c.list(50).get(0).runId());
+	}
 }
