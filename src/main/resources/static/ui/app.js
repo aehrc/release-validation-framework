@@ -254,6 +254,9 @@ $('#runForm').addEventListener('submit', async (e) => {
     previousRelease: previous,
     effectiveTime: $('#effectiveTime').value.trim(),
     droolsRulesGroups: $('#enableDrools').checked ? $('#droolsRulesGroups').value.trim() : '',
+    // Sent only when given, like the rest of this map: a run without one has
+    // no run channel, and the server refuses a blank value.
+    runChannel: $('#runChannel').value.trim(),
   };
   for (const [k, v] of Object.entries(optional)) if (v) body.append(k, v);
 
@@ -384,6 +387,66 @@ function packVersions(packs) {
 }
 
 
+/* Run channels: the caller's label for the stream a run belongs to. RVF gives
+ * them no meaning, so the console only shows and filters them. The colours
+ * match the release server's console for the channels the NCTS pipelines send;
+ * any other value gets a stable colour of its own from its name. */
+const RUN_CHANNEL_HUES = { prod: 270, daily: 212, custom: 178 };
+
+function runChannelHue(channel) {
+  if (channel in RUN_CHANNEL_HUES) return RUN_CHANNEL_HUES[channel];
+  let h = 0;
+  for (const c of channel) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return h;
+}
+
+/* `absent` is what to show for a run without one. */
+function channelBadge(channel, big = false, absent = '') {
+  if (!channel) return absent;
+  return `<span class="chan${big ? ' big' : ''}" style="--chan-h:${runChannelHue(channel)}"`
+    + ` title="Run channel: ${esc(channel)}">${esc(channel)}</span>`;
+}
+
+/* The channels present in the list, for the filter and the form's suggestions. */
+function runChannelsInList() {
+  return [...new Set(allRuns.map((r) => r.runChannel).filter(Boolean))].sort();
+}
+
+/* A value RVF never accepts as a run channel, so it cannot clash with a real one. */
+const NO_RUN_CHANNEL = ' none';
+
+/* Whether a run passes the run-channel filter: '' is every run. */
+function matchesRunChannel(run, choice) {
+  if (!choice) return true;
+  return choice === NO_RUN_CHANNEL ? !run.runChannel : run.runChannel === choice;
+}
+
+/* The band at the top of a report. First on the page, because reading a daily
+ * run as a production one, or the reverse, is the mistake this screen most
+ * needs to prevent. */
+function runChannelBanner(channel) {
+  if (!channel) {
+    return '<div class="chan-banner none"><span>No run channel. This run was submitted'
+      + ' without one, or before RVF recorded them.</span></div>';
+  }
+  return `<div class="chan-banner" style="--chan-h:${runChannelHue(channel)}">`
+    + `${channelBadge(channel, true)}<span>Run channel <b>${esc(channel)}</b></span></div>`;
+}
+
+function drawRunChannelChoices() {
+  const channels = runChannelsInList();
+  const select = $('#runChannelFilter');
+  const chosen = select.value;
+  // Offered only once some run has one, so the console looks as it did until
+  // callers send them.
+  select.hidden = channels.length === 0;
+  select.innerHTML = '<option value="">All run channels</option>'
+    + channels.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')
+    + `<option value="${NO_RUN_CHANNEL}">No run channel</option>`;
+  select.value = [...select.options].some((o) => o.value === chosen) ? chosen : '';
+  $('#runChannelOptions').innerHTML = channels.map((c) => `<option value="${esc(c)}"></option>`).join('');
+}
+
 async function loadRuns(opts = {}) {
   loadRuns.done = true;
   const box = $('#runList');
@@ -391,6 +454,7 @@ async function loadRuns(opts = {}) {
   if (!opts.quiet) box.innerHTML = '<p class="muted">loading&hellip;</p>';
   try {
     allRuns = await api('/result?limit=200');
+    drawRunChannelChoices();
     drawRunning();
     drawRuns();
     scheduleRunsRefresh();
@@ -441,6 +505,7 @@ function drawRunning() {
     <div class="job">
       <span class="pulse" aria-hidden="true"></span>
       <span class="jname">${esc(r.testFileName || r.storageLocation)}</span>
+      ${channelBadge(r.runChannel)}
       ${queued}
       <span class="jphase">${esc(r.progress || (r.state === 'RUNNING' ? 'starting' : 'waiting for a worker'))}</span>
       ${age}
@@ -468,13 +533,15 @@ let runsPage = 0;
 function drawRuns() {
   const needle = $('#runFilter').value.trim().toLowerCase();
   const onlyFailures = $('#onlyFailures').checked;
+  const channel = $('#runChannelFilter').value;
 
   const rows = allRuns.filter((r) => {
     if (onlyFailures && !(r.totalFailures > 0)) return false;
+    if (!matchesRunChannel(r, channel)) return false;
     if (!needle) return true;
     const packs = (r.assertionPacks || [])
       .flatMap((pack) => [pack.name, pack.version]);
-    return [r.storageLocation, r.testFileName, r.groups, r.runId, ...packs]
+    return [r.storageLocation, r.testFileName, r.groups, r.runId, r.runChannel, ...packs]
       .some((v) => String(v ?? '').toLowerCase().includes(needle));
   });
 
@@ -493,12 +560,13 @@ function drawRuns() {
   $('#runList').innerHTML = `
     <table class="runs">
       <thead>
-        <tr><th>when</th><th>package</th><th>groups</th><th>assertion packs</th><th>result</th><th>run id</th><th></th></tr>
+        <tr><th>when</th><th>channel</th><th>package</th><th>groups</th><th>assertion packs</th><th>result</th><th>run id</th><th></th></tr>
       </thead>
       <tbody>
         ${page.map((r, i) => `
           <tr data-i="${from + i}"${r.runId ? ' class="openable" tabindex="0" role="button"' : ''}>
             <td>${esc(ago(r.lastModified))}</td>
+            <td>${channelBadge(r.runChannel, false, '<span class="dim">&mdash;</span>')}</td>
             <td>${esc(r.testFileName || r.storageLocation)}</td>
             <td class="dim">${esc(r.groups || '')}</td>
             <td>${packVersions(r.assertionPacks)}</td>
@@ -541,6 +609,7 @@ function drawRunsFromTheTop() {
 $('#refreshRuns').addEventListener('click', loadRuns);
 $('#runFilter').addEventListener('input', drawRunsFromTheTop);
 $('#onlyFailures').addEventListener('change', drawRunsFromTheTop);
+$('#runChannelFilter').addEventListener('change', drawRunsFromTheTop);
 
 /* ------------------------------------------------------------- the polling */
 
@@ -740,8 +809,11 @@ function render(data, runId, storageLocation) {
   const el = $('#report');
 
   const incomplete = test.totalTestsIncomplete || 0;
+  const runChannel = result.validationConfig?.runChannel;
 
   el.innerHTML = `
+    ${runChannelBanner(runChannel)}
+
     <div class="tiles">
       <div class="tile"><div class="n">${num(test.totalTestsRun)}</div><div class="l">assertions run</div></div>
       <div class="tile ${test.totalFailures ? 'bad' : 'ok'}"><div class="n">${num(test.totalFailures)}</div><div class="l">failures</div></div>
@@ -764,6 +836,7 @@ function render(data, runId, storageLocation) {
       <dl class="kv" style="margin-top:14px">
         <dt>run id</dt><dd>${esc(runId)}</dd>
         <dt>storage</dt><dd>${esc(storageLocation)}</dd>
+        <dt>run channel</dt><dd>${channelBadge(runChannel, false, '<span class="muted">none</span>')}</dd>
         <dt>package</dt><dd>${esc(result.validationConfig?.testFileName || '')}</dd>
         <dt>assertions from</dt><dd>${packProvenance(test.assertionPacks)}</dd>
         <dt>started</dt><dd>${esc(result.startTime || '')}</dd>
