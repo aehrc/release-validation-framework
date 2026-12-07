@@ -18,6 +18,7 @@ import org.ihtsdo.rvf.core.service.WhitelistService;
 import org.ihtsdo.rvf.core.service.config.MysqlExecutionConfig;
 import org.ihtsdo.rvf.core.service.config.ValidationRunConfig;
 import org.ihtsdo.rvf.core.service.pojo.ValidationStatusReport;
+import org.ihtsdo.rvf.core.service.util.RF2FileTableMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -286,9 +287,6 @@ public class DuckDbValidationService implements SqlAssertionValidationService {
 	 */
 	public record Shipped(boolean delta, boolean full) {
 
-		private static final Pattern CONCEPT_DELTA = Pattern.compile("x?(sct|rel)2_Concept_[^_]*Delta_.*.txt");
-		private static final Pattern CONCEPT_FULL = Pattern.compile("x?(sct|rel)2_Concept_[^_]*Full_.*.txt");
-
 		/** From the package as acquired, before any file is excluded, as MySQL reads it. */
 		static Shipped in(File zip) throws IOException {
 			try (ZipFile file = new ZipFile(zip)) {
@@ -304,8 +302,9 @@ public class DuckDbValidationService implements SqlAssertionValidationService {
 		}
 
 		private static Shipped of(List<String> fileNames) {
-			return new Shipped(fileNames.stream().anyMatch(n -> CONCEPT_DELTA.matcher(n).matches()),
-					fileNames.stream().anyMatch(n -> CONCEPT_FULL.matcher(n).matches()));
+			return new Shipped(
+					fileNames.stream().anyMatch(n -> RF2FileTableMapper.CONCEPT_DELTA_FILE.matcher(n).matches()),
+					fileNames.stream().anyMatch(n -> RF2FileTableMapper.CONCEPT_FULL_FILE.matcher(n).matches()));
 		}
 	}
 

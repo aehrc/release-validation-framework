@@ -7,6 +7,7 @@ import org.ihtsdo.otf.snomedboot.ReleaseImporter;
 import org.ihtsdo.rvf.core.service.config.MysqlExecutionConfig;
 import org.ihtsdo.rvf.core.service.config.ValidationRunConfig;
 import org.ihtsdo.rvf.core.service.pojo.ValidationStatusReport;
+import org.ihtsdo.rvf.core.service.util.RF2FileTableMapper;
 import org.ihtsdo.rvf.core.service.util.RvfReleaseDbSchemaNameGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -160,7 +161,7 @@ public class ValidationVersionLoader {
 		try (FileInputStream fis = new FileInputStream(localProspectiveFile)){
 			deltaDirectory = new ReleaseImporter().unzipRelease(fis, ReleaseImporter.ImportType.DELTA);
 			try(Stream<Path> pathStream = Files.find(deltaDirectory.toPath(), 50,
-					(path, basicFileAttributes) -> path.toFile().getName().matches("x?(sct|rel)2_Concept_[^_]*Delta_.*.txt"))) {
+					(path, basicFileAttributes) -> RF2FileTableMapper.CONCEPT_DELTA_FILE.matcher(path.toFile().getName()).matches())) {
 				if (pathStream.findFirst().isPresent()) {
 					return true;
 				}
@@ -181,7 +182,7 @@ public class ValidationVersionLoader {
 		try (FileInputStream fis = new FileInputStream(localProspectiveFile)) {
 			fullDirectory = new ReleaseImporter().unzipRelease(fis, ReleaseImporter.ImportType.FULL);
 			try(Stream<Path> pathStream = Files.find(fullDirectory.toPath(), 50,
-					(path, basicFileAttributes) -> path.toFile().getName().matches("x?(sct|rel)2_Concept_[^_]*Full_.*.txt"))) {
+					(path, basicFileAttributes) -> RF2FileTableMapper.CONCEPT_FULL_FILE.matcher(path.toFile().getName()).matches())) {
 				if (pathStream.findFirst().isPresent()) {
 					return true;
 				}

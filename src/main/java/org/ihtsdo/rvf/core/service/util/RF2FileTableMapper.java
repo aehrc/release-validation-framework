@@ -7,36 +7,51 @@ import java.util.regex.Pattern;
 
 public class RF2FileTableMapper {
 
-	private static final String TEXT_DEFINITION_FILE_HEADER = "sct2_TextDefinition_";
-	private static final String STATED_RELATIONSHIP_FILE_HEADER = "sct2_StatedRelationship_";
-	private static final String SIMPLE_FILE_HEADER = "der2_Refset_.*Simple";
-	private static final String SIMPLE_MAP_FILE_HEADER = "der2_sRefset_.*SimpleMap";
-	private static final String INTEGER_SIMPLE_MAP_FILE_HEADER = "der2_iRefset_.*SimpleMap";
-	private static final String RELATIONSHIP_FILE_HEADER = "sct2_Relationship_";
+	/**
+	 * Optional Edition/Extension/Derivative scope tag after the content type, which SNOMED International
+	 * plans to add to RF2 file names from the July 2027 International Edition, e.g.
+	 * {@code sct2_ConceptEdition_Snapshot_INT_20270701.txt}. Optional, so current names match unchanged.
+	 */
+	public static final String SCOPE_TAG = "(?:Edition|Extension|Derivative)?";
+
+	/** A Concept Delta file, including the optional From-To range after "Delta" (Delta20270101-20270701_). */
+	public static final Pattern CONCEPT_DELTA_FILE =
+			Pattern.compile("x?(?:sct|rel)2_Concept" + SCOPE_TAG + "_[^_]*Delta[^_]*_.*\\.txt");
+
+	/** A Concept Full file. */
+	public static final Pattern CONCEPT_FULL_FILE =
+			Pattern.compile("x?(?:sct|rel)2_Concept" + SCOPE_TAG + "_[^_]*Full_.*\\.txt");
+
+	private static final String TEXT_DEFINITION_FILE_HEADER = "sct2_TextDefinition" + SCOPE_TAG + "_";
+	private static final String STATED_RELATIONSHIP_FILE_HEADER = "sct2_StatedRelationship" + SCOPE_TAG + "_";
+	private static final String SIMPLE_FILE_HEADER = "der2_Refset" + SCOPE_TAG + "_.*Simple";
+	private static final String SIMPLE_MAP_FILE_HEADER = "der2_sRefset" + SCOPE_TAG + "_.*SimpleMap";
+	private static final String INTEGER_SIMPLE_MAP_FILE_HEADER = "der2_iRefset" + SCOPE_TAG + "_.*SimpleMap";
+	private static final String RELATIONSHIP_FILE_HEADER = "sct2_Relationship" + SCOPE_TAG + "_";
 	private static final String RELATIONSHIP_CONCRETE_VALUES_FILE_HEADER = "sct2_RelationshipConcreteValues";
-	private static final String LANGUAGE_FILE_HEADER = "der2_cRefset_.*Language";
-	private static final String COMPLEX_MAP_FILE_HEADER = "der2_iissscRefset_.*ComplexMap";
-	private static final String EXTENDED_MAP_FILE_HEADER = "der2_iisssccRefset_.*ExtendedMap";
-	private static final String ATTRIBUTE_VALUE_FILE_HEADER = "der2_cRefset_.*AttributeValue";
-	private static final String ASSOCIATION_REFERENCE_FILE_HEADER = "der2_cRefset_.*Association";
-	private static final String DESCRIPTION_FILE_HEADER = "sct2_Description_";
-	private static final String CONCEPT_FILE_HEADER = "sct2_Concept_";
-	private static final String EXPRESSION_ASSOCIATION_FILE_HEADER = "der2_sscccRefset_.*ExpressionAssociation";
-	private static final String MAP_CORRELATION_ORIGIN_FILE_HEADER = "der2_scccRefset_.*MapCorrelationOrigin";
-	private static final String MODULE_DEPENDENCY_FILE_HEADER = "der2_ssRefset_.*ModuleDependency";
-	private static final String REFSET_DESCRIPTOR_FILE_HEADER = "der2_cciRefset_.*RefsetDescriptor";
-	private static final String OWL_EXPRESSION_FILE_HEADER = "sct2_sRefset_.*OWLExpression";
-	private static final String MRCM_ATTRIBUTE_DOMAIN_FILE_HEADER = "der2_cissccRefset_.*MRCMAttributeDomain";
-	private static final String MRCM_MODULE_SCOPE_FILE_HEADER = "der2_cRefset_.*MRCMModuleScope";
-	private static final String MRCM_ATRRIBUTE_RANGE_FILE_HEADER = "der2_ssccRefset_.*MRCMAttributeRange";
-	private static final String MRCM_DOMAIN_FILE_HEADER = "der2_sssssssRefset_.*MRCMDomain";
-	private static final String DESCRIPTION_TYPE_FILE_HEADER = "der2_ciRefset_.*DescriptionType";
-	private static final String ATTRIBUTE_VALUE_MAP_FILE_HEADER = "der2_csRefset_.*AttributeValueMap";
-	private static final String EXTENDED_ASSOCIATION_FILE_HEADER = "der2_ccRefset_.*ExtendedAssociation";
-	private static final String IDENTIFIER_FILE_HEADER = "sct2_Identifier_";
-	private static final String CCS_REFSET_FILE_HEADER = "der2_ccsRefset_";
-	private static final String CCI_REFSET_FILE_HEADER = "der2_cciRefset_";
-	private static final String C_REFSET_FILE_HEADER = "der2_cRefset_";
+	private static final String LANGUAGE_FILE_HEADER = "der2_cRefset" + SCOPE_TAG + "_.*Language";
+	private static final String COMPLEX_MAP_FILE_HEADER = "der2_iissscRefset" + SCOPE_TAG + "_.*ComplexMap";
+	private static final String EXTENDED_MAP_FILE_HEADER = "der2_iisssccRefset" + SCOPE_TAG + "_.*ExtendedMap";
+	private static final String ATTRIBUTE_VALUE_FILE_HEADER = "der2_cRefset" + SCOPE_TAG + "_.*AttributeValue";
+	private static final String ASSOCIATION_REFERENCE_FILE_HEADER = "der2_cRefset" + SCOPE_TAG + "_.*Association";
+	private static final String DESCRIPTION_FILE_HEADER = "sct2_Description" + SCOPE_TAG + "_";
+	private static final String CONCEPT_FILE_HEADER = "sct2_Concept" + SCOPE_TAG + "_";
+	private static final String EXPRESSION_ASSOCIATION_FILE_HEADER = "der2_sscccRefset" + SCOPE_TAG + "_.*ExpressionAssociation";
+	private static final String MAP_CORRELATION_ORIGIN_FILE_HEADER = "der2_scccRefset" + SCOPE_TAG + "_.*MapCorrelationOrigin";
+	private static final String MODULE_DEPENDENCY_FILE_HEADER = "der2_ssRefset" + SCOPE_TAG + "_.*ModuleDependency";
+	private static final String REFSET_DESCRIPTOR_FILE_HEADER = "der2_cciRefset" + SCOPE_TAG + "_.*RefsetDescriptor";
+	private static final String OWL_EXPRESSION_FILE_HEADER = "sct2_sRefset" + SCOPE_TAG + "_.*OWLExpression";
+	private static final String MRCM_ATTRIBUTE_DOMAIN_FILE_HEADER = "der2_cissccRefset" + SCOPE_TAG + "_.*MRCMAttributeDomain";
+	private static final String MRCM_MODULE_SCOPE_FILE_HEADER = "der2_cRefset" + SCOPE_TAG + "_.*MRCMModuleScope";
+	private static final String MRCM_ATRRIBUTE_RANGE_FILE_HEADER = "der2_ssccRefset" + SCOPE_TAG + "_.*MRCMAttributeRange";
+	private static final String MRCM_DOMAIN_FILE_HEADER = "der2_sssssssRefset" + SCOPE_TAG + "_.*MRCMDomain";
+	private static final String DESCRIPTION_TYPE_FILE_HEADER = "der2_ciRefset" + SCOPE_TAG + "_.*DescriptionType";
+	private static final String ATTRIBUTE_VALUE_MAP_FILE_HEADER = "der2_csRefset" + SCOPE_TAG + "_.*AttributeValueMap";
+	private static final String EXTENDED_ASSOCIATION_FILE_HEADER = "der2_ccRefset" + SCOPE_TAG + "_.*ExtendedAssociation";
+	private static final String IDENTIFIER_FILE_HEADER = "sct2_Identifier" + SCOPE_TAG + "_";
+	private static final String CCS_REFSET_FILE_HEADER = "der2_ccsRefset" + SCOPE_TAG + "_";
+	private static final String CCI_REFSET_FILE_HEADER = "der2_cciRefset" + SCOPE_TAG + "_";
+	private static final String C_REFSET_FILE_HEADER = "der2_cRefset" + SCOPE_TAG + "_";
 
 	private static final Map<String,String> tableNameMap = new LinkedHashMap<>();
 	private static final String DELTA = ".*Delta.*_*_\\d{8}.txt";

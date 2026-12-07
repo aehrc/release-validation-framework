@@ -2,6 +2,7 @@ package org.ihtsdo.rvf.core.service.structure.validation;
 
 import org.ihtsdo.rvf.core.service.structure.listing.ColumnType;
 import org.ihtsdo.rvf.core.service.structure.resource.ResourceProvider;
+import org.ihtsdo.rvf.core.service.util.RF2FileTableMapper;
 import org.ihtsdo.snomed.util.rf2.schema.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -413,6 +414,13 @@ public class ColumnPatternTester {
 		}
 	}
 
+	// The content type may carry the optional scope tag (sct2_ConceptEdition_...), see RF2FileTableMapper.SCOPE_TAG
+	private static final Pattern CORE_CONCEPT = Pattern.compile("_Concept" + RF2FileTableMapper.SCOPE_TAG + "_");
+	private static final Pattern CORE_DESCRIPTION = Pattern.compile("_Description" + RF2FileTableMapper.SCOPE_TAG + "_");
+	private static final Pattern CORE_TEXT_DEFINITION = Pattern.compile("_TextDefinition" + RF2FileTableMapper.SCOPE_TAG + "_");
+	private static final Pattern CORE_RELATIONSHIP = Pattern.compile(
+			"_(?:RelationshipConcreteValues|StatedRelationship|Relationship)" + RF2FileTableMapper.SCOPE_TAG + "_");
+
 	private static Rf2CoreFileKind detectCoreFileKind(String fileName) {
 		if (fileName == null) {
 			return null;
@@ -424,16 +432,16 @@ public class ColumnPatternTester {
 		if (!(n.startsWith("sct2_") || n.startsWith("rel2_"))) {
 			return null;
 		}
-		if (n.contains("_Concept_")) {
+		if (CORE_CONCEPT.matcher(n).find()) {
 			return Rf2CoreFileKind.CONCEPT;
 		}
-		if (n.contains("_Description_")) {
+		if (CORE_DESCRIPTION.matcher(n).find()) {
 			return Rf2CoreFileKind.DESCRIPTION;
 		}
-		if (n.contains("_TextDefinition_")) {
+		if (CORE_TEXT_DEFINITION.matcher(n).find()) {
 			return Rf2CoreFileKind.TEXT_DEFINITION;
 		}
-		if (n.contains("_RelationshipConcreteValues_") || n.contains("_StatedRelationship_") || n.contains("_Relationship_")) {
+		if (CORE_RELATIONSHIP.matcher(n).find()) {
 			return Rf2CoreFileKind.RELATIONSHIP;
 		}
 		return null;

@@ -270,6 +270,28 @@ class DuckMaterialiserTest {
 		}
 	}
 
+	@Test
+	void aFileNamedWithTheScopeTagIsLoadedNotLeftAsAnEmptyPlaceholder(@TempDir Path release) throws Exception {
+		// SNOMED International plans to add an Edition/Extension/Derivative scope tag to every RF2 file
+		// name from the July 2027 International Edition. A name that maps to no table is never loaded,
+		// and the placeholder pass then hands every assertion an empty table, where most "no bad rows"
+		// assertions pass: a release validated against nothing would read as clean.
+		write(release, "Snapshot/Terminology/sct2_ConceptEdition_Snapshot_INT_20270701.txt",
+				"id\teffectiveTime\tactive\tmoduleId\tdefinitionStatusId\n"
+				+ "138875005\t20270701\t1\t900000000000207008\t900000000000074008\n");
+		write(release, "Delta/Terminology/sct2_DescriptionEdition_Delta-en_INT_20270701.txt",
+				DESCRIPTION_HEADER
+				+ "101013\t20270701\t1\t900000000000207008\t138875005\ten\t900000000000003001\tSNOMED CT Concept\t900000000000020002\n");
+
+		try (Connection con = connect()) {
+			DuckMaterialiser.Result r = DuckMaterialiser.materialise(con, release, "prospective", COLUMNS);
+			assertEquals(2, r.tablesLoaded());
+			assertEquals(0, r.placeholders(), "no table should be left empty for a file the package ships");
+			assertEquals(1, count(con, "concept_s"));
+			assertEquals(1, count(con, "description_d"));
+		}
+	}
+
 	private static void write(Path root, String relative, String content) throws Exception {
 		Path p = root.resolve(relative);
 		Files.createDirectories(p.getParent());
