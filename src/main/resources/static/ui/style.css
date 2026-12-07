@@ -306,8 +306,13 @@ table.runs th {
 table.runs td.dim { color: var(--ink-2); font-family: var(--mono); font-size: 12px; }
 /* Break long names between words, never inside them: `overflow-wrap: anywhere`
    split a package name mid-token and a run id mid-number. */
-table.runs td { word-break: normal; overflow-wrap: break-word; }
-table.runs td:first-child, table.runs td:nth-child(5), table.runs td:last-child { white-space: nowrap; }
+table.runs td { word-break: normal; overflow-wrap: break-word; vertical-align: top; }
+/* By class, not by position: a column added in front moves every nth-child. */
+table.runs td.nowrap, table.runs td.result { white-space: nowrap; }
+table.runs td.pkg .pmeta { color: var(--ink-2); font-size: 12px; margin-top: 3px; }
+/* The table scrolls inside the card rather than spilling out of it, if a
+   very long name still needs more room than the card has. */
+#runList { overflow-x: auto; }
 
 /* Only rows that can actually be opened look clickable. A queued run has no
    run id yet, so it is listed but not offered. */

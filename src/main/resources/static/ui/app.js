@@ -447,24 +447,60 @@ function drawRunChannelChoices() {
   $('#runChannelOptions').innerHTML = channels.map((c) => `<option value="${esc(c)}"></option>`).join('');
 }
 
+/* Set while only the newest page is loaded: the filters then cover only it. */
+let olderRunsLoading = false;
+/* A Refresh clicked while the older runs are still loading starts a new load;
+ * the answer to the old one must not then overwrite it. */
+let runsLoad = 0;
+
+function showRuns(runs, partial) {
+  allRuns = runs;
+  olderRunsLoading = partial;
+  drawRunChannelChoices();
+  drawRunning();
+  drawRuns();
+}
+
 async function loadRuns(opts = {}) {
   loadRuns.done = true;
-  const box = $('#runList');
+  const load = ++runsLoad;
+  const current = (runs) => (load === runsLoad ? runs : Promise.reject(new Error('superseded')));
   // A poll must not blank the table it is refreshing.
-  if (!opts.quiet) box.innerHTML = '<p class="muted">loading&hellip;</p>';
+  if (!opts.quiet) $('#runList').innerHTML = '<p class="muted">loading&hellip;</p>';
   try {
-    allRuns = await api('/result?limit=200');
-    drawRunChannelChoices();
-    drawRunning();
-    drawRuns();
+    // The newest page first, so the rows a person came for appear without
+    // waiting for every older run to be read. That includes the start-up
+    // call: opening the tab waits on it. Once rows are loaded, a poll or a
+    // Refresh goes straight to the whole list.
+    if (!allRuns.length) {
+      showRuns(await api(`/result?limit=${RUNS_PER_PAGE}`).then(current), true);
+      if (allRuns.length < RUNS_PER_PAGE) { scheduleRunsRefresh(); return; }
+    }
+    showRuns(await api('/result?limit=200').then(current), false);
     scheduleRunsRefresh();
   } catch (e) {
-    // A server without the listing endpoint answers 404. Say what to do rather
-    // than leave the panel blank.
-    box.innerHTML = /404/.test(e.message)
-      ? '<p class="muted">This server does not support listing runs. Use the run id below.</p>'
-      : `<p class="muted">Could not list runs: ${esc(e.message)}</p>`;
+    if (load === runsLoad) runsLoadFailed(e);
   }
+}
+
+function runsLoadFailed(e) {
+  if (olderRunsLoading) {
+    // The newest page is on screen already; keep it rather than blank it.
+    olderRunsLoading = false;
+    drawRuns();
+    toast(`Could not load older runs: ${e.message}`);
+    return;
+  }
+  // A server without the listing endpoint answers 404. Say what to do rather
+  // than leave the panel blank.
+  $('#runList').innerHTML = /404/.test(e.message)
+    ? '<p class="muted">This server does not support listing runs. Use the run id below.</p>'
+    : `<p class="muted">Could not list runs: ${esc(e.message)}</p>`;
+}
+
+function noRunsMessage() {
+  if (olderRunsLoading) return 'No run matches that filter yet; loading older runs&hellip;';
+  return allRuns.length ? 'No run matches that filter.' : 'No runs on this server yet.';
 }
 
 const IN_FLIGHT = new Set(['QUEUED', 'READY', 'RUNNING']);
@@ -528,6 +564,17 @@ function scheduleRunsRefresh() {
  * see. The in-flight card above is deliberately NOT paged - it is fed by the
  * whole list, so a queued run cannot hide on page three. */
 const RUNS_PER_PAGE = 25;
+
+/* The package name, with the groups and run id beneath it. Release file names
+ * are one long token, so they may break after an underscore and nowhere else;
+ * the groups and run id are secondary and were two columns that pushed the
+ * table past the card. */
+function runPackage(r) {
+  const name = esc(r.testFileName || r.storageLocation).replaceAll('_', '_<wbr>');
+  const meta = [r.groups, r.runId != null ? `run ${r.runId}` : null].filter(Boolean);
+  return `<div class="pname">${name}</div>${
+    meta.length ? `<div class="pmeta">${meta.map(esc).join(' &middot; ')}</div>` : ''}`;
+}
 let runsPage = 0;
 
 function drawRuns() {
@@ -546,7 +593,7 @@ function drawRuns() {
   });
 
   if (!rows.length) {
-    $('#runList').innerHTML = `<p class="empty">${allRuns.length ? 'No run matches that filter.' : 'No runs on this server yet.'}</p>`;
+    $('#runList').innerHTML = `<p class="empty">${noRunsMessage()}</p>`;
     return;
   }
 
@@ -560,23 +607,22 @@ function drawRuns() {
   $('#runList').innerHTML = `
     <table class="runs">
       <thead>
-        <tr><th>when</th><th>channel</th><th>package</th><th>groups</th><th>assertion packs</th><th>result</th><th>run id</th><th></th></tr>
+        <tr><th>when</th><th>channel</th><th>package</th><th>assertion packs</th><th>result</th><th></th></tr>
       </thead>
       <tbody>
         ${page.map((r, i) => `
           <tr data-i="${from + i}"${r.runId ? ' class="openable" tabindex="0" role="button"' : ''}>
-            <td>${esc(ago(r.lastModified))}</td>
+            <td class="nowrap">${esc(ago(r.lastModified))}</td>
             <td>${channelBadge(r.runChannel, false, '<span class="dim">&mdash;</span>')}</td>
-            <td>${esc(r.testFileName || r.storageLocation)}</td>
-            <td class="dim">${esc(r.groups || '')}</td>
+            <td class="pkg">${runPackage(r)}</td>
             <td>${packVersions(r.assertionPacks)}</td>
-            <td>${statePill(r.state, r.totalFailures)}${
-              r.totalTestsRun ? ` <span class="dim">${num(r.totalTestsRun)} assertions</span>` : ''}</td>
-            <td class="dim">${esc(r.runId ?? '')}</td>
-            <td>${r.runId ? '<span class="dim">open &rarr;</span>' : ''}</td>
+            <td class="result">${statePill(r.state, r.totalFailures)}${
+              r.totalTestsRun ? `<div class="dim">${num(r.totalTestsRun)} assertions</div>` : ''}</td>
+            <td class="nowrap">${r.runId ? '<span class="dim">open &rarr;</span>' : ''}</td>
           </tr>`).join('')}
       </tbody>
     </table>
+    ${olderRunsLoading ? '<p class="muted">loading older runs&hellip;</p>' : ''}
     ${pages > 1 ? `
     <div class="pager">
       <button type="button" class="ghost" id="runsPrev"${runsPage === 0 ? ' disabled' : ''}>&larr; Newer</button>
