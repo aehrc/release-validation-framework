@@ -3,6 +3,7 @@ package org.ihtsdo.rvf.rest.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.ihtsdo.rvf.core.service.KeptRelease;
 import org.ihtsdo.rvf.core.service.PreviousReleaseResolver;
 import org.ihtsdo.rvf.core.service.ReleaseCatalogue;
 import org.slf4j.Logger;
@@ -13,6 +14,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.security.Principal;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -73,9 +76,11 @@ public class ReleaseController {
 	public ResponseEntity<?> uploadRelease(
 			@Parameter(description = "The published RF2 zip package") @RequestParam(value = "file") final MultipartFile file,
 			@Parameter(description = "The short product name e.g int for international RF2 release") @PathVariable final String product,
-			@Parameter(description = "The release date in yyyymmdd e.g 20170131") @PathVariable final String version) {
+			@Parameter(description = "The release date in yyyymmdd e.g 20170131") @PathVariable final String version,
+			final Principal principal) {
 		try {
-			String name = releaseCatalogue.store(file, product, version);
+			String name = releaseCatalogue.store(file, product, version,
+					principal == null ? null : principal.getName());
 			logger.info("Kept published release as '{}'", name);
 			return new ResponseEntity<>(name, HttpStatus.OK);
 		} catch (final Exception e) {
@@ -107,5 +112,18 @@ public class ReleaseController {
 					+ "validation request.")
 	public Set<String> getAllKnownReleases() {
 		return releaseCatalogue.names();
+	}
+
+	@GetMapping(value = "", params = "detail=true")
+	@Operation(summary = "Get every release available to validate against, with checksums",
+			description = "The same releases as GET /releases, each with what is known about it: "
+					+ "sha256 and sizeBytes of the stored package, its lastModified time, and keptAt "
+					+ "and keptBy when it was kept through POST /releases. sha256 is null under the "
+					+ "MySQL engine, and briefly under DuckDB for a package that arrived another way "
+					+ "and is still being hashed. keptAt and keptBy are null for a package that was "
+					+ "not kept through POST /releases, or was kept before they were recorded. "
+					+ "Compare sha256 to decide whether a package needs uploading again.")
+	public List<KeptRelease> describeKnownReleases() {
+		return releaseCatalogue.describe();
 	}
 }

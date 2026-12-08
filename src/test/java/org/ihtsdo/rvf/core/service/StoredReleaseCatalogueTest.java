@@ -11,10 +11,15 @@ import org.springframework.mock.web.MockMultipartFile;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
+import java.security.MessageDigest;
+import java.util.HexFormat;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -58,18 +63,20 @@ class StoredReleaseCatalogueTest {
 	private StoredReleaseCatalogue catalogue() {
 		ResourceConfiguration config = new ManualResourceConfiguration(false, false,
 				new ResourceConfiguration.Local(root.toString() + "/"), null);
-		return new StoredReleaseCatalogue(new ResourceManager(config, new DefaultResourceLoader()));
+		return new StoredReleaseCatalogue(new ResourceManager(config, new DefaultResourceLoader()), Runnable::run);
 	}
 
+	private static final byte[] ORIGINAL = "PK\u0003\u0004 rf2".getBytes();
+
 	private MockMultipartFile release(String filename) {
-		return new MockMultipartFile("file", filename, "application/zip", "PK\u0003\u0004 rf2".getBytes());
+		return new MockMultipartFile("file", filename, "application/zip", ORIGINAL);
 	}
 
 	@Test
 	void aKeptReleaseIsReportedUnderTheNameAValidationWillAskFor() throws Exception {
 		StoredReleaseCatalogue catalogue = catalogue();
 
-		String name = catalogue.store(release("SnomedCT_AU_20260731.zip"), "au", "20260731");
+		String name = catalogue.store(release("SnomedCT_AU_20260731.zip"), "au", "20260731", null);
 
 		assertEquals("SnomedCT_AU_20260731.zip", name,
 				"the returned name is what the caller passes back as previousRelease");
@@ -82,7 +89,7 @@ class StoredReleaseCatalogueTest {
 	void productAndVersionDoNotRenameTheStoredPackage() throws Exception {
 		// They are MySQL's schema-naming convention. Honouring them here would
 		// produce a name release storage cannot resolve.
-		String name = catalogue().store(release("SnomedCT_AU_20260731.zip"), "au", "20260731");
+		String name = catalogue().store(release("SnomedCT_AU_20260731.zip"), "au", "20260731", null);
 
 		assertEquals("SnomedCT_AU_20260731.zip", name);
 		assertFalse(name.startsWith("rvf_"), "rvf_{product}_{version} is a schema name, not a filename");
@@ -91,9 +98,9 @@ class StoredReleaseCatalogueTest {
 	@Test
 	void severalKeptReleasesAreListedSortedAndChronological() throws Exception {
 		StoredReleaseCatalogue catalogue = catalogue();
-		catalogue.store(release("SnomedCT_AU_20260731.zip"), "au", "20260731");
-		catalogue.store(release("SnomedCT_AU_20260630.zip"), "au", "20260630");
-		catalogue.store(release("SnomedCT_INT_20260801.zip"), "int", "20260801");
+		catalogue.store(release("SnomedCT_AU_20260731.zip"), "au", "20260731", null);
+		catalogue.store(release("SnomedCT_AU_20260630.zip"), "au", "20260630", null);
+		catalogue.store(release("SnomedCT_INT_20260801.zip"), "int", "20260801", null);
 
 		assertEquals(3, catalogue.names().size());
 		assertEquals("SnomedCT_AU_20260630.zip", catalogue.names().iterator().next(),
@@ -103,7 +110,7 @@ class StoredReleaseCatalogueTest {
 	@Test
 	void onlyZipPackagesAreOffered() throws Exception {
 		StoredReleaseCatalogue catalogue = catalogue();
-		catalogue.store(release("SnomedCT_AU_20260731.zip"), "au", "20260731");
+		catalogue.store(release("SnomedCT_AU_20260731.zip"), "au", "20260731", null);
 		Files.writeString(root.resolve("notes.txt"), "left here by a human");
 		Files.writeString(root.resolve("manifest.xml"), "<manifest/>");
 
@@ -131,7 +138,7 @@ class StoredReleaseCatalogueTest {
 		// Pins the normalisePath() behaviour that made an absolute path silently
 		// wrong. If this ever starts resolving absolutely, deployments that mount
 		// a share and configure it with a leading slash change meaning.
-		catalogue().store(release("SnomedCT_AU_20260731.zip"), "au", "20260731");
+		catalogue().store(release("SnomedCT_AU_20260731.zip"), "au", "20260731", null);
 
 		assertTrue(Files.exists(Path.of("").toAbsolutePath().resolve(root)
 						.resolve("SnomedCT_AU_20260731.zip")),
@@ -143,8 +150,59 @@ class StoredReleaseCatalogueTest {
 		MockMultipartFile nameless = new MockMultipartFile("file", "", "application/zip", "PK".getBytes());
 
 		IOException e = assertThrows(IOException.class,
-				() -> catalogue().store(nameless, "au", "20260731"));
+				() -> catalogue().store(nameless, "au", "20260731", null));
 		assertTrue(e.getMessage().contains("filename"),
 				"the filename IS the name a validation asks for, so its absence is the whole problem");
+	}
+
+	/*
+	 * The two tests below cover packages that did not arrive through store():
+	 * the four already in production, and any copied into the mount by hand.
+	 * The controller test covers packages kept through the API. Hashing runs in
+	 * line here (catalogue() passes Runnable::run), so by the second describe()
+	 * the package has been hashed, whether the first describe() hashed it or
+	 * queued it.
+	 */
+
+	@Test
+	void aPackageCopiedInByHandGetsItsChecksumButNoOrigin() throws Exception {
+		byte[] bytes = "PK\u0003\u0004 copied by hand".getBytes();
+		Files.createDirectories(root);
+		Files.write(root.resolve("SnomedCT_AU_20260831.zip"), bytes);
+		StoredReleaseCatalogue catalogue = catalogue();
+
+		catalogue.describe();
+		KeptRelease hashed = catalogue.describe().get(0);
+
+		assertEquals(sha256(bytes), hashed.sha256());
+		assertEquals(Long.valueOf(bytes.length), hashed.sizeBytes());
+		assertNull(hashed.keptBy(), "nobody kept it through the API, and nobody is guessed");
+		assertNull(hashed.keptAt());
+	}
+
+	@Test
+	void aPackageReplacedByHandIsNotReportedWithTheOldChecksum() throws Exception {
+		StoredReleaseCatalogue catalogue = catalogue();
+		catalogue.store(release("SnomedCT_AU_20260831.zip"), "au", "20260831", "pipeline");
+		Path stored = root.resolve("SnomedCT_AU_20260831.zip");
+		byte[] replacement = "PK\u0003\u0004 different bytes".getBytes();
+		Files.write(stored, replacement);
+		// A later time than the record holds, as any rewrite would leave. Set
+		// explicitly so the test does not depend on the clock moving between writes.
+		Files.setLastModifiedTime(stored,
+				FileTime.fromMillis(Files.getLastModifiedTime(stored).toMillis() + 5_000));
+
+		KeptRelease stale = catalogue.describe().get(0);
+		assertNotEquals(sha256(ORIGINAL), stale.sha256(),
+				"the recorded checksum is of bytes that are no longer there");
+		assertNull(stale.keptBy(), "nor did 'pipeline' keep these bytes");
+
+		KeptRelease rehashed = catalogue.describe().get(0);
+		assertEquals(sha256(replacement), rehashed.sha256());
+		assertNull(rehashed.keptBy());
+	}
+
+	private static String sha256(byte[] bytes) throws Exception {
+		return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
 	}
 }

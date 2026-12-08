@@ -42,7 +42,9 @@ public class MysqlReleaseCatalogue implements ReleaseCatalogue {
 	}
 
 	@Override
-	public String store(MultipartFile file, String product, String version) throws Exception {
+	public String store(MultipartFile file, String product, String version, String keptBy) throws Exception {
+		// A kept release here is a loaded schema, not a stored package, so there
+		// are no bytes to hash and nowhere to record who kept it.
 		releaseDataManager.uploadPublishedReleaseData(file.getInputStream(),
 				file.getOriginalFilename(), product, version, Collections.emptyList());
 		return releaseDataManager.getRVFVersion(product, version);
