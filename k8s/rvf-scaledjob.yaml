@@ -101,6 +101,9 @@ spec:
               - { name: RVF_VALIDATION_JOB_STORAGE_LOCAL_PATH, value: "jobs/" }
               - { name: RVF_RELEASE_STORAGE_LOCAL_PATH, value: "store/previous/" }
               - { name: RVF_RELEASE_STORAGE_USECLOUD, value: "false" }
+              # Hashing unrecorded kept releases is the API's job; a one-shot
+              # job would read every one of them before its own validation.
+              - { name: RVF_RELEASE_BACKFILL_ENABLED, value: "false" }
               # Node-local, per-pod, and thrown away with the pod. Nothing here
               # is worth sharing: it is materialisation scratch.
               - { name: RVF_DUCK_WORK_DIRECTORY, value: "/work" }

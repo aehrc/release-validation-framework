@@ -2,6 +2,7 @@ package org.ihtsdo.rvf.core.service;
 
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -29,6 +30,14 @@ public interface ReleaseCatalogue {
 	 */
 	Set<String> names();
 
+	/**
+	 * Every release in {@link #names()}, with its checksum and origin where this
+	 * engine knows them. The default knows only the names.
+	 */
+	default List<KeptRelease> describe() {
+		return names().stream().map(KeptRelease::nameOnly).toList();
+	}
+
 	/** Whether one particular name is available. */
 	boolean contains(String name);
 
@@ -37,11 +46,13 @@ public interface ReleaseCatalogue {
 	 *
 	 * @param product the short product name, as the MySQL naming convention uses
 	 * @param version the release date, likewise
+	 * @param keptBy  the authenticated user keeping it, recorded where the engine
+	 *                records origin; may be null
 	 * @return the name under which it was kept, which is what to pass as
 	 *         {@code previousRelease}. The two engines answer differently and
 	 *         deliberately: a schema name, or a filename.
 	 */
-	String store(MultipartFile file, String product, String version) throws Exception;
+	String store(MultipartFile file, String product, String version, String keptBy) throws Exception;
 
 	/** Whether {@link #store} does anything on this engine. */
 	default boolean canStore() {

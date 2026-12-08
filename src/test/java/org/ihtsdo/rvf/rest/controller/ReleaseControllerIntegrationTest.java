@@ -16,7 +16,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -58,5 +61,15 @@ class ReleaseControllerIntegrationTest extends IntegrationTest {
 	public void testGetMissingRelease() throws Exception {
 		mockMvc.perform(get("/releases/{version}", "19000131").contentType(APPLICATION_JSON))
 				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	public void theDetailedListNamesLoadedSchemasWithNoChecksum() throws Exception {
+		// Under MySQL a kept release is a loaded schema, so there are no stored
+		// bytes to hash. A caller comparing checksums must see null, not a value.
+		mockMvc.perform(get("/releases").param("detail", "true").accept(APPLICATION_JSON))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[?(@.name == 'rvf_int_20140131')]").exists())
+				.andExpect(jsonPath("$[?(@.name == 'rvf_int_20140131')].sha256").value(contains(nullValue())));
 	}
 }

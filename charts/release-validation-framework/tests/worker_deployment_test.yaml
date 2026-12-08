@@ -79,6 +79,11 @@ tests:
             name: RVF_VALIDATION_JOB_RETENTION_DAYS
             value: "0"
       - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RVF_RELEASE_BACKFILL_ENABLED
+            value: "false"
+      - contains:
           path: spec.template.spec.containers[0].volumeMounts
           content:
             name: work
