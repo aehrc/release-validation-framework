@@ -61,6 +61,16 @@ stages:
           - checkout: self
             fetchDepth: 1
 
+          # The nightly and the azdevops-repo template run this script against
+          # production RVF, so check it before setup: a few seconds, no JDK.
+          - task: Bash@3
+            displayName: 'Selftest the previous-release script'
+            inputs:
+              targetType: 'inline'
+              script: |
+                set -euo pipefail
+                python3 ci/ensure_previous_release_selftest.py
+
           - template: steps-jdk25.yml
 
           - template: steps-pinned-forks.yml
