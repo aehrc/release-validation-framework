@@ -280,6 +280,9 @@ spec:
             # Reaping is the API's job. Every worker doing it would be several
             # processes walking one SMB share to the same end.
             - { name: RVF_VALIDATION_JOB_RETENTION_DAYS, value: "0" }
+            # Hashing unrecorded kept releases is the API's job; the chart sets
+            # the same on its worker. Every worker doing it would re-read each one.
+            - { name: RVF_RELEASE_BACKFILL_ENABLED, value: "false" }
             # Node-local, NOT the share. A run materialises 1.57GB per edition
             # here and spills; it is per-run data nothing else reads.
             - { name: RVF_DUCK_WORK_DIRECTORY, value: "/work" }
