@@ -66,6 +66,11 @@ spec:
               value: {{ .Values.env.releaseStorageUseCloud | quote }}
             - name: RVF_VALIDATION_JOB_RETENTION_DAYS
               value: {{ .Values.worker.retentionDays | quote }}
+            # Hashing kept releases that have no checksum record is the API's
+            # job, like reaping. A worker started for one validation would
+            # otherwise first read every unrecorded release over the mount.
+            - name: RVF_RELEASE_BACKFILL_ENABLED
+              value: "false"
             - name: RVF_DUCK_WORK_DIRECTORY
               value: {{ .Values.worker.duckdb.workDirectory | quote }}
             - name: RVF_DUCK_CACHE_DIRECTORY

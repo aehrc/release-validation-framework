@@ -8,6 +8,7 @@ import org.ihtsdo.rvf.core.service.config.ValidationReleaseStorageConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
@@ -64,7 +65,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * <p>Packages without a valid record are hashed in the background, once, at
  * startup and whenever a listing finds one. Hashing is not done inline in a
  * listing because a package is close to a gigabyte and the store may be a
- * network mount.
+ * network mount. Only the API should hash: every worker shares the same store,
+ * and a worker started for one validation would otherwise read every unrecorded
+ * package first. Workers set {@value #BACKFILL_PROPERTY} to false, as the reaper
+ * is switched off on them with a retention of 0.
  */
 @Service
 @ConditionalOnProperty(name = ExecutionEngine.PROPERTY, havingValue = ExecutionEngine.DUCKDB)
@@ -77,6 +81,9 @@ public class StoredReleaseCatalogue implements ReleaseCatalogue {
 	/** Suffix of the record kept beside each package. Not a {@link #ZIP}, so never listed as a release. */
 	static final String RECORD_SUFFIX = ".kept.json";
 
+	/** Whether this process hashes packages that have no valid record. Default true; workers set false. */
+	static final String BACKFILL_PROPERTY = "rvf.release.backfill.enabled";
+
 	private final ValidationReleaseStorageConfig releaseStorageConfig;
 	private final ResourceLoader cloudResourceLoader;
 	private final ObjectMapper json = new ObjectMapper();
@@ -84,13 +91,16 @@ public class StoredReleaseCatalogue implements ReleaseCatalogue {
 	private final AtomicBoolean backfillQueued = new AtomicBoolean();
 	private final ExecutorService ownExecutor;
 	private final Executor backfillExecutor;
+	private final boolean backfillEnabled;
 	private ResourceManager releaseStore;
 
 	@Autowired
 	public StoredReleaseCatalogue(ValidationReleaseStorageConfig releaseStorageConfig,
-			ResourceLoader cloudResourceLoader) {
+			ResourceLoader cloudResourceLoader,
+			@Value("${" + BACKFILL_PROPERTY + ":true}") boolean backfillEnabled) {
 		this.releaseStorageConfig = releaseStorageConfig;
 		this.cloudResourceLoader = cloudResourceLoader;
+		this.backfillEnabled = backfillEnabled;
 		this.ownExecutor = Executors.newSingleThreadExecutor(runnable -> {
 			Thread thread = new Thread(runnable, "kept-release-hashing");
 			thread.setDaemon(true);
@@ -108,12 +118,13 @@ public class StoredReleaseCatalogue implements ReleaseCatalogue {
 	 * Test seam: a store built directly, without a Spring context, and an
 	 * executor for the background hashing so a test can run it in line.
 	 */
-	StoredReleaseCatalogue(ResourceManager releaseStore, Executor backfillExecutor) {
+	StoredReleaseCatalogue(ResourceManager releaseStore, Executor backfillExecutor, boolean backfillEnabled) {
 		this.releaseStorageConfig = null;
 		this.cloudResourceLoader = null;
 		this.releaseStore = releaseStore;
 		this.ownExecutor = null;
 		this.backfillExecutor = backfillExecutor;
+		this.backfillEnabled = backfillEnabled;
 	}
 
 	@PreDestroy
@@ -195,10 +206,16 @@ public class StoredReleaseCatalogue implements ReleaseCatalogue {
 		try (InputStream in = file.getInputStream()) {
 			hashed = hash(in);
 		}
-		try (InputStream in = file.getInputStream()) {
-			releaseStore.writeResource(filename, in);
-		}
+		// The package and its record are written under one lock. Written apart,
+		// two overlapping uploads of the same name could interleave as zip A,
+		// zip B, record A - and record A would then carry B's last-modified time,
+		// vouching for A's checksum over B's bytes. Uploads are rare, so
+		// serialising them costs nothing. This holds within one process; it does
+		// not across API replicas, and the API runs as one.
 		synchronized (recordLock) {
+			try (InputStream in = file.getInputStream()) {
+				releaseStore.writeResource(filename, in);
+			}
 			writeRecord(filename, new Record(hashed.sha256(), hashed.sizeBytes(),
 					Instant.now().toString(), keptBy, lastModified(filename)));
 		}
@@ -212,7 +229,7 @@ public class StoredReleaseCatalogue implements ReleaseCatalogue {
 
 	/** Queues one background pass over the packages that have no valid record. */
 	void scheduleBackfill() {
-		if (!backfillQueued.compareAndSet(false, true)) {
+		if (!backfillEnabled || !backfillQueued.compareAndSet(false, true)) {
 			return;
 		}
 		try {

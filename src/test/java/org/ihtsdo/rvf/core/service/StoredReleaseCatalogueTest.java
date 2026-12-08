@@ -61,9 +61,14 @@ class StoredReleaseCatalogueTest {
 	}
 
 	private StoredReleaseCatalogue catalogue() {
+		return catalogue(true);
+	}
+
+	private StoredReleaseCatalogue catalogue(boolean backfillEnabled) {
 		ResourceConfiguration config = new ManualResourceConfiguration(false, false,
 				new ResourceConfiguration.Local(root.toString() + "/"), null);
-		return new StoredReleaseCatalogue(new ResourceManager(config, new DefaultResourceLoader()), Runnable::run);
+		return new StoredReleaseCatalogue(new ResourceManager(config, new DefaultResourceLoader()), Runnable::run,
+				backfillEnabled);
 	}
 
 	private static final byte[] ORIGINAL = "PK\u0003\u0004 rf2".getBytes();
@@ -200,6 +205,22 @@ class StoredReleaseCatalogueTest {
 		KeptRelease rehashed = catalogue.describe().get(0);
 		assertEquals(sha256(replacement), rehashed.sha256());
 		assertNull(rehashed.keptBy());
+	}
+
+	@Test
+	void aWorkerWithBackfillOffNeverHashesThePackages() throws Exception {
+		// Workers share the store but serve validations, not listings. One
+		// started for a validation must not first read every unrecorded package.
+		Files.createDirectories(root);
+		Files.write(root.resolve("SnomedCT_AU_20260831.zip"), "PK\u0003\u0004 copied by hand".getBytes());
+		StoredReleaseCatalogue worker = catalogue(false);
+
+		worker.hashUnrecordedPackagesAtStartup();
+		worker.describe();
+
+		assertNull(worker.describe().get(0).sha256());
+		assertFalse(Files.exists(root.resolve("SnomedCT_AU_20260831.zip" + StoredReleaseCatalogue.RECORD_SUFFIX)),
+				"no record is written, so the API still hashes it");
 	}
 
 	private static String sha256(byte[] bytes) throws Exception {
