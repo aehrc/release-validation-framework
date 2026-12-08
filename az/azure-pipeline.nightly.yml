@@ -158,21 +158,19 @@ parameters:
     displayName: 'The edition module the MDRS assertions check'
     type: string
     default: '32506021000036107'
-  # Where published releases live: <directory>/<yyyymmdd>/<one zip>. The
-  # nightly keeps the release a package was built on from here when RVF does
-  # not already hold it.
-  - name: publishedAccount
-    displayName: 'Storage account holding published releases'
+  # The release server says which RF2 ALL zip is the approved previous release:
+  # the promoted one, or the open release plan's before promotion. The nightly
+  # keeps that zip in RVF when RVF does not already hold the same bytes. The
+  # client is ncts_indexer_client_id from the ncts-release group, which has
+  # ncts-indexer:read.
+  - name: indexerBaseUrl
+    displayName: 'Release server (ncts-indexer-server) base URL'
     type: string
-    default: 'ontoserverdevelop'
-  - name: publishedShare
-    displayName: 'File share holding published releases'
+    default: 'https://ncts-indexer.australiaeast.cloudapp.azure.com'
+  - name: indexerTokenUrl
+    displayName: 'Token endpoint for the release server client'
     type: string
-    default: 'snomed-versioned-content'
-  - name: publishedDirectory
-    displayName: 'Directory of the edition on that share (dated subdirectories)'
-    type: string
-    default: 'prod/AU_32506021000036107'
+    default: 'https://auth.ontoserver.csiro.au/auth/realms/aehrc/protocol/openid-connect/token'
   - name: waitMinutes
     displayName: 'Minutes to wait for the validation to finish'
     type: number
@@ -461,7 +459,8 @@ stages:
             condition: and(succeeded(), eq(variables['bundle.haveBundle'], 'true'))
             env:
               ACCESS_TOKEN: $(accessToken)
-              SOURCE_KEY: $(azure.accountKey.ontodevelop)
+              INDEXER_CLIENT_ID: $(ncts_indexer_client_id)
+              INDEXER_CLIENT_SECRET: $(ncts_indexer_client_secret)
             inputs:
               targetType: 'inline'
               script: |
@@ -478,24 +477,34 @@ stages:
                 fi
 
                 # The package names the release it was built on (its MDRS Full
-                # history). That release is used, fetched from the share and kept
-                # if RVF does not hold it, and the run FAILS if it is not
-                # published yet - never silently compared against an older month.
+                # history). The release server names the approved ALL zip of that
+                # release; RVF is given it under a fixed name unless it already
+                # holds the same bytes, and the run FAILS when there is no approved
+                # zip - never silently compared against another one.
                 # See ci/ensure_previous_release.py.
                 API='${{ parameters.rvfBaseUrl }}'
-                ACCOUNT='${{ parameters.publishedAccount }}'
-                SHARE='${{ parameters.publishedShare }}'
-                export API ACCOUNT SHARE
-                KEPT='curl -fsS -m 120 -H "Authorization: Bearer $ACCESS_TOKEN" "$API/releases" | python3 -c "import json,sys; print(\"\n\".join(json.load(sys.stdin)))"'
-                LIST='az storage file list --account-name "$ACCOUNT" --account-key "$SOURCE_KEY" --share-name "$SHARE" --path {dir} --query "[].name" -o tsv --only-show-errors 2>/dev/null || true'
-                FETCH='az storage file download --account-name "$ACCOUNT" --account-key "$SOURCE_KEY" --share-name "$SHARE" --path {dir}/{name} --dest . --only-show-errors >/dev/null && curl -fsS -m 1800 -H "Authorization: Bearer $ACCESS_TOKEN" -X POST "$API/releases/kept/{version}" -F file=@{name} && echo && rm -f {name}'
+                INDEXER='${{ parameters.indexerBaseUrl }}'
+                MODULE='${{ parameters.defaultModuleId }}'
+                INDEXER_TOKEN="$(curl -fsS -m 60 -X POST '${{ parameters.indexerTokenUrl }}' \
+                  -d grant_type=client_credentials \
+                  --data-urlencode "client_id=$INDEXER_CLIENT_ID" \
+                  --data-urlencode "client_secret=$INDEXER_CLIENT_SECRET" \
+                  | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')" || {
+                    echo "##vso[task.logissue type=error]could not get a release server token"; exit 1; }
+                echo "##vso[task.setsecret]$INDEXER_TOKEN"
+                export API INDEXER MODULE INDEXER_TOKEN
+                APPROVED='curl -sS --fail-with-body -m 120 -H "Authorization: Bearer $INDEXER_TOKEN" "$INDEXER/api/v1/releases/$MODULE/{version}/rf2-all"'
+                DOWNLOAD='curl -fsS -m 1800 -H "Authorization: Bearer $INDEXER_TOKEN" -o {dest} "$INDEXER/api/v1/releases/$MODULE/{version}/rf2-all/download"'
+                KEPT='curl -fsS -m 120 -H "Authorization: Bearer $ACCESS_TOKEN" "$API/releases?detail=true"'
+                KEEP='curl -fsS -m 1800 -H "Authorization: Bearer $ACCESS_TOKEN" -X POST "$API/releases/kept/{version}" -F file=@{path} && echo'
 
                 python3 '$(Build.SourcesDirectory)/ci/ensure_previous_release.py' \
                   --package '$(releasePath)' \
-                  --module '${{ parameters.defaultModuleId }}' \
-                  --share-root '${{ parameters.publishedDirectory }}' \
-                  --kept-cmd "$KEPT" --list-cmd "$LIST" --fetch-and-keep-cmd "$FETCH" \
-                  | tee previous.log || {
+                  --module "$MODULE" \
+                  --approved-cmd "$APPROVED" --download-cmd "$DOWNLOAD" \
+                  --kept-cmd "$KEPT" --keep-cmd "$KEEP" \
+                  --origin-out previous-release.json \
+                  2>&1 | tee previous.log || {
                     echo "##vso[task.logissue type=error]$(grep '^FAIL' previous.log || echo 'could not determine the previous release')"
                     exit 1; }
                 PREV="$(sed -n 's/^previousRelease=//p' previous.log | tail -1)"
