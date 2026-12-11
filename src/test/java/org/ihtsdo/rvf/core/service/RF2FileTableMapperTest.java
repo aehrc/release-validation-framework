@@ -3,6 +3,8 @@ package org.ihtsdo.rvf.core.service;
 import org.ihtsdo.rvf.core.service.util.RF2FileTableMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -245,4 +247,46 @@ class RF2FileTableMapperTest {
 		}
 	}
 
+	/**
+	 * SNOMED International plans to add an optional Edition/Extension/Derivative scope tag after the
+	 * content type of every RF2 file name from the July 2027 International Edition. Its briefing note
+	 * also shows the tag inside the content subtype for some refsets. A name that maps to no table is
+	 * never loaded, and the assertions then run against an empty table. The table names are the contract
+	 * with the assertion SQL.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({
+		"sct2_ConceptEdition_Snapshot_INT_20270701.txt, concept_s",
+		"xsct2_ConceptEdition_Snapshot_INT_20270701.txt, concept_s",
+		"sct2_ConceptExtension_Delta_NZ1000210_20271001.txt, concept_d",
+		"sct2_ConceptEdition_Delta20270101-20270701_INT_20270701.txt, concept_d",
+		"sct2_DescriptionEdition_Full-en_INT_20270701.txt, description_f",
+		"sct2_TextDefinitionEdition_Snapshot-en_INT_20270701.txt, textdefinition_s",
+		"sct2_RelationshipEdition_Snapshot_INT_20270701.txt, relationship_s",
+		"sct2_StatedRelationshipEdition_Snapshot_INT_20270701.txt, stated_relationship_s",
+		"sct2_RelationshipConcreteValuesEdition_Snapshot_INT_20270701.txt, relationship_concrete_values_s",
+		"sct2_IdentifierExtension_Snapshot_AU1000036_20270731.txt, identifier_s",
+		"sct2_sRefsetEdition_OWLExpressionSnapshot_INT_20270701.txt, owlexpressionrefset_s",
+		"der2_cRefsetExtension_LanguageSnapshot-en-au_AU1000036_20270731.txt, langrefset_s",
+		"der2_cRefsetEdition_AssociationSnapshot_INT_20270701.txt, associationrefset_s",
+		"der2_cRefsetEdition_AttributeValueSnapshot_INT_20270701.txt, attributevaluerefset_s",
+		"der2_RefsetDerivative_GPFPSimpleSnapshot_INT_20270331.txt, simplerefset_s",
+		"der2_sRefsetEdition_SimpleMapSnapshot_INT_20270701.txt, simplemaprefset_s",
+		"der2_iRefsetExtension_SimpleMapSnapshot_AU1000036_20270731.txt, isimplemaprefset_s",
+		"der2_iissscRefsetEdition_ComplexMapSnapshot_INT_20270701.txt, complexmaprefset_s",
+		"der2_iisssccRefsetEdition_ExtendedMapSnapshot_INT_20270701.txt, extendedmaprefset_s",
+		"der2_ssRefsetExtension_ModuleDependencyFull_KR1000267_20270615.txt, moduledependencyrefset_f",
+		"der2_cciRefsetExtension_RefsetDescriptorFull_KR1000267_20270615.txt, refsetdescriptor_f",
+		"der2_ciRefsetExtension_DescriptionTypeFull_KR1000267_20270615.txt, descriptiontyperefset_f",
+		"der2_cissccRefsetEdition_MRCMAttributeDomainSnapshot_INT_20270701.txt, mrcmattributedomainrefset_s",
+		"der2_cRefsetEdition_MRCMModuleScopeSnapshot_INT_20270701.txt, mrcmmodulescoperefset_s",
+		"der2_ssccRefsetEdition_MRCMAttributeRangeSnapshot_INT_20270701.txt, mrcmattributerangerefset_s",
+		"der2_sssssssRefsetEdition_MRCMDomainSnapshot_INT_20270701.txt, mrcmdomainrefset_s",
+		"der2_cRefsetExtension_PreferredTermSnapshot_AU1000036_20270731.txt, crefset_s",
+		"der2_cRefset_LanguageExtensionSnapshot-en-gb_XX1000000_20270101.txt, langrefset_s",
+		"der2_Refset_NCPTSimpleEditionSnapshot_INT_20270101.txt, simplerefset_s",
+	})
+	void aFileNamedWithTheScopeTagMapsToItsTable(String fileName, String expectedTable) {
+		assertEquals(expectedTable, RF2FileTableMapper.getLegacyTableName(fileName));
+	}
 }
