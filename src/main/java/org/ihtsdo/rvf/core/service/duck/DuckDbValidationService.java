@@ -177,6 +177,10 @@ public class DuckDbValidationService implements SqlAssertionValidationService {
 	private final DuckConnections.Limits limits;
 	private final boolean archiveFailures;
 	private final DuckReleaseCache releaseCache;
+	/** {@code rvf.assertion.whitelist.batchsize}, as MysqlFailuresExtractor reads it. */
+	private final int whitelistBatchSize;
+	/** {@code rvf.validation.fsn-lookup-batch-size}, as MysqlFailuresExtractor reads it. */
+	private final int fsnLookupBatchSize;
 	/**
 	 * Who owns the current corpus.
 	 *
@@ -208,12 +212,16 @@ public class DuckDbValidationService implements SqlAssertionValidationService {
 			@Value("${rvf.duck.archive.failures:true}") boolean archiveFailures,
 			@Value("${rvf.duck.cache.directory:}") String cacheDirectory,
 			@Value("${rvf.duck.cache.max-gb:0}") double cacheMaxGb,
+			@Value("${rvf.assertion.whitelist.batchsize:1000}") int whitelistBatchSize,
+			@Value("${rvf.validation.fsn-lookup-batch-size:1000}") int fsnLookupBatchSize,
 			ObjectProvider<DuckAssertionService> assertionService) {
 		this.reportService = reportService;
 		this.collector = collector;
 		this.assertionService = assertionService;
 		this.whitelistService = whitelistService;
 		this.acquisitionService = acquisitionService;
+		this.whitelistBatchSize = whitelistBatchSize;
+		this.fsnLookupBatchSize = fsnLookupBatchSize;
 		this.storeLocator = storeLocator;
 		this.corpusRoot = corpusRoot;
 		this.workDirectory = workDirectory;
@@ -659,9 +667,18 @@ public class DuckDbValidationService implements SqlAssertionValidationService {
 			return statusReport;
 		}
 
+		// Where MysqlFailuresExtractor looks for a failing concept's FSN: the
+		// release itself, then what it depends on, then its previous release.
+		List<String> fsnSchemas = new ArrayList<>(List.of(PROSPECTIVE_SCHEMA));
+		if (!releases.dependencies().isEmpty()) {
+			fsnSchemas.add(DEPENDENCY_SCHEMA);
+		}
+		if (releases.previous() != null) {
+			fsnSchemas.add(PREVIOUS_SCHEMA);
+		}
 		constructTestReport(statusReport, executionConfig, timeStart, items,
-				new DuckFailuresExtractor(connection, qaResultTable, whitelistService,
-						source::findAll),
+				new DuckFailuresExtractor(connection, qaResultTable, whitelistService, source::findAll,
+						whitelistBatchSize, fsnLookupBatchSize, fsnSchemas),
 				store);
 		archiveFailures(connection, reportStorage, runDirectory);
 		return statusReport;

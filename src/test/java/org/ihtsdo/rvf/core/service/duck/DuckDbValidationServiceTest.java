@@ -547,7 +547,7 @@ class DuckDbValidationServiceTest {
 		DuckDbValidationService service = new DuckDbValidationService(reportService, collector, whitelistService,
 				new ReleaseAcquisitionService(),
 				new DuckStoreLocator(storeFile.toString(), corpus.toString()),
-				corpus.toString(), work.toString(), EMPTY_RELEASE, "qa_result", 0, "", true, "", 0,
+				corpus.toString(), work.toString(), EMPTY_RELEASE, "qa_result", 0, "", true, "", 0, 1000, 1000,
 				noAssertionService());
 		ValidationStatusReport statusReport = statusReport(new ValidationRunConfig());
 
@@ -619,14 +619,15 @@ class DuckDbValidationServiceTest {
 				new ReleaseAcquisitionService(),
 				new DuckStoreLocator(storeFile.toString(), corpus.toString()),
 				corpus.toString(), work.toString(), EMPTY_RELEASE, "qa_result", 0, memoryLimit, false,
-				cacheDirectory == null ? "" : cacheDirectory.toString(), cacheMaxGb, noAssertionService());
+				cacheDirectory == null ? "" : cacheDirectory.toString(), cacheMaxGb, 1000, 1000, noAssertionService());
 	}
 
 	private DuckDbValidationService service(String memoryLimit) {
 		return new DuckDbValidationService(reportService, archiveCollector(), whitelistService,
 				new ReleaseAcquisitionService(),
 				new DuckStoreLocator(storeFile.toString(), corpus.toString()),
-				corpus.toString(), work.toString(), EMPTY_RELEASE, "qa_result", 0, memoryLimit, false, "", 0, noAssertionService());
+				corpus.toString(), work.toString(), EMPTY_RELEASE, "qa_result", 0, memoryLimit, false, "", 0, 1000, 1000,
+				noAssertionService());
 	}
 
 	private static MysqlExecutionConfig executionConfig(long runId) {

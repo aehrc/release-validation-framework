@@ -1,5 +1,6 @@
 package org.ihtsdo.rvf.core.service.duck;
 
+import org.ihtsdo.otf.utils.SnomedUtilsBase;
 import org.ihtsdo.rvf.core.data.model.Assertion;
 import org.ihtsdo.rvf.core.data.model.AssertionGroup;
 import org.ihtsdo.rvf.core.data.model.FailureDetail;
@@ -23,6 +24,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -98,13 +100,22 @@ class DuckFailuresExtractorTest {
 		return a;
 	}
 
+	private DuckFailuresExtractor extractor() {
+		return extractor(1000);
+	}
+
+	private DuckFailuresExtractor extractor(int whitelistBatchSize) {
+		return new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions, whitelistBatchSize,
+				1000, List.of("prospective"));
+	}
+
 	@Test
 	void failureCountsAreGroupedByAssertionUuidNotByANumericId() throws Exception {
 		// The uuid IS the key: no uuidToAssertionIdMap indirection to get wrong.
 		insertQaResult(7L, "11111111-1111-1111-1111-111111111111", 1L, null, null, false);
 		insertQaResult(7L, "11111111-1111-1111-1111-111111111111", 2L, null, null, false);
 
-		DuckFailuresExtractor extractor = new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions);
+		DuckFailuresExtractor extractor = extractor();
 		when(whitelistService.isWhitelistDisabled()).thenReturn(true);
 
 		List<TestRunItem> items = List.of(
@@ -127,7 +138,7 @@ class DuckFailuresExtractorTest {
 		// No qa_result rows for this assertion (it never got that far) and a
 		// failure message set: -1L says testsIncomplete rather than reading as a
 		// clean pass, which a bare 0L would.
-		DuckFailuresExtractor extractor = new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions);
+		DuckFailuresExtractor extractor = extractor();
 		when(whitelistService.isWhitelistDisabled()).thenReturn(true);
 
 		TestRunItem failed = item("33333333-3333-3333-3333-333333333333");
@@ -146,7 +157,7 @@ class DuckFailuresExtractorTest {
 			insertQaResult(7L, uuid, i, null, null, false);
 		}
 
-		DuckFailuresExtractor extractor = new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions);
+		DuckFailuresExtractor extractor = extractor();
 		when(whitelistService.isWhitelistDisabled()).thenReturn(true);
 
 		TestRunItem testItem = item(uuid);
@@ -172,7 +183,7 @@ class DuckFailuresExtractorTest {
 			expected.add(i);
 		}
 
-		DuckFailuresExtractor extractor = new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions, 2);
+		DuckFailuresExtractor extractor = extractor(2);
 		when(whitelistService.isWhitelistDisabled()).thenReturn(false);
 		assertionList.clear();
 		assertionList.addAll(List.of(assertion(uuid)));
@@ -210,7 +221,7 @@ class DuckFailuresExtractorTest {
 		Assertion assertionInGroup = assertion(uuid);
 		assertionInGroup.setGroups(Set.of("common-authoring"));
 
-		DuckFailuresExtractor extractor = new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions);
+		DuckFailuresExtractor extractor = extractor();
 		when(whitelistService.isWhitelistDisabled()).thenReturn(false);
 		assertionList.clear();
 		assertionList.addAll(List.of(assertionInGroup));
@@ -238,7 +249,7 @@ class DuckFailuresExtractorTest {
 		String uuid = "77777777-7777-7777-7777-777777777777";
 		insertQaResult(7L, uuid, 100L, "100", "prospective.concept_s", false);
 
-		DuckFailuresExtractor extractor = new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions);
+		DuckFailuresExtractor extractor = extractor();
 		when(whitelistService.isWhitelistDisabled()).thenReturn(false);
 		assertionList.clear();
 		assertionList.addAll(List.of(assertion(uuid)));
@@ -271,7 +282,7 @@ class DuckFailuresExtractorTest {
 				"prospective.concept_s where 1=0 union all select * from prospective.concept_s --",
 				false);
 
-		DuckFailuresExtractor extractor = new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions);
+		DuckFailuresExtractor extractor = extractor();
 		when(whitelistService.isWhitelistDisabled()).thenReturn(false);
 		assertionList.clear();
 		assertionList.addAll(List.of(assertion(uuid)));
@@ -293,6 +304,116 @@ class DuckFailuresExtractorTest {
 	@Test
 	void aQaResultTableNameThatIsNotAnIdentifierIsRejectedAtConstruction() {
 		assertThrows(IllegalArgumentException.class, () -> new DuckFailuresExtractor(
-				con, "qa_result; drop table concept_s", whitelistService, assertions));
+				con, "qa_result; drop table concept_s", whitelistService, assertions, 1000, 1000,
+				List.of("prospective")));
+	}
+
+	@Test
+	void anFsnLookupSchemaThatIsNotAnIdentifierIsRejectedAtConstruction() {
+		assertThrows(IllegalArgumentException.class, () -> new DuckFailuresExtractor(
+				con, QA_RESULT, whitelistService, assertions, 1000, 1000,
+				List.of("prospective; drop table concept_s")));
+	}
+
+	private void createDescriptions(String schema, String... rows) throws Exception {
+		try (Statement st = con.createStatement()) {
+			st.execute("CREATE SCHEMA IF NOT EXISTS " + schema);
+			st.execute("CREATE TABLE IF NOT EXISTS " + schema + ".description_s(id BIGINT, effectivetime VARCHAR, "
+					+ "active VARCHAR, moduleid BIGINT, conceptid BIGINT, languagecode VARCHAR, typeid BIGINT, "
+					+ "term VARCHAR, casesignificanceid BIGINT)");
+			for (String row : rows) {
+				st.execute("INSERT INTO " + schema + ".description_s VALUES (" + row + ")");
+			}
+		}
+	}
+
+	private static String fsn(long id, String effectiveTime, String active, long conceptId, String language,
+			String term) {
+		return description(id, effectiveTime, active, conceptId, language, FSN_TYPE, term);
+	}
+
+	private static String description(long id, String effectiveTime, String active, long conceptId,
+			String language, long typeId, String term) {
+		return id + ",'" + effectiveTime + "','" + active + "',900000000000207008," + conceptId + ",'"
+				+ language + "'," + typeId + ",'" + term + "',900000000000448009";
+	}
+
+	private static final long FSN_TYPE = 900000000000003001L;
+	private static final long SYNONYM_TYPE = 900000000000013009L;
+	private static final long CONCEPT_A = 698642008L;
+	private static final long CONCEPT_B = 697990000L;
+	/** A description id: an SCTID, but not a concept's. */
+	private static final long DESCRIPTION_ID = 2974827019L;
+
+	@Test
+	void conceptFsnIsTheActiveEnglishMostRecentFsn() throws Exception {
+		createDescriptions("prospective",
+				fsn(1001L, "20250101", "0", CONCEPT_A, "en", "Inactive term (procedure)"),
+				fsn(1002L, "20250101", "1", CONCEPT_A, "fr", "Terme français (procédure)"),
+				fsn(1003L, "20200101", "1", CONCEPT_A, "en", "Older term (procedure)"),
+				fsn(1004L, "20230101", "1", CONCEPT_A, "en", "Current term (procedure)"),
+				description(1005L, "20250101", "1", CONCEPT_A, "en", SYNONYM_TYPE, "A synonym"));
+		String uuid = "99999999-9999-9999-9999-999999999999";
+		insertQaResult(7L, uuid, CONCEPT_A, null, null, false);
+		when(whitelistService.isWhitelistDisabled()).thenReturn(true);
+
+		TestRunItem testItem = item(uuid);
+		MysqlExecutionConfig config = new MysqlExecutionConfig(7L);
+		config.setFailureExportMax(10);
+		extractor().extractTestResults(List.of(testItem), config);
+
+		assertEquals("Current term (procedure)", testItem.getFirstNInstances().get(0).getConceptFsn());
+	}
+
+	@Test
+	void conceptFsnLeavesNonConceptIdsAndUnknownConceptsAlone() throws Exception {
+		createDescriptions("prospective",
+				fsn(1001L, "20230101", "1", CONCEPT_A, "en", "Concept A (procedure)"),
+				// Keyed on the description id: must not be picked up for a non-concept id.
+				fsn(1002L, "20230101", "1", DESCRIPTION_ID, "en", "Not a concept (procedure)"));
+		assertTrue(SnomedUtilsBase.isSctid(String.valueOf(DESCRIPTION_ID)));
+		assertFalse(SnomedUtilsBase.isConceptSctid(String.valueOf(DESCRIPTION_ID)));
+		String uuid = "99999999-9999-9999-9999-999999999998";
+		insertQaResult(7L, uuid, DESCRIPTION_ID, null, null, false);
+		insertQaResult(7L, uuid, CONCEPT_B, null, null, false);
+		when(whitelistService.isWhitelistDisabled()).thenReturn(true);
+
+		TestRunItem testItem = item(uuid);
+		MysqlExecutionConfig config = new MysqlExecutionConfig(7L);
+		config.setFailureExportMax(10);
+		extractor().extractTestResults(List.of(testItem), config);
+
+		assertEquals(2, testItem.getFirstNInstances().size());
+		for (FailureDetail detail : testItem.getFirstNInstances()) {
+			assertNull(detail.getConceptFsn(), detail.getConceptId());
+		}
+	}
+
+	@Test
+	void conceptFsnSchemasAreTriedInOrderAcrossBatches() throws Exception {
+		createDescriptions("prospective", fsn(1001L, "20230101", "1", CONCEPT_A, "en", "A from release (procedure)"));
+		createDescriptions("dependency",
+				fsn(2001L, "20230101", "1", CONCEPT_A, "en", "A from dependency (procedure)"),
+				fsn(2002L, "20230101", "1", CONCEPT_B, "en", "B from dependency (finding)"));
+		String uuid = "99999999-9999-9999-9999-999999999997";
+		insertQaResult(7L, uuid, CONCEPT_A, null, null, false);
+		insertQaResult(7L, uuid, CONCEPT_B, null, null, false);
+		when(whitelistService.isWhitelistDisabled()).thenReturn(false);
+		assertionList.add(assertion(uuid));
+		when(whitelistService.checkComponentFailuresAgainstWhitelist(any())).thenReturn(Collections.emptyList());
+
+		TestRunItem testItem = item(uuid);
+		MysqlExecutionConfig config = new MysqlExecutionConfig(7L);
+		config.setFailureExportMax(10);
+		// FSN batch size 1: every concept is its own lookup.
+		new DuckFailuresExtractor(con, QA_RESULT, whitelistService, assertions, 1000, 1,
+				List.of("prospective", "dependency")).extractTestResults(List.of(testItem), config);
+
+		assertEquals(2, testItem.getFirstNInstances().size());
+		for (FailureDetail detail : testItem.getFirstNInstances()) {
+			String expected = detail.getConceptId().equals(String.valueOf(CONCEPT_A))
+					? "A from release (procedure)" : "B from dependency (finding)";
+			assertEquals(expected, detail.getConceptFsn());
+		}
 	}
 }

@@ -1,6 +1,8 @@
 package org.ihtsdo.rvf.core.service.duck;
 
+import org.ihtsdo.otf.RF2Constants;
 import org.ihtsdo.otf.rest.client.RestClientException;
+import org.ihtsdo.otf.utils.SnomedUtilsBase;
 import org.ihtsdo.rvf.core.data.model.Assertion;
 import org.ihtsdo.rvf.core.data.model.AssertionGroup;
 import org.ihtsdo.rvf.core.data.model.FailureDetail;
@@ -18,6 +20,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,18 +62,15 @@ public class DuckFailuresExtractor {
 
 	private final Logger logger = LoggerFactory.getLogger(DuckFailuresExtractor.class);
 
+	private static final int MAX_SCTID_LENGTH = 18;
+
 	private final Connection connection;
 	private final String qaResultTable;
 	private final WhitelistService whitelistService;
 	private final Supplier<List<Assertion>> assertionsWithGroups;
 	private final int whitelistBatchSize;
-
-	public DuckFailuresExtractor(Connection connection, String qaResultTable,
-			WhitelistService whitelistService, Supplier<List<Assertion>> assertionsWithGroups) {
-		// 1000 mirrors MysqlFailuresExtractor's @Value("${rvf.assertion.whitelist.batchsize:1000}")
-		// default; this class has no Spring context to read that property from.
-		this(connection, qaResultTable, whitelistService, assertionsWithGroups, 1000);
-	}
+	private final int fsnLookupBatchSize;
+	private final List<String> fsnLookupSchemas;
 
 	/**
 	 * @param assertionsWithGroups assertions carrying their group names. A
@@ -79,14 +79,21 @@ public class DuckFailuresExtractor {
 	 *        taking it would have made this class boot-time dependent on the
 	 *        database the whole path exists to stop needing.
 	 *        DuckAssertionSource::findAll satisfies it from the store.
+	 * @param fsnLookupSchemas schemas to read concept FSNs from, in order of
+	 *        preference, as MysqlFailuresExtractor reads the prospective,
+	 *        dependency and previous releases
 	 */
-	public DuckFailuresExtractor(Connection connection, String qaResultTable,
-			WhitelistService whitelistService, Supplier<List<Assertion>> assertionsWithGroups, int whitelistBatchSize) {
+	public DuckFailuresExtractor(Connection connection, String qaResultTable, WhitelistService whitelistService,
+			Supplier<List<Assertion>> assertionsWithGroups, int whitelistBatchSize, int fsnLookupBatchSize,
+			List<String> fsnLookupSchemas) {
 		this.connection = connection;
 		this.qaResultTable = requireIdentifier(qaResultTable, "qaResultTable");
 		this.whitelistService = whitelistService;
 		this.assertionsWithGroups = assertionsWithGroups;
 		this.whitelistBatchSize = whitelistBatchSize;
+		this.fsnLookupBatchSize = Math.max(1, fsnLookupBatchSize);
+		fsnLookupSchemas.forEach(schema -> requireIdentifier(schema, "fsnLookupSchema"));
+		this.fsnLookupSchemas = List.copyOf(fsnLookupSchemas);
 	}
 
 	/**
@@ -152,6 +159,7 @@ public class DuckFailuresExtractor {
 		} else {
 			validateFailuresAndExtractTestResults(items, config, assertionIdToTotalFailureMap);
 		}
+		populateConceptFsns(items);
 	}
 
 	private void extractTestResults(List<TestRunItem> items, Map<String, Long> assertionIdToTotalFailureMap, MysqlExecutionConfig config) throws SQLException {
@@ -301,6 +309,66 @@ public class DuckFailuresExtractor {
 		} catch (SQLException exception) {
 			logger.error("Error retrieving additional fields for component id {} against table {}", failureDetail.getComponentId(), failureDetail.getTableName());
 		}
+	}
+
+	/** The concept FSN for every reported failure that names a concept, as MysqlFailuresExtractor adds. */
+	private void populateConceptFsns(List<TestRunItem> items) {
+		Map<String, List<FailureDetail>> failuresByConceptId = new HashMap<>();
+		for (TestRunItem item : items) {
+			if (item.getFirstNInstances() == null) {
+				continue;
+			}
+			for (FailureDetail failure : item.getFirstNInstances()) {
+				if (needsConceptFsnLookup(failure)) {
+					failuresByConceptId.computeIfAbsent(failure.getConceptId(), k -> new ArrayList<>()).add(failure);
+				}
+			}
+		}
+		for (String schema : fsnLookupSchemas) {
+			if (failuresByConceptId.isEmpty()) {
+				return;
+			}
+			List<String> conceptIds = new ArrayList<>(failuresByConceptId.keySet());
+			for (int i = 0; i < conceptIds.size(); i += fsnLookupBatchSize) {
+				List<String> batch = conceptIds.subList(i, Math.min(i + fsnLookupBatchSize, conceptIds.size()));
+				fetchConceptFsns(schema, batch).forEach((conceptId, fsn) -> {
+					List<FailureDetail> failures = failuresByConceptId.remove(conceptId);
+					if (failures != null) {
+						failures.forEach(failure -> failure.setConceptFsn(fsn));
+					}
+				});
+			}
+		}
+	}
+
+	private static boolean needsConceptFsnLookup(FailureDetail failure) {
+		String conceptId = failure.getConceptId();
+		return !StringUtils.hasLength(failure.getConceptFsn())
+				&& SnomedUtilsBase.isSctid(conceptId)
+				&& conceptId.length() <= MAX_SCTID_LENGTH
+				&& SnomedUtilsBase.isConceptSctid(conceptId);
+	}
+
+	private Map<String, String> fetchConceptFsns(String schema, List<String> conceptIds) {
+		Map<String, String> conceptIdToFsn = new HashMap<>();
+		// Prefer the active, English, most recent FSN when a concept has several
+		String sql = "select conceptid, term from " + schema + ".description_s"
+				+ " where typeid = " + RF2Constants.SCTID_FSN
+				+ " and conceptid in (" + String.join(",", Collections.nCopies(conceptIds.size(), "?")) + ")"
+				+ " order by active desc, languagecode = 'en' desc, effectivetime desc";
+		try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+			for (int i = 0; i < conceptIds.size(); i++) {
+				preparedStatement.setLong(i + 1, Long.parseLong(conceptIds.get(i)));
+			}
+			try (ResultSet resultSet = preparedStatement.executeQuery()) {
+				while (resultSet.next()) {
+					conceptIdToFsn.putIfAbsent(resultSet.getString(1), resultSet.getString(2));
+				}
+			}
+		} catch (SQLException exception) {
+			logger.error("Error retrieving concept FSNs from {}", schema, exception);
+		}
+		return conceptIdToFsn;
 	}
 
 	private Map<String, Long> getAssertionIdToTotalFailureMap(MysqlExecutionConfig config) throws SQLException {
