@@ -4416,9 +4416,9 @@
  },
  "pack": {
   "name": "international",
-  "version": "2026.12.12",
+  "version": "2026.12.17",
   "corpusRef": "",
-  "digest": "sha256:3a692e3b831c130c0de4646f820ffa8e1baded0e04f9499f20a8058f0adb99a5",
+  "digest": "sha256:33b78db36cd9ccd5924dc342d3be78a1ae8ecc11037832c1a313d50b5666ba83",
   "assertions": 362
  }
 }

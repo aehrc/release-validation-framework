@@ -59,7 +59,7 @@ Then, from a checkout of `aehrc/rvf`:
       --ddl            <this repo>/src/main/resources/sql/create-tables-mysql.sql \
       --manifest-root  <this repo>/snomed-release-validation-assertions \
       --no-derive-uuids \
-      --pack-version   2026.12.12 \
+      --pack-version   2026.12.17 \
       --out            <this repo>/src/main/resources/duck/store.json
 
     cd <this repo> && mvn -o test -Dtest=BundledStoreMatchesCorpusTest
@@ -70,16 +70,21 @@ are corpus scripts no manifest entry declares, so RVF never runs them on either
 engine. The publisher **refuses to write a store with zero assertions** — an
 empty store reports no findings and therefore passes every validation.
 
-    pack         international 2026.12.12 sha256:3a692e3b831c130c (corpus not a checkout)
+    pack         international 2026.12.17 sha256:33b78db36cd9ccd5 (corpus not a checkout)
 
 The version is the **assertion corpus's own commit date**, not the build's: a
 rebuild of unchanged inputs must produce the same identity, and dates are
-orderable in a way a commit sha is not. The digest covers every assertion's
-source hash *and* the prerequisites, because those build the tables each
-assertion reads — so it answers "would this run the same SQL", and the engine
-**recomputes** it on load rather than repeating it. A store edited after
-publication is refused, naming both digests. Pass `--pack-version` when the
-corpus is not a git checkout; the publisher refuses to invent one.
+orderable in a way a commit sha is not. The digest covers everything the store
+executes: every assertion's source hash *and* its compiled statements, the
+prerequisites (source and compiled), the publisher's own `ports`, and
+`tableColumns`. Source hashes alone missed the SQL the publisher writes itself —
+a changed port or translation ran differently under the same digest. So it
+answers "would this run the same SQL", and the engine **recomputes** it on load
+(`DuckStore.digest()`, the same definition as the publisher's `store_digest`)
+rather than repeating it. A store edited after publication is refused, naming
+both digests; so is one published by a publisher that digested less. Pass
+`--pack-version` when the corpus is not a git checkout; the publisher refuses
+to invent one.
 
 **Always pass `--pack-version` for this repository's store.** Left to derive
 it, the publisher takes the clone's commit date - `2026.12.11` at this pin -
@@ -88,15 +93,21 @@ same version as the unpatched one while running different SQL for 7
 assertions. The version is the later of the pin's commit date and the date of
 the latest AU patch (or of any other change to the store's inputs), and must stay later than every version published before
 it: the pack is ordered by version ("requires at least"), so reusing or
-predating one would let an older store count as the same or newer pack. It is
-`2026.12.12`: the pin `daee4e8` gave `2026.12.11`, and the VAL-554 column
-renames in the DDL and `prerequisites/` changed the store's SQL on the same
-pin, so a day was added (before that `2026.10.07`, the latest AU patch over
-`0160dd2`). With an explicit version the identity line reads
-`corpus not a checkout`, because no commit ref is recorded. Bump the version
-again on the next change to the pin, to `assertions-au/`, or to either input
-below; when the change
-is an AU patch dated the same day as the pin, add a day.
+predating one would let an older store count as the same or newer pack. A
+version is `YYYY.MM.DD`, or `YYYY.MM.DD.N` (N >= 1, no leading zero) for a
+further store on a date already used: `2026.12.17 < 2026.12.17.1 <
+2026.12.17.2 < 2026.12.18`, with N compared as a number. Anything else is
+refused by the publisher and, in a requirement, by the engine. It is
+`2026.12.17`: the digest above now covers the compiled SQL, so the identity
+changed while the SQL did not, and a new digest under an old version would be
+two identities for one version (before that `2026.12.12`: the pin `daee4e8`
+gave `2026.12.11` and the VAL-554 column renames in the DDL and
+`prerequisites/` changed the store's SQL on the same pin; before that
+`2026.10.07`, the latest AU patch over `0160dd2`). With an explicit version the
+identity line reads `corpus not a checkout`, because no commit ref is recorded.
+Bump the version again on the next change to the pin, to `assertions-au/`, to
+either input below, or to the publisher's output; when the date is already
+taken, add `.1`, `.2`, ... rather than borrowing a later day.
 
 ## The two inputs that are not the corpus
 
