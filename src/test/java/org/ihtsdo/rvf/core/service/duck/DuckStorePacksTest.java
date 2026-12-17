@@ -268,17 +268,31 @@ class DuckStorePacksTest {
 	/**
 	 * The publisher's digest, computed independently of the code under test.
 	 *
-	 * <p>Spelled out rather than delegated to {@code assertionDigest()}: a test
-	 * that asks the implementation what the answer is cannot notice the
-	 * implementation changing its mind. The material covers the prerequisites
-	 * too, because they build the tables every assertion reads.
+	 * <p>Spelled out rather than delegated to {@code digest()}: a test that asks
+	 * the implementation what the answer is cannot notice the implementation
+	 * changing its mind. The material is {@code publish_store.store_digest}'s:
+	 * each assertion's source hash and compiled statements, then each
+	 * prerequisite's, then the ports, then {@code tableColumns} - everything the
+	 * store executes, for {@link #identified}'s fixture.
 	 */
 	private static String digestOf(String uuid, String sourceHash) {
+		String material = uuid + "\t" + sourceHash + "\t" + sqlHash("SELECT 1")
+				+ "\n--\npre-requisites.sql\th1\t" + sqlHash(
+						"CREATE OR REPLACE TABLE rvfph_prospective_.concept_active AS SELECT * FROM concept_s")
+				+ "\n--\n" + sqlHash(MACRO_A)
+				+ "\n--\nconcept_s\tid BIGINT, active VARCHAR";
+		return "sha256:" + sha256Hex(material);
+	}
+
+	private static String sqlHash(String... statements) {
+		return sha256Hex(String.join("\n",
+				java.util.Arrays.stream(statements).map(DuckStorePacksTest::sha256Hex).toList()));
+	}
+
+	private static String sha256Hex(String text) {
 		try {
-			java.security.MessageDigest sha = java.security.MessageDigest.getInstance("SHA-256");
-			String material = uuid + "\t" + sourceHash + "\n--\npre-requisites.sql\th1";
-			return "sha256:" + java.util.HexFormat.of().formatHex(sha.digest(
-					material.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+			return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+					.digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
 		} catch (Exception e) {
 			throw new IllegalStateException(e);
 		}
@@ -295,6 +309,39 @@ class DuckStorePacksTest {
 		IOException e = assertThrows(IOException.class,
 				() -> DuckStore.parse(tampered).identity());
 		assertTrue(e.getMessage().contains("declares digest"), e.getMessage());
+	}
+
+	@Test
+	void aChangedPortBreaksTheDigest() throws Exception {
+		// Ports are the publisher's own SQL, not the corpus's: no source hash
+		// moves when one changes, and the store still runs differently.
+		String tampered = identified("international", "2026.07.27", UUID_A, "aaaa")
+				.replace(MACRO_A, MACRO_A_DIFFERENT);
+		IOException e = assertThrows(IOException.class,
+				() -> DuckStore.parse(tampered).identity());
+		assertTrue(e.getMessage().contains("declares digest"), e.getMessage());
+	}
+
+	@Test
+	void aChangedTranslationBreaksTheDigest() throws Exception {
+		// The compiled statement changed while the source hash did not - what a
+		// different translation of the same assertion looks like.
+		String tampered = identified("international", "2026.07.27", UUID_A, "aaaa")
+				.replace("\"statements\": [\"SELECT 1\"]", "\"statements\": [\"SELECT 2\"]");
+		IOException e = assertThrows(IOException.class,
+				() -> DuckStore.parse(tampered).identity());
+		assertTrue(e.getMessage().contains("declares digest"), e.getMessage());
+	}
+
+	@Test
+	void aChangedPrerequisiteStatementOrTableShapeBreaksTheDigest() throws Exception {
+		String store = identified("international", "2026.07.27", UUID_A, "aaaa");
+		for (String tampered : List.of(
+				store.replace("AS SELECT * FROM concept_s", "AS SELECT id FROM concept_s"),
+				store.replace("\"id BIGINT, active VARCHAR\"", "\"id BIGINT, active BIGINT\""))) {
+			assertThrows(IOException.class, () -> DuckStore.parse(tampered).identity(),
+					"edited store accepted: " + tampered);
+		}
 	}
 
 
