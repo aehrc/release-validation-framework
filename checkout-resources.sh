@@ -78,7 +78,14 @@ DROOLS_RULES_REF="${DROOLS_RULES_REF:-55795d5d19b1db99d2f5757e6aa397014aaaf268}"
 # (aehrc/rvf e94fa2f). It is not needed for `mvn test`, which reads the corpus's
 # own manifest.xml from the clone, but it IS needed for any containerised run
 # that mounts the chart's testscripts.
-ASSERTIONS_REF="${ASSERTIONS_REF:-0160dd2ee830cf77e10678de753c8fc06de671d6}"
+#
+# MOVED 2026-12-17 from 0160dd2 to SI develop daee4e8 (2026-12-11), for VAL-570
+# (rtrim of the stripped FSN, 19423070), VAL-556 (the module-id procedures skip
+# tables with no id column), the missing semicolon in 6c37bee7, VAL-440 (skip
+# an empty delta), the VAL-529 split of the refset descriptor assertion
+# (fc0f240c + b74dee7c) and the VAL-566 annotation refset assertion
+# (a7e3c1d4), whose tables create-tables-mysql.sql now declares.
+ASSERTIONS_REF="${ASSERTIONS_REF:-daee4e82cdd901056ceaf7bd227566e525cd66d0}"
 
 DROOLS_RULES_DIR=snomed-drools-rules
 ASSERTIONS_DIR=snomed-release-validation-assertions

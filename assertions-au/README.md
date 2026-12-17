@@ -2,15 +2,15 @@
 
 Each `.sql` under `scripts/` is an AU-edited copy of the SNOMED International
 script at the same corpus-relative path, at the pin `ASSERTIONS_REF`
-(`0160dd2e`) in `../checkout-resources.sh`. That script clones the pin and then
+(`daee4e82`) in `../checkout-resources.sh`. That script clones the pin and then
 copies every file here over the clone, printing each one; it fails if a target
 does not exist in the clone, so a pin bump that renames a script fails instead
 of leaving a stray file no manifest names. UUIDs, file names and manifest
 entries are unchanged: RVF runs the AU text under the SI identity.
 
 The bundled DuckDB store (`../src/main/resources/duck/store.json`) is published
-from the overlaid corpus, pack `international 2026.10.07`
-(`sha256:81002053cc1adf4f`); see `../duck/README.md` for why the version is
+from the overlaid corpus, pack `international 2026.12.11`
+(`sha256:e8e84a6dafd2cd78`); see `../duck/README.md` for why the version is
 explicit. Changing a file here means republishing it.
 
 Rulings are those of AU nightly triage run 1789600580440 (`R1`, `R3`, `R4`, `R7`,
@@ -60,6 +60,11 @@ release. Where the old nightly configuration (no `includedModules`, no
 - **before** `from curr_simplerefset_s a group by a.refsetid, a.referencedcomponentid having count(a.id) > 1`
 - **after** the same with `where a.active = '1'` before the `group by`.
 - **measured** 669 -> 0.
+- **upstream since** SI's VAL-555 (`aa304a3`, in the pin `daee4e8`) rewrote the
+  same file to `having count(a.id) > 1 and (sum(a.active = 1) > 1 or
+  max(a.effectivetime) = '<VERSION>')`: a re-added key is still reported in the
+  release that re-adds it. This overlay replaces that text, so AU keeps R7 and
+  reports a key only while two of its members are active.
 
 ## `file-centric-snapshot-correct-module-id.sql`
 

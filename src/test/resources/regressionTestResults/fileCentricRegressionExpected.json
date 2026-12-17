@@ -8,7 +8,7 @@
     "firstNInstances" : [ {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000001 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000001",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -16,7 +16,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000002 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000002",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -24,7 +24,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000003 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -32,7 +32,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000003 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -40,7 +40,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000004 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -48,7 +48,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000004 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -56,7 +56,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000005 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000005",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -64,7 +64,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000006 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000006",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -72,7 +72,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000007 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000007",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -80,13 +80,13 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000002-0000-4000-8000-000000000001 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000002-0000-4000-8000-000000000001",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
       "skipModuleCheck" : false
     } ],
-    "totalFailed" : 457
+    "totalFailed" : 825
   }, {
     "assertionName" : "Unknown description type on snapshot description row.",
     "assertionUuid" : "82cc38ce-75d6-429e-bf45-551a100bfc52",
@@ -2032,7 +2032,7 @@
     "firstNInstances" : [ {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000001 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000001",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2040,7 +2040,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000002 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000002",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2048,7 +2048,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000003 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2056,7 +2056,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000003 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2064,7 +2064,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000004 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2072,7 +2072,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000004 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2080,7 +2080,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000005 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000005",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2088,7 +2088,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000006 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000006",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2096,7 +2096,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000007 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000007",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2104,13 +2104,13 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000002-0000-4000-8000-000000000001 ::module id: 32506021000036107 is not in module dependency list",
-      "componentId" : null,
+      "componentId" : "a0000002-0000-4000-8000-000000000001",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
       "skipModuleCheck" : false
     } ],
-    "totalFailed" : 458
+    "totalFailed" : 826
   }, {
     "assertionName" : "The refsetdescriptor moduleId,effectiveTime pair should always respect the MDRS.",
     "assertionUuid" : "020b2892-3e66-41a4-91fa-ffd75bf6663e",
@@ -2120,7 +2120,7 @@
     "assertionName" : "Components inactivated in the current release must remain in the module in which they were previously published.",
     "assertionUuid" : "02cf4438-170e-4b6b-b5da-624ef730a8e0",
     "firstNInstances" : [ ],
-    "totalFailed" : -1
+    "totalFailed" : 0
   }, {
     "assertionName" : "The extendedmap Refset moduleId,effectiveTime pair should always respect the MDRS.",
     "assertionUuid" : "030a9b7f-0198-45bb-9c89-2685c81b2bd6",
@@ -2323,7 +2323,7 @@
     "firstNInstances" : [ {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= 38cae8c9-fc5c-5a39-9f87-b2ac578296ba ::refset id: 900000000000523009 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "38cae8c9-fc5c-5a39-9f87-b2ac578296ba",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2331,7 +2331,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= 7261fba2-502d-4655-93ec-a52e81e46b55 ::refset id: 734138000 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "7261fba2-502d-4655-93ec-a52e81e46b55",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2339,7 +2339,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= 82fb9d29-248b-43ab-823b-33e579456555 ::refset id: 734139008 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "82fb9d29-248b-43ab-823b-33e579456555",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2347,7 +2347,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= c0000001-0000-0000-0000-00000000019 ::refset id: 900000000000527005 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "c0000001-0000-0000-0000-00000000019",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2355,7 +2355,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluerefset ::id= 00000629-2697-5041-9438-3845fb99fe92 ::refset id: 900000000000490003 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "00000629-2697-5041-9438-3845fb99fe92",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2363,7 +2363,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluerefset ::id= 00000629-2697-5041-9438-3845fb99fe94 ::refset id: 900000000000489007 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "00000629-2697-5041-9438-3845fb99fe94",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2371,7 +2371,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "ccsrefset ::id= c0000001-0000-0000-0000-0000000003c ::refset id: 900000000000497000 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "c0000001-0000-0000-0000-0000000003c",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2379,7 +2379,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "complexmaprefset ::id= 11f4d944-0b09-58e1-a522-f3560c74f0c1 ::refset id: 447563008 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "11f4d944-0b09-58e1-a522-f3560c74f0c1",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2387,7 +2387,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "descriptiontyperefset ::id= 0f928c01-b245-5907-9758-a46cbeed2674 ::refset id: 900000000000538005 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "0f928c01-b245-5907-9758-a46cbeed2674",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -2395,7 +2395,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "expressionassociationrefset ::id= 1ca0b461-66a6-45c8-b01e-5a227c1fc27a ::refset id: 705110001 is not in refset descriptor list",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3531,7 +3531,7 @@
     "firstNInstances" : [ {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= 499c1966-65d3-5384-aafb-28f4a20e34eb ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "499c1966-65d3-5384-aafb-28f4a20e34eb",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3539,7 +3539,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= d16b9071-731c-5286-96ca-4f5aaddc0de1 ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "d16b9071-731c-5286-96ca-4f5aaddc0de1",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3547,7 +3547,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= ee9f28d3-de6c-58ec-b886-d86d30b01a56 ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "ee9f28d3-de6c-58ec-b886-d86d30b01a56",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3555,7 +3555,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= 8392696f-bf07-571b-9409-350513604516 ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "8392696f-bf07-571b-9409-350513604516",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3563,7 +3563,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= f6f31db7-4cb8-5747-9728-7f5349fcfd94 ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "f6f31db7-4cb8-5747-9728-7f5349fcfd94",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3571,7 +3571,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= e46f167f-5de0-5c43-89bd-5983edb2da17 ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "e46f167f-5de0-5c43-89bd-5983edb2da17",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3579,7 +3579,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= 38cae8c9-fc5c-5a39-9f87-b2ac578296ba ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "38cae8c9-fc5c-5a39-9f87-b2ac578296ba",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3587,7 +3587,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= c379d5d1-9c77-5a03-a403-a07fc9b151d7 ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "c379d5d1-9c77-5a03-a403-a07fc9b151d7",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3595,7 +3595,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= fb7f359a-8a7b-5b89-8afc-ed60ba61eb71 ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "fb7f359a-8a7b-5b89-8afc-ed60ba61eb71",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3603,13 +3603,13 @@
     }, {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= fb7f359a-8a7b-5b89-8afc-ed60ba61eb71 ::module id: 900000000000207008 must not be in Internationl modules",
-      "componentId" : null,
+      "componentId" : "fb7f359a-8a7b-5b89-8afc-ed60ba61eb71",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
       "skipModuleCheck" : false
     } ],
-    "totalFailed" : 126
+    "totalFailed" : 280
   }, {
     "assertionName" : "There is a 1-to-1 relationship between the id and the immutable values in Inferred Relationship snapshot.",
     "assertionUuid" : "4dbfed80-79b9-11e1-b0c4-0800200c9a66",
@@ -3790,7 +3790,7 @@
     "firstNInstances" : [ {
       "conceptId" : "0",
       "detail" : "associationrefset ::id= c0000001-0000-0000-0000-0000000003b ::module id: 900000000000012004 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "c0000001-0000-0000-0000-0000000003b",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3798,7 +3798,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000001 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000001",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3806,7 +3806,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000002 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000002",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3814,7 +3814,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000003 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3822,7 +3822,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000003 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3830,7 +3830,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000004 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3838,7 +3838,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000004 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3846,7 +3846,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000005 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000005",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3854,7 +3854,7 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000006 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000006",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
@@ -3862,13 +3862,13 @@
     }, {
       "conceptId" : "0",
       "detail" : "attributevaluemap ::id= a0000001-0000-4000-8000-000000000007 ::module id: 32506021000036107 was made in the release but not in the expected set of modules",
-      "componentId" : null,
+      "componentId" : "a0000001-0000-4000-8000-000000000007",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : null,
       "skipModuleCheck" : false
     } ],
-    "totalFailed" : 461
+    "totalFailed" : 837
   }, {
     "assertionName" : "The descriptions should not change the immutable fields either type id, language code or concept id since previous release.",
     "assertionUuid" : "5eb8b56c-33bb-4a16-92d7-893896f446d1",

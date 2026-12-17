@@ -9,7 +9,7 @@
 #
 # Regenerate with -Dduck.digests.write=true, and commit the diff
 # WITH the reason each moved assertion moved.
-0145fbad-f067-41ff-b700-cf54fc639e21	file-centric-snapshot-correct-module-id.sql	RAN	826	6e3c4d2060cda451ef62ec16a5ec550f725ffd069ec9d08594a897515b5db658
+0145fbad-f067-41ff-b700-cf54fc639e21	file-centric-snapshot-correct-module-id.sql	RAN	826	92f52351f04847d7e847380239b5081e80453c6c6061cea13392b0f9cd225db6
 01ce3ac9-d168-4333-99d7-8d2f228f5ec9	release-type-snapshot-delta-validation-stated-relationship.sql	RAN	6	260845372845cbc20e3a8e5de236c036129a521fed47404d345a545dc9e7b015
 020b2892-3e66-41a4-91fa-ffd75bf6663e	file-centric-snapshot-mdrs-violation-refsetdescriptor.sql	RAN	7	e37e46a59d719df8b14b303934b02e5f1d1edbabd681e413b401aab1593b573c
 02cf4438-170e-4b6b-b5da-624ef730a8e0	file-centric-snapshot-inactivated-component-module.sql	RAN	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -25,7 +25,7 @@
 0cc708af-6816-4370-91be-dba8da99d227	release-type-delta-previous-snapshot-validation-description.sql	RAN	1	780880d804834df984cebd0ea4bd2de396035db50d3c97cbc215dc5ed1b5ccb2
 0d4e6ad9-62c9-4cd3-8037-1006c5531e7f	component-centric-retrieve-ancestors-for-concept-proc.sql	RAN	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 0dde2aec-14c0-428b-ba1c-15e483aaa155	file-centric-snapshot-language-unique-fsn-gb.sql	RAN	19	8feccfaebb402cc4e1bb6e3bf65a4e896fc03cff8c420708c38a13c613059ca2
-0e898ae0-15cb-45f9-b032-041193aa79e8	file-centric-snapshot-correct-refset-id.sql	RAN	49	45650ce9cace8ef2fd8ae440b18f0029c2ff49b7ae99b87840bc1d984b687872
+0e898ae0-15cb-45f9-b032-041193aa79e8	file-centric-snapshot-correct-refset-id.sql	RAN	49	6832b2ac1cb852b238947e80ad6f31d94c5a5f614ca03edda922701d6da206e0
 0e8e3549-e704-41a2-a853-fd91a60116ee	file-centric-snapshot-mrcm-attribute-domain-valid-rulestrengthid.sql	RAN	10	743225ab5b9a13aea661bb446a45d509cf29e5a056543f454028be2b3e6abd22
 0f7b6979-7a9d-45d4-956b-972d452f1638	release-type-full-validation-mrcm-module-scope-refset.sql	RAN	1	4b6bd6c6a3d488bf3938b1572f40883127eccc22aee02ebe544d2e39fcef9ea7
 11735994-4b7f-4e61-9bde-059b7e085031	release-type-delta-previous-snapshot-validation-attributevalue-refset.sql	RAN	1	709b5803bcdcdabeb773ffc1ebd10960bedf55650f4367001419ae908ceebb3a
@@ -46,7 +46,7 @@
 18029f7f-4ae8-4d45-b371-b74ee9d2c099	file-centric-snapshot-mdrs-violation-mrcmmodulescoperefset.sql	RAN	5	77821c064ee52f2172a7c9e0decb389f5776149cd8b006b786e094297735e05f
 18a9f6b4-b66f-4af3-8c67-2a07b4655d27	component-centric-snapshot-association-unique-id.sql	RAN	2	6f5eaa3ced3a8620067feb799f373f6f12557bced8d0daa889674865e66160b1
 18d36527-9247-406a-bd1f-d7d608b0663a	component-centric-snapshot-expression-association-mapTarget-valid-loinc.sql	RAN	1	980c786ccf6408917ff3705c921ec16511b4e8a3a9d45614a6be25ab41343637
-19423070-7118-45bd-98ba-6d0dc18bc619	component-centric-snapshot-description-fsn-synonym-text.sql	RAN	126	994658900209e33ac630095d76c81a7407aa36eec49fea7f7edeffe50b7388ef
+19423070-7118-45bd-98ba-6d0dc18bc619	component-centric-snapshot-description-fsn-synonym-text.sql	RAN	59	f99657dbfb4b7343ec020eb25793ed8f6d330119259aa0686a841652bfd519db
 1a4e40a9-cf14-4703-b206-9f2fbeb56c7f	component-centric-snapshot-referencedComponentID-of-refset-member-must-be-valid.sql	RAN	65	428160511f5b22c88860e05ce851ec28a11a1b266be789d187a8fd69848a9ece
 1b9e2371-1b0a-46d4-ac9d-fd222329ad9d	release-type-full-delta-validation-relationship-concrete-values.sql	RAN	2	74924e111bee8ca1fa7e607cb9baf50103f9b29d39c6c5b8998205200bc182b8
 1be975bb-2a1b-4c21-ae61-6e9fcd556718	release-type-delta-validation-concept.sql	RAN	2	067fbec7a573ed6a56926d9e8e6456067d615ca6497184e1584a7e52f48902fa
@@ -75,7 +75,7 @@
 2e4fd620-7d08-11e1-b0c4-0800200c9a66	component-centric-snapshot-inferred-inactive-concepts.sql	RAN	8	91674b39c17925ebce27d8ec99bd558bea0ece1ed68f48bc7b2adc2e87729029
 2ecc6223-25a5-4543-a102-62f958e5745e	file-centric-snapshot-be-translated-descriptions-both-french-dutch.sql	RAN	1	1bc924be8b7923f4ee705e76c4cbe1789220788ac7676133692716ba7733a0b6
 2edc1f50-fcc7-4b55-acad-56672fefacdf	file-centric-snapshot-root-concept-has-non-isa-relationships.sql	RAN	113	b3f98b0d18be31c02651e47805d0819fbfb4f9763ad50408751f212fa3c10cbb
-30947783-78f5-4ffc-a22b-b03d83c5909d	component-centric-expression-association-call-validate-proc.sql	RAN	50	8ee925dd5bbaa87c94a39691870c58e74bba29572fc940de019c1b088d425597
+30947783-78f5-4ffc-a22b-b03d83c5909d	component-centric-expression-association-call-validate-proc.sql	RAN	147	3e9412bb9ebf4487490b3c4239a35adbe302ac5ab43495db33fc3e53a1932a9f
 309d0620-0a32-43a6-9d08-8e6bdefda3be	component-centric-snapshot-concept-unique-id.sql	RAN	1	38a0f101030c8dfb09e1a276abbb32222f0b80a51b4c15cd7504df0fd369bd63
 316f2fb9-ceb1-458f-add9-99c4ba37b8ba	file-centric-snapshot-mdrs-violation-description.sql	RAN	481	4414d36a24ce4bcea8b27d5780415d29a412c0c28cd005b155f64d92438c70d6
 31f5e2c8-b0b9-42ee-a9bf-87d95edad83b	component-centric-snapshot-language-referencedcomponent-unique-per-refset.sql	RAN	2	cd956786ad0ca9c562e69d03b23be5f589dd8ddc3c719b9ac7f3e471b91ad3d6
@@ -117,7 +117,7 @@
 495b0552-9c9d-4356-b4cf-efba6bea3a0d	component-centric-snapshot-illegal-change-for-description-or-concept-inactivation-reason.sql	RAN	2	598c11ee0ca5e4fe7d5fad3e5fe78e8aea5658bea72f79c2e586e2f561e1117b
 4ba823ce-8ae4-4b2e-beb5-e119b822cfe2	component-centric-snapshot-definition-unique-id.sql	RAN	1	1fa436c9f31cc85b6e79ae18597cbd74a238ffe6e694ea5ed708a6ff4b0cbc70
 4bdb1e4d-0ee9-4b5b-a486-cf8c561a3bc1	release-type-snapshot-validation-mapCorrelationOrigin-refset.sql	RAN	3	14c0352994e5fe5649ea322324858a959a0e2c224a8fff75b3a7c5d30edffc6b
-4d1b2244-8971-4e7c-a283-130b93de1564	file-centric-snapshot-standalone-product-must-not-contain-international-module.sql	RAN	280	907c74acc22139896137744a6a51c76011b251d8a2d9eaa65a65b0f226b05631
+4d1b2244-8971-4e7c-a283-130b93de1564	file-centric-snapshot-standalone-product-must-not-contain-international-module.sql	RAN	280	0316e55af9cf679773acf34fff4febfb0443d2124dcc7cd136aa7af5b2e4bd60
 4dbfed80-79b9-11e1-b0c4-0800200c9a66	file-centric-snapshot-inferred-relationship-immutable.sql	RAN	1	49e939e1fd3fc28d526efae41721313595649f871e9fc9ec06356f109a924fe5
 4dc13d91-3970-4be4-8ade-b76e66dc5c13	file-centric-snapshot-mdrs-referenced-module-inactive.sql	RAN	1	c688b66f6789c444af6028a00c99b16be77aca3a89353683426c2b3e5c33d3de
 4dda9849-d0ac-4960-a36d-6fbfdd84cd58	file-centric-snapshot-inferred-additional-relationship.sql	RAN	1	4584d7598ba7a8938a809357b47349c104cece044fbbd4daf5706e2d7f5b9529
@@ -132,7 +132,7 @@
 5491a181-02b0-48a8-bb17-f65c347e9b91	release-type-full-delta-validation-association-refset.sql	RAN	1	612938e9cfa16e2166fa688c4950e44f35f2a4f2cc5fe1585544b030b1e0d2bd
 560e6d0c-64e8-4726-9516-ae7a7606b0b3	release-type-snapshot-unique-description-definition-id.sql	RAN	1	443b507069e8989e63f3928955ccebe6e0ef71aeec1a7da26d3a8fbb8132a91c
 56c6abd0-11c7-409e-b0ed-f9d0f08f2cd7	release-type-snapshot-delta-validation-mrcm-attribute-range-refset.sql	RAN	1	b9d04ed2e437d19b4db71309f15b2dc8eae51f5813aa2656b2da7d21ce0d5522
-57ae69cd-26f0-4001-ba2f-ae56129e2e28	component-centric-snapshot-mrcm-module-scope-valid-mrcmrulerefsetid.sql	RAN	6	c6121f2b69da11b1222a48f448d8be71d3e698c86e480ae06674386de778982d
+57ae69cd-26f0-4001-ba2f-ae56129e2e28	component-centric-snapshot-mrcm-module-scope-valid-mrcmrulerefsetid.sql	RAN	5	ab014cdf4519286fa684fc69859d82c29f1e42eab0cce542fa315f035cbfc3a5
 5a83783e-3366-48bd-a50d-8f3a53812174	file-centric-snapshot-definition-valid conceptid.sql	RAN	7	7ce9ff611aa3487a9cb2c05bc91161add5bf7d91b323bfda91ab078045100f1f
 5c0186f3-0b72-4685-8aad-eff15a7f8880	component-centric-snapshot-description-consistent-semantic-tag.sql	RAN	6	1e8d95cea99ac24913e3c9d736903e08d5408cfb6af9ca26fcf294f38da5f1ef
 5c37bee7-62ad-41f9-93e3-12eb4803e612	release-type-full-delta-validation-extendedmap-refset.sql	RAN	1	3ceb0ac291e3c725bc71134fb2004d7bb5d0b2cdbf64a36fa83accfcb20d7cb0
@@ -144,7 +144,7 @@
 5c37bee7-62ad-41f9-93e3-12eb4803e620	release-type-snapshot-validation-complexmap-refset.sql	RAN	15	8db2e6c50bd87903e7a83453ed2682ba1d26d2c6b78023acbe6ac7276c12b631
 5c37bee7-62ad-41f9-93e3-12eb4803e626	release-type-full-delta-validation-inferred-relationship.sql	RAN	2	23f858dd16a2ce45048014298257ee1f5b60de271d4147ba59b18fe85dae6742
 5c6b6bc0-79b9-11e1-b0c4-0800200c9a66	release-type-snapshot-inferred-relationship-successive-states.sql	RAN	2	41aeca17acaa293acd3428d90539a10da832af984bdf0219c3be3b120c9e4091
-5ca164a8-c451-4204-b1ae-804d0cb890e7	file-centric-delta-changes-are-not-in-expected-modules_EXTENSION.sql	RAN	825	3d3116ebb54a43ee2be42531f8e8d692b6d8e6be909035f9a7a2d58ba2dac4d6
+5ca164a8-c451-4204-b1ae-804d0cb890e7	file-centric-delta-changes-are-not-in-expected-modules_EXTENSION.sql	RAN	837	ead5b0e94d916a996b89dce135a141e72f2bb9c96778667da7d50d6039213f81
 5d0fdbf5-fef6-44b2-aa42-ebb302132178	component-centric-snapshot-mrcm-domain-refset-validate-concept-ids.sql	RAN	4	adb80c37da1fc7c9544a16c6e0c560f0f518c12678589b98a747b34b50700425
 5e203a1f-2b6d-462a-a6f9-93cbc3893611	release-type-delta-validation-extendedmap-refset.sql	RAN	9	d50faad397f9bb8c7b697f1abf76cac4917e12a80ac7034d70ecd0d75798312c
 5e203a1f-2b6d-462a-a6f9-93cbc3893616	release-type-delta-validation-complexmap-refset.sql	RAN	10	6ad023c7508066c0e8b56717313b99564728ab4f014d192f874351c548556029
@@ -214,7 +214,7 @@
 7e70ea3e-c4dd-4ae3-8b75-f0567e44c610	component-centric-snapshot-complexmap-ifa-rule.sql	RAN	4	4874fa47dfc72b7567ff8dc2b779853ce0b0e0c3d57890a34d33960c25282eed
 80463c76-d84e-4a1a-8abb-c5b4d12b5da4	release-type-delta-previous-snapshot-validation-complexmap-refset.sql	RAN	1	b73a981286712c5c10d584b150d5894a87255f2e1a455d8bcb0f9d55fff233dc
 8090d441-7aeb-4a48-bdc3-2545916aa26d	component-centric-snapshot-active-concept-must-have-correct-definition-status-according-to-defined-axioms.sql	RAN	1	106344efc2498687dcdd1cb6ca57533180f45feb0b4c31d9514c411b744a8d54
-81a4f6a9-0f64-4b45-9e9d-310bac0ec4f8	file-centric-delta-changes-are-not-in-expected-modules_EDITION.sql	RAN	825	3d3116ebb54a43ee2be42531f8e8d692b6d8e6be909035f9a7a2d58ba2dac4d6
+81a4f6a9-0f64-4b45-9e9d-310bac0ec4f8	file-centric-delta-changes-are-not-in-expected-modules_EDITION.sql	RAN	825	92d2e252ba7f30430e70428060ab226939d01c8d6567bd43ffed8cf098769160
 82cc38ce-75d6-429e-bf45-551a100bfc52	file-centric-snapshot-description-invalid-descriptiontype.sql	RAN	1	2b89a9a98a3b4831ca2d57e83c9d048c9a21512d94990728298868871b15a7d1
 844f4f15-ac5d-48a6-ba33-f11893cb7a20	file-centric-snapshot-mrcm-module-scope-valid-refsetid.sql	RAN	5	fdfb1c3b92faff866ac7186556b9c25b7945939e33bb32682e7a027ac938b9e7
 8479317e-8459-4362-bee8-628b8220f1e4	component-centric-snapshot-nonhuman-active.sql	RAN	2	64a85d06eb18e6901ccdfe9b5ae859a238619993b10f83fd5276c26c761b98d4
@@ -261,6 +261,7 @@ a5e98088-3dde-45aa-b0e1-ce69b7e313a8	file-centric-snapshot-mdrs-violation-simple
 a5efb25c-d3d9-4150-8ad9-c8101b2c8df0	release-type-delta-validation-association-refset.sql	RAN	4	d4afb7737ac11ddb1e18e4a34b0c9a41c0fb50128c887e7820bf321d31d21938
 a6f78382-91c4-4e0a-a9d6-6d47b1a16979	component-centric-snapshot-expression-association-unique-mapTarget.sql	RAN	1	f6bc965efbc2a6b09df78fb45da4edf85dc30b81c18542d5f0035fc4a32977e8
 a733b706-a8f3-4fcf-9686-77abb2c60d64	file-centric-snapshot-language-unique-fsn-se.sql	RAN	1	b5dcf9d06c00921850436daa66682cde145514baa66b04d999d377a4b5af11e2
+a7e3c1d4-5b28-4f90-8c6a-1d9e0f4b7a32	component-centric-snapshot-annotation-refset-ids-must-be-valid-and-active.sql	RAN	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 ad0f8978-c8a7-4d91-8e3e-a887e4830fec	release-type-full-delta-validation-mrcm-attribute-range-refset.sql	RAN	2	7ed1a2f57f8e45d33b71a832390c6a338cad10ec3aa62c8b141547ea97748c31
 ad7ae768-d14a-4f15-a5cb-4c56b8b4fed6	component-centric-snapshot-simple-map-unique-id.sql	RAN	2	92124116db424a25f7ca6436aab4cac43786220ef9ecd94b637ea31b2e4b5a4e
 b0ce145b-323b-484c-9cdc-25ea021e179d	release-type-full-delta-validation-definition.sql	RAN	2	6d7658efa322488766157a28d5ee12a69a1635e52da28851ded29505d2472453
@@ -274,6 +275,7 @@ b46ec8df-1bfd-4825-be49-f09ed8a0076b	release-type-full-validation-inferred-relat
 b4b5ee89-372f-4ae3-8c18-9c37cf4e932e	component-centric-snomed-ct-expression-validation-proc.sql	RAN	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 b6926fdf-e24a-49ae-a50a-c7c972944804	release-type-full-delta-validation-simple-refset.sql	RAN	4	623f16faf3462308bd3b4f94481544403f276207e025b4b0b00a6b81c23599fb
 b72bc5f4-7afb-4a2e-ac3a-e0f4373b03e6	component-centric-snapshot-active-concept-with-inactivation-reason.sql	RAN	1	4357a773cc74b74cbfa63e6e7cdffe5e4983bc5cb241997c0bce53e19d669676
+b74dee7c-8484-498b-aba3-0bacf368fac7	component-centric-snapshot-refsets-descriptor-attribute-type-validation.sql	RAN	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 b7597328-a11d-4910-b677-91aef3bd3aea	release-type-snapshot-validation-association-refset.sql	RAN	26	42873a360706c7035c5f0a94ea6d1d01b2fc076582f3d84a68dca09df1887ed2
 b7a09892-7124-4a06-b150-7d86b3a75ce4	file-centric-snapshot-language-unique-pt-gb.sql	RAN	180	27bc6fc0a1e539adb41474b7e1c3d6130210310979adbcc9d3338dcfb356d9d0
 b808204b-5608-4865-b334-50a6d113b36b	release-type-snapshot-delta-validation-association-refset.sql	RAN	12	6707ee36f1ab8641fde20982ea0a9f4535a55eaf86b654deae498f43bd7eedd7
@@ -364,7 +366,7 @@ f7117eb0-7cd6-11e1-b0c4-0800200c9a66	component-centric-snapshot-historical-assoc
 f7bd336c-4ced-48e3-881c-b61e23a19530	component-centric-delta-inactive-concepts-must-have-active-PT.sql	RAN	2	210249b4b75e9b6f433424ed2bf016a686eabd035ae55b6e33fd68ea448d701a
 f8e7d6c5-b4a3-4291-8e7d-6c5b4a392817	file-centric-snapshot-descriptor-unique-attribute-key.sql	RAN	1	38d7e45e2d2601d27c6da27168e63b67ea90cdd1f0bb9819c9632f98140b42ca
 fbfc4fd1-f10d-4fc2-889f-df0e089df4b7	release-type-delta-previous-snapshot-validation-relationship-concrete-values.sql	RAN	1	5ab12006fc942c6ae8711386c1e1ce6c54496346186c01b5449d2a67e3c0c5f4
-fc0f240c-4a07-4995-acf6-52a7f41f2ce6	component-centric-snapshot-refsets-descriptor-validation.sql	RAN	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+fc0f240c-4a07-4995-acf6-52a7f41f2ce6	component-centric-snapshot-refsets-descriptor-attribute-description-validation.sql	RAN	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 fc24db60-7856-11e1-b0c4-0800200c9a66	file-centric-snapshot-language-unique-id.sql	RAN	3	d8c95bc2e753941cdf0279b65485b4a51b788e2228ec6b89b30008a2eea072fd
 fd8ed390-94e9-4fd9-9e20-902a24273dca	release-type-full-validation-stated-relationship.sql	RAN	3	637131803237f8ff7fb938d5bf6d932bff6ffce50e68a91111e03df5d1538492
 ff94e202-39b9-47a1-bd69-3bd3d1a4210e	file-centric-snapshot-language-unique-fsn-ee.sql	RAN	1	4cfce39320e9efc41cfee79d0651e883831cd615b15dfea84e07af90c4d18d0c

@@ -153,7 +153,7 @@ public class RVFAssertionsRegressIntegrationTest extends IntegrationTest {
             }
         }
         assertEquals(29, mdrsAssertions.size());
-        assertEquals(285, assertions.size());
+        assertEquals(287, assertions.size());
         assertEquals(109, releaseTypeAssertions.size());
     }
 
@@ -166,7 +166,7 @@ public class RVFAssertionsRegressIntegrationTest extends IntegrationTest {
 
     @org.junit.jupiter.api.Test
     public void testTotalAssertions() {
-        assertEquals(360, assertionService.count().longValue());
+        assertEquals(362, assertionService.count().longValue());
     }
 
     @Test
@@ -184,7 +184,7 @@ public class RVFAssertionsRegressIntegrationTest extends IntegrationTest {
     @org.junit.jupiter.api.Test
     public void testGetAssertionsForCommonAuthoring() {
         AssertionGroup group = assertionService.getAssertionGroupByName("common-authoring");
-        assertEquals(81, group.getAssertions().size());
+        assertEquals(83, group.getAssertions().size());
     }
 
     @Test
@@ -220,17 +220,12 @@ public class RVFAssertionsRegressIntegrationTest extends IntegrationTest {
             // and produced no report at all, so a single known engine defect
             // hid the state of the other hundred.
             //
-            // Two do this today, and both are MySQL's own:
-            //   02cf4438  validate_inactivated_component_module selects t1.id
-            //             from every %_d table and identifier_d has no id
-            //             column. IHTSDO/snomed-release-validation-assertions#6
-            //             fixes it, and it is the one divergence the nightly A/B
-            //             still carries in ci/known-engine-divergences.json.
-            //   6c37bee7  the ExpressionAssociationRefset derivative check.
-            //
-            // Recording -1 keeps the comparison exact: when either is fixed the
-            // expected file stops matching and this test says so, which is the
-            // whole point of having it.
+            // None does at corpus daee4e8. The last two were MySQL's own and
+            // are fixed upstream: 02cf4438 (and four more module-id procedure
+            // assertions) by VAL-556, which stops the procedures selecting id
+            // from identifier_d; 6c37bee7...e619 by 0c20efe, the missing
+            // semicolon before its commit. A -1 in the expected files now
+            // means a new defect, and recording it keeps the comparison exact.
 
             if (result.getTotalFailed() > 0) {
                 failureCounter++;
