@@ -7,6 +7,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -355,6 +356,62 @@ class DuckStorePacksTest {
 						packOf("amtv4", "2026.09.1", requiring(UUID_B, "b.sql",
 								"{\"pack\": \"international\", \"atLeast\": \"2026.07.27\"}")))));
 		assertTrue(String.join("", e.getConflicts()).contains("cannot be checked"),
+				e.getMessage());
+	}
+
+	@Test
+	void versionsOrderByDateThenBySequence() {
+		// 2026.12.17 < 2026.12.17.1 < 2026.12.17.2 < 2026.12.18: a bare date is
+		// the first store of its day, .N the Nth after it.
+		List<String> ordered = List.of("2026.12.17", "2026.12.17.1", "2026.12.17.2", "2026.12.18");
+		for (int i = 0; i < ordered.size(); i++) {
+			for (int j = 0; j < ordered.size(); j++) {
+				assertEquals(Integer.compare(i, j),
+						DuckStorePacks.compareDateVersions(ordered.get(i), ordered.get(j)),
+						ordered.get(i) + " <=> " + ordered.get(j));
+			}
+		}
+	}
+
+	@Test
+	void aSequenceNumberIsANumberNotAString() {
+		// A string compare puts .9 above .10.
+		assertEquals(1, DuckStorePacks.compareDateVersions("2026.12.17.10", "2026.12.17.9"));
+		assertEquals(-1, DuckStorePacks.compareDateVersions("2026.12.17.9", "2026.12.17.10"));
+		assertEquals(1, DuckStorePacks.compareDateVersions("2026.12.18", "2026.12.17.123456789"));
+	}
+
+	@Test
+	void aMalformedVersionIsStillRefused() {
+		for (String malformed : List.of("", "v2", "2026.9.1", "2026.12.7", "2026.12.17.",
+				"2026.12.17.0", "2026.12.17.01", "2026.12.17.1.1", "2026.12.17.x", "2026.12.17.-1",
+				" 2026.12.17", "2026.12.17 ", "2026.12.17.1234567890", "2026-12-17", "2026.12.17.\u0661")) {
+			assertNull(DuckStorePacks.compareDateVersions(malformed, "2026.12.17"),
+					"'" + malformed + "' was ordered");
+			assertNull(DuckStorePacks.compareDateVersions("2026.12.17", malformed),
+					"'" + malformed + "' was ordered");
+		}
+		assertNull(DuckStorePacks.compareDateVersions(null, "2026.12.17"));
+	}
+
+	@Test
+	void anAtLeastRequirementOrdersSequencedVersions() throws Exception {
+		// Through the merge, not just the comparator: a .N base satisfies a bare
+		// date floor, and a floor one sequence above it is refused.
+		assertEquals(2, DuckStorePacks.merge(List.of(
+				packOf("international", "2026.12.17.1",
+						pack(UUID_A, "a.sql", "SELECT 1", MACRO_A, "h1")),
+				packOf("amtv4", "2026.12.17", requiring(UUID_B, "b.sql",
+						"{\"pack\": \"international\", \"atLeast\": \"2026.12.17\"}"))))
+				.assertions().size());
+		DuckStorePacks.ConflictException e = assertThrows(
+				DuckStorePacks.ConflictException.class,
+				() -> DuckStorePacks.merge(List.of(
+						packOf("international", "2026.12.17.9",
+								pack(UUID_A, "a.sql", "SELECT 1", MACRO_A, "h1")),
+						packOf("amtv4", "2026.12.18", requiring(UUID_B, "b.sql",
+								"{\"pack\": \"international\", \"atLeast\": \"2026.12.17.10\"}")))));
+		assertTrue(String.join("", e.getConflicts()).contains("international@2026.12.17.9"),
 				e.getMessage());
 	}
 

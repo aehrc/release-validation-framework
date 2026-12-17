@@ -252,10 +252,12 @@ Proven on the real 360 + 560 pair:
       what this pack calls
 
 **Versions are dates, so the comparison is defined rather than assumed.**
-`YYYY.MM.DD` is parsed field by field; anything else is **refused as
-uncomparable**, not sorted. A lexicographic compare happens to order that exact
-shape and silently mis-orders everything else — `2026.9.1` above `2026.10.1` —
-and "it happens to sort correctly" is not a comparison.
+`YYYY.MM.DD`, or `YYYY.MM.DD.N` for a further store on a date already used, is
+parsed field by field - a bare date before its `.1`, and N as a number, so
+`2026.12.17.10` is after `2026.12.17.9`. Anything else is **refused as
+uncomparable**, not sorted. A lexicographic compare happens to order the bare
+date and silently mis-orders everything else — `2026.9.1` above `2026.10.1`,
+`.9` above `.10` — and "it happens to sort correctly" is not a comparison.
 
 **An unknown requirement key is refused, not ignored**, at publish and at load.
 An ignored requirement is worse than no requirement: it reads as a checked
