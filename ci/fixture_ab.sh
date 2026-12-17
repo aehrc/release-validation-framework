@@ -11,42 +11,44 @@
 # No Docker, no cluster, no release download: the MySQL side is the generic
 # Linux tarball run unprivileged, exactly as ci/engine_ab_stack.sh does it in CI.
 #
-#   ci/fixture_ab.sh                      # all three SQL groups
+#   ci/fixture_ab.sh                      # the default groups below
 #   ci/fixture_ab.sh release-type-validation
 #
-# WHAT IT SHOWS TODAY, and read this before believing a number:
+# WHICH GROUPS, AND WHY NOT JUST THE THREE CATEGORIES. A category group takes
+# only the assertions keyworded with that category ALONE
+# (AssertionGroupImporter's default-category rule), so release-type-validation,
+# file-centric-validation and component-centric-validation select 175 of the
+# 360 assertions in the store. Every multi-keyword assertion - INT, AU, US,
+# mdrs, LOINC, extension-only, STANDALONE_RELEASE, the per-country ones - was
+# outside the gate, and six live divergences sat there unbaselined while the
+# gate passed. The default names enough groups to select all 331 assertions
+# that any group in groups.xml selects; the union is what runs, so naming more
+# groups costs nothing. Most of the list is there for one or two assertions
+# each: LoincEdition for the LOINC ones, simplex-release for extension-only,
+# standalone-release for STANDALONE_RELEASE, int-authoring for one INT,US
+# assertion, and one edition per country-keyworded assertion. Of the 29 the
+# groups leave out, 16 are `resource` helpers every run executes anyway, and 13
+# (12 ICD-9-CM, one INT) are in no group, so no group-based run reaches them.
 #
-#   mysql    run=247  ARCHIVE_STRUCTURAL 56 failed  SQL 190, findings in 0
-#   duckdb   run=247  ARCHIVE_STRUCTURAL 56 failed  SQL 189, findings in 136
+# NOT loinc-authoring, nor "every group in groups.xml". loinc-authoring selects
+# no assertion in the DuckDB store, DuckAssertionService.getAssertionGroupByName
+# returns null for a group that selects nothing, and the run is then refused
+# with HTTP 412 ("Assertion groups requested: ... but found in RVF: ...").
+# MySQL creates every group in groups.xml, empty or not, and accepts it. Naming
+# it would refuse the DuckDB leg for a group that adds no assertion anyway.
 #
-# The two engines agree EXACTLY on the 56 structural failures - the fixture is
-# 2013 data and does not satisfy today's column patterns - and disagree entirely
-# on the SQL side, because the MySQL leg's assertions see no rows. That is not
-# yet explained, and these are the things it is NOT:
+# WHAT IT SHOWS TODAY (2026-12-17, the default groups):
 #
-#   * extraction. ReleaseImporter.unzipRelease on the package this script builds
-#     yields 21 snapshot, 20 full and 20 delta files with the right names.
-#   * the table shape. The generated DDL for concept_s matches the fixture
-#     header column for column.
-#   * the data. Loading that file by hand into that DDL with LOAD DATA LOCAL
-#     INFILE inserts all 19 rows.
-#   * the server. local_infile is ON and secure_file_priv is NULL.
-#   * the loader not being reached. RVF issues 115 load statements - 57 + 58,
-#     both releases - naming the fixture's own files.
+#   both     run=398  SQL 347  ARCHIVE_STRUCTURAL 51  failures 372
+#   398 joined, 391 identical, 7 divergent, all 7 in the baselines
 #
-# What it looks like: NEITHER release reaches MySQL's schemas. Every SQL
-# assertion in release-type-validation compares the release against its
-# previous, and empty-against-empty is 0 findings for all of them, which is
-# exactly the shape of MySQL's report. The log carries
-# `Previous release ... not found from Module Storage Coordinator` and then
-# creates the schema anyway, so the run proceeds green over nothing - the
-# vacuous pass this project exists to remove, in the incumbent.
-#
-# Until that is answered the MySQL column here is not evidence, and this script
-# is a DuckDB regression harness with an unexplained MySQL leg beside it. Note
-# the CI A/B does NOT have this problem - build 16337 had MySQL finding real
-# failures on a real release - so it is this fixture or this path, not MySQL.
-# See duck/PLAN.md 3.15.
+# Both legs load both releases and find real failures. The empty MySQL leg this
+# header used to describe was an LF-only fixture read by the CRLF loader; the
+# fixture is CRLF now, and pack() below still normalises any LF file. The 7
+# divergences are one DuckDB defect (a trailing space that PAD SPACE hides on
+# MySQL) and six assertions MySQL abandons mid-run on an error; each is in
+# ci/known-fixture-divergences.json or ci/known-engine-divergences.json with
+# its upstream fix.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -54,7 +56,11 @@ cd "$(dirname "$0")/.."
 # IDs, assignment to it is silently ignored, and "$GROUPS" then expands to a
 # gid - which RVF answers with HTTP 412 and no explanation. It cost this
 # project a run once already; ci/README-engine-ab.md records it.
-ASSERTION_GROUPS="${*:-release-type-validation file-centric-validation component-centric-validation}"
+DEFAULT_GROUPS="release-type-validation file-centric-validation component-centric-validation
+  InternationalEdition AustralianEdition USEdition LoincEdition standalone-release
+  simplex-release int-authoring BelgianEdition SwissEdition DanishEdition
+  EstonianEdition IrishEdition NorwegianEdition SwedishEdition"
+ASSERTION_GROUPS="${*:-$DEFAULT_GROUPS}"
 FIXTURES="src/test/resources"
 PROSPECTIVE="SnomedCT_RegressionTest_20130731"
 PREVIOUS="SnomedCT_RegressionTest_20130131"

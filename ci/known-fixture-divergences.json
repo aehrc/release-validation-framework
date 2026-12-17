@@ -8,8 +8,18 @@
     "loads ci/known-engine-divergences.json, whose entries are engine defects",
     "rather than release facts, and which therefore do apply here.",
     "",
+    "STATE 2026-12-17, the default groups of ci/fixture_ab.sh (every assertion",
+    "any group selects, no longer only the three single-keyword category",
+    "groups): 398 assertions joined, 391 identical (98.2%), 7 divergent - the six",
+    "entries below and 02cf4438 in ci/known-engine-divergences.json. Both legs",
+    "report 372 failures. All six were outside the three category groups, which",
+    "is why the gate passed while they diverged, and each is fixed upstream in",
+    "the assertion corpus by a commit our pin (0160dd2) does not yet include.",
+    "When the pin moves past a fixedBy commit, the gate lists that entry as no",
+    "longer diverging: delete it then.",
+    "",
     "STATE 2026-09-10, all three SQL groups: 210 assertions joined, 209 identical",
-    "(99.5%), 1 divergent - the entry below. MySQL 159 failures, DuckDB 158.",
+    "(99.5%), 1 divergent - since retired, see RETIRED below. MySQL 159 failures, DuckDB 158.",
     "",
     "THE FIVE RAGGED-ROW ENTRIES ARE GONE, and how they went is the point of this",
     "arm. They were 20 malformed rows across both fixtures: a TAB inside three",
@@ -49,7 +59,127 @@
     "candidate-higher": "DuckDB reports more failures than MySQL for an assertion",
     "incumbent-higher": "MySQL reports more failures than DuckDB for an assertion"
   },
-  "divergences": {},
+  "divergences": {
+    "19423070-7118-45bd-98ba-6d0dc18bc619": {
+      "direction": "candidate-higher",
+      "appliesTo": "component-centric-snapshot-description-fsn-synonym-text (InternationalEdition, int-authoring)",
+      "assertionUuids": ["19423070-7118-45bd-98ba-6d0dc18bc619"],
+      "observed": "MySQL 59, DuckDB 126, both executed",
+      "cause": [
+        "DuckDB is wrong here. The assertion strips the semantic tag with",
+        "replace(term, concat('(', substring_index(term, '(', -1)), ''), which",
+        "leaves the space that preceded the tag, then matches that against",
+        "synonym terms. MySQL compares VARCHAR with PAD SPACE, so 'Foo ' equals",
+        "'Foo'; DuckDB compares exactly, so an FSN with a matching synonym is",
+        "reported as having none.",
+        "DuckBinder's PAD SPACE rewrite covers GROUP BY term only, not this."
+      ],
+      "evidence": [
+        "Wrapping the stripped term in rtrim() in the published statement of",
+        "src/main/resources/duck/store.json moves only this assertion, 126 -> 59,",
+        "matching MySQL. assertion-digests.tsv carries 126 for the shipped store."
+      ],
+      "fixedBy": "IHTSDO/snomed-release-validation-assertions 66b90e8 (VAL-570), which adds that rtrim()",
+      "slug": "duckdb-keeps-trailing-space-of-stripped-fsn",
+      "class": "duckdb-keeps-trailing-space-of-stripped-fsn"
+    },
+    "0145fbad-f067-41ff-b700-cf54fc639e21": {
+      "direction": "candidate-higher",
+      "appliesTo": "file-centric-snapshot-correct-module-id, on a package with an Identifier file",
+      "assertionUuids": ["0145fbad-f067-41ff-b700-cf54fc639e21"],
+      "observed": "MySQL 458 with failureMessage Unknown column 'id' in 'field list'; DuckDB 826",
+      "cause": [
+        "MySQL is the failing side. validate_module_id",
+        "(scripts/resource/file-centric-moduleid-validation-proc.sql) cursors over",
+        "every '%\\_s' table and selects id from each. identifier_s has no id",
+        "column (RF2 keys it on alternateidentifier), so the dynamic statement for",
+        "it raises and the procedure stops: MySQL's count is the tables before",
+        "identifier_s only. The fixture ships an Identifier file. The store's",
+        "unrolled form names only tables with an id, so DuckDB runs them all.",
+        "Same cause as 02cf4438 in ci/known-engine-divergences.json."
+      ],
+      "evidence": [
+        "MySQL report failureMessage: 'Error executing SQL command object Nested",
+        "exception : java.sql.SQLSyntaxErrorException: Unknown column 'id' in",
+        "'field list'' - ci/fixture_ab.sh, 2026-12-17."
+      ],
+      "fixedBy": "IHTSDO/snomed-release-validation-assertions de7d791 (VAL-556), which limits the cursor to tables with id and moduleid columns",
+      "slug": "mysql-errors-on-identifier-having-no-id-column",
+      "class": "mysql-errors-on-identifier-having-no-id-column"
+    },
+    "81a4f6a9-0f64-4b45-9e9d-310bac0ec4f8": {
+      "direction": "candidate-higher",
+      "appliesTo": "file-centric-delta-changes-are-not-in-expected-modules_EDITION, on a package with an Identifier file",
+      "assertionUuids": ["81a4f6a9-0f64-4b45-9e9d-310bac0ec4f8"],
+      "observed": "MySQL 457 with failureMessage Unknown column 'id' in 'field list'; DuckDB 825",
+      "cause": [
+        "As 0145fbad, in the edition expected-modules procedure",
+        "(file-centric-changes-are-in-exepected-modules-validation-edition-proc.sql),",
+        "whose cursor is every '%\\_d' table: it stops at identifier_d."
+      ],
+      "evidence": [
+        "MySQL report failureMessage: Unknown column 'id' in 'field list' -",
+        "ci/fixture_ab.sh, 2026-12-17."
+      ],
+      "fixedBy": "IHTSDO/snomed-release-validation-assertions de7d791 (VAL-556)",
+      "slug": "mysql-errors-on-identifier-having-no-id-column",
+      "class": "mysql-errors-on-identifier-having-no-id-column"
+    },
+    "5ca164a8-c451-4204-b1ae-804d0cb890e7": {
+      "direction": "candidate-higher",
+      "appliesTo": "file-centric-delta-changes-are-not-in-expected-modules_EXTENSION, on a package with an Identifier file",
+      "assertionUuids": ["5ca164a8-c451-4204-b1ae-804d0cb890e7"],
+      "observed": "MySQL 461 with failureMessage Unknown column 'id' in 'field list'; DuckDB 825",
+      "cause": [
+        "As 81a4f6a9, in the extension variant of the procedure",
+        "(file-centric-changes-are-in-exepected-modules-validation-extension-proc.sql)."
+      ],
+      "evidence": [
+        "MySQL report failureMessage: Unknown column 'id' in 'field list' -",
+        "ci/fixture_ab.sh, 2026-12-17."
+      ],
+      "fixedBy": "IHTSDO/snomed-release-validation-assertions de7d791 (VAL-556)",
+      "slug": "mysql-errors-on-identifier-having-no-id-column",
+      "class": "mysql-errors-on-identifier-having-no-id-column"
+    },
+    "4d1b2244-8971-4e7c-a283-130b93de1564": {
+      "direction": "candidate-higher",
+      "appliesTo": "file-centric-snapshot-standalone-product-must-not-contain-international-module, on a package with an Identifier file",
+      "assertionUuids": ["4d1b2244-8971-4e7c-a283-130b93de1564"],
+      "observed": "MySQL 126 with failureMessage Unknown column 'id' in 'field list'; DuckDB 280",
+      "cause": [
+        "As 0145fbad, in validate_stand_alone_product_module_id",
+        "(file-centric-stand-alone-product-moduleid-validation-proc.sql), whose",
+        "cursor is every '%\\_s' table: it stops at identifier_s."
+      ],
+      "evidence": [
+        "MySQL report failureMessage: Unknown column 'id' in 'field list' -",
+        "ci/fixture_ab.sh, 2026-12-17."
+      ],
+      "fixedBy": "IHTSDO/snomed-release-validation-assertions de7d791 (VAL-556)",
+      "slug": "mysql-errors-on-identifier-having-no-id-column",
+      "class": "mysql-errors-on-identifier-having-no-id-column"
+    },
+    "6c37bee7-62ad-41f9-93e3-12eb4803e619": {
+      "direction": "candidate-higher",
+      "appliesTo": "release-type-snapshot-delta-validation-expression-association-refset (LoincEdition)",
+      "assertionUuids": ["6c37bee7-62ad-41f9-93e3-12eb4803e619"],
+      "observed": "MySQL -1 with a syntax error near 'commit'; DuckDB 2",
+      "cause": [
+        "MySQL is the failing side. The script's last insert has no terminating",
+        "semicolon before the following 'commit;', so MySQL parses the two as one",
+        "statement and rejects it, abandoning the assertion. The DuckDB store's",
+        "statements were split and transpiled at publish time, so DuckDB runs it."
+      ],
+      "evidence": [
+        "MySQL report failureMessage: 'You have an error in your SQL syntax; ...",
+        "near 'commit' at line 35' - ci/fixture_ab.sh, 2026-12-17."
+      ],
+      "fixedBy": "IHTSDO/snomed-release-validation-assertions 0c20efe, which adds the missing semicolon",
+      "slug": "mysql-syntax-error-before-commit",
+      "class": "mysql-syntax-error-before-commit"
+    }
+  },
   "coverage": {
     "_README": [
       "Assertions one engine reports that the other does not. Zero here, and it",

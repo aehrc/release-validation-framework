@@ -94,7 +94,7 @@ stages:
               workdir: $(workdir)
 
           - task: Bash@3
-            displayName: 'International arm: all three groups'
+            displayName: 'International arm: every grouped assertion'
             inputs:
               targetType: 'inline'
               script: |
@@ -110,9 +110,9 @@ stages:
                 # own wait reports "mysql engine did not come up" - the symptom
                 # two steps from the cause.
                 export LD_LIBRARY_PATH="$(mysqlLibs)${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-                ci/fixture_ab.sh release-type-validation \
-                                 file-centric-validation \
-                                 component-centric-validation
+                # No arguments: the default groups live in the script, beside
+                # the header that says why each one is there.
+                ci/fixture_ab.sh
 
           - task: Bash@3
             displayName: 'AMT arm, where the corpus and store exist'
