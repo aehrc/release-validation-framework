@@ -44,6 +44,8 @@ class ValidationRunnerTest {
 	private MRCMValidationService mrcmValidationService;
 	@Mock
 	private TraceabilityComparisonService traceabilityComparisonService;
+	@Mock
+	private FailureArchiveCollector failureArchiveCollector;
 
 	@InjectMocks
 	private ValidationRunner runner;
