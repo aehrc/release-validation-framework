@@ -1,7 +1,10 @@
 package org.ihtsdo.rvf.core.service;
 
+import org.ihtsdo.otf.rest.exception.BusinessServiceException;
 import org.ihtsdo.rvf.core.service.config.ValidationRunConfig;
 import org.ihtsdo.rvf.core.service.pojo.ValidationStatusReport;
+
+import java.util.concurrent.ExecutionException;
 
 /**
  * The SQL-assertion pass of a validation, whichever engine performs it.
@@ -29,13 +32,8 @@ public interface SqlAssertionValidationService {
 	/**
 	 * Runs the SQL assertions and returns {@code statusReport}, filled in.
 	 *
-	 * <p>Declares {@code throws Exception} because the MySQL implementation
-	 * throws and the DuckDB one does not, and forcing them to agree here would
-	 * change one of them. {@code ValidationRunner} submits this as a
-	 * {@code Callable}, so a thrown exception surfaces from {@code Future.get()}
-	 * exactly as it does today; the DuckDB implementation reports failures on
-	 * the status report instead, which is the better contract but not one to
-	 * impose on the incumbent as a side effect of extracting an interface.
+	 * <p>{@link ValidationRunner} submits this as a {@code Callable}, so a
+	 * thrown exception surfaces from {@code Future.get()}.
 	 *
 	 * @param statusReport carries an empty {@code ValidationReport} the
 	 *                     implementation fills in rather than replaces - that is
@@ -43,5 +41,6 @@ public interface SqlAssertionValidationService {
 	 *                     merges
 	 */
 	ValidationStatusReport runRF2Validations(ValidationRunConfig validationConfig,
-			ValidationStatusReport statusReport) throws Exception;
+			ValidationStatusReport statusReport)
+			throws BusinessServiceException, ExecutionException, InterruptedException;
 }
