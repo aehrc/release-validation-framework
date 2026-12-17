@@ -113,6 +113,14 @@ class RF2FileStructureTesterScanTest {
 		assertAgrees(b.toString());
 	}
 
+	/** scan() reads 8192 chars at a time; a CR as the last char of a buffer must still pair with the next LF. */
+	@Test
+	void terminatorSplitAcrossTheReadBuffer() {
+		String firstBuffer = "x".repeat(8191);
+		assertAgrees(firstBuffer + "\r\nb\r\n");
+		assertAgrees(firstBuffer + "\rb\r\n");
+	}
+
 	private void assertAgrees(String content) {
 		Reference expected = reference(content);
 		RF2FileStructureTester.FileScan actual;
