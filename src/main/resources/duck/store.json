@@ -180,8 +180,8 @@
   "mrcmattributerangerefset_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, rangeconstraint VARCHAR, attributerule VARCHAR, rulestrengthid BIGINT, contenttypeid BIGINT",
   "mrcmdomainrefset_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, domainconstraint VARCHAR, parentdomain VARCHAR, proximalprimitiveconstraint VARCHAR, proximalprimitiverefinement VARCHAR, domaintemplateforprecoordination VARCHAR, domaintemplateforpostcoordination VARCHAR, guideurl VARCHAR",
   "descriptiontyperefset_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, descriptionformat BIGINT, descriptionlength INTEGER",
-  "attributevaluemap_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, maptarget VARCHAR, value VARCHAR",
-  "extendedassociation_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, targetcomponentid BIGINT, value VARCHAR",
+  "attributevaluemap_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, maptype VARCHAR, targetsnomedctsubstance VARCHAR",
+  "extendedassociation_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, targetadministeredform BIGINT, targetmanufacturedform VARCHAR",
   "componentannotationstringvaluerefset_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, languagedialectcode VARCHAR, typeid BIGINT, value VARCHAR",
   "memberannotationstringvaluerefset_f": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, referencedmemberid VARCHAR, languagedialectcode VARCHAR, typeid BIGINT, value VARCHAR",
   "identifier_f": "alternateidentifier VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, identifierschemeid BIGINT, referencedcomponentid BIGINT",
@@ -209,8 +209,8 @@
   "mrcmattributerangerefset_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, rangeconstraint VARCHAR, attributerule VARCHAR, rulestrengthid BIGINT, contenttypeid BIGINT",
   "mrcmdomainrefset_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, domainconstraint VARCHAR, parentdomain VARCHAR, proximalprimitiveconstraint VARCHAR, proximalprimitiverefinement VARCHAR, domaintemplateforprecoordination VARCHAR, domaintemplateforpostcoordination VARCHAR, guideurl VARCHAR",
   "descriptiontyperefset_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, descriptionformat BIGINT, descriptionlength INTEGER",
-  "attributevaluemap_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, maptarget VARCHAR, value VARCHAR",
-  "extendedassociation_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, targetcomponentid BIGINT, value VARCHAR",
+  "attributevaluemap_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, maptype VARCHAR, targetsnomedctsubstance VARCHAR",
+  "extendedassociation_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, targetadministeredform BIGINT, targetmanufacturedform VARCHAR",
   "componentannotationstringvaluerefset_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, languagedialectcode VARCHAR, typeid BIGINT, value VARCHAR",
   "memberannotationstringvaluerefset_s": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, referencedmemberid VARCHAR, languagedialectcode VARCHAR, typeid BIGINT, value VARCHAR",
   "identifier_s": "alternateidentifier VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, identifierschemeid BIGINT, referencedcomponentid BIGINT",
@@ -247,8 +247,8 @@
   "mrcmattributerangerefset_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, rangeconstraint VARCHAR, attributerule VARCHAR, rulestrengthid BIGINT, contenttypeid BIGINT",
   "mrcmdomainrefset_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, domainconstraint VARCHAR, parentdomain VARCHAR, proximalprimitiveconstraint VARCHAR, proximalprimitiverefinement VARCHAR, domaintemplateforprecoordination VARCHAR, domaintemplateforpostcoordination VARCHAR, guideurl VARCHAR",
   "descriptiontyperefset_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, descriptionformat BIGINT, descriptionlength INTEGER",
-  "attributevaluemap_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, maptarget VARCHAR, value VARCHAR",
-  "extendedassociation_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, targetcomponentid BIGINT, value VARCHAR",
+  "attributevaluemap_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, maptype VARCHAR, targetsnomedctsubstance VARCHAR",
+  "extendedassociation_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, targetadministeredform BIGINT, targetmanufacturedform VARCHAR",
   "componentannotationstringvaluerefset_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, languagedialectcode VARCHAR, typeid BIGINT, value VARCHAR",
   "memberannotationstringvaluerefset_d": "id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, referencedcomponentid BIGINT, referencedmemberid VARCHAR, languagedialectcode VARCHAR, typeid BIGINT, value VARCHAR",
   "identifier_d": "alternateidentifier VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, identifierschemeid BIGINT, referencedcomponentid BIGINT",
@@ -282,7 +282,7 @@
  "prerequisites": [
   {
    "file": "pre-requisites.sql",
-   "sha256": "11cd1716b1910f92",
+   "sha256": "bf67b75a61d864a7",
    "statements": [
     "DROP TABLE IF EXISTS concept_active",
     "CREATE TABLE concept_active AS SELECT * FROM concept_s AS concepts WHERE active = 1",
@@ -4416,9 +4416,9 @@
  },
  "pack": {
   "name": "international",
-  "version": "2026.12.11",
+  "version": "2026.12.12",
   "corpusRef": "",
-  "digest": "sha256:e8e84a6dafd2cd78b8fec760a0efbf11477cc02b7e7152271f684888d3758b2c",
+  "digest": "sha256:3a692e3b831c130c0de4646f820ffa8e1baded0e04f9499f20a8058f0adb99a5",
   "assertions": 362
  }
 }

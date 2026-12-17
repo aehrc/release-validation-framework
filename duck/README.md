@@ -59,7 +59,7 @@ Then, from a checkout of `aehrc/rvf`:
       --ddl            <this repo>/src/main/resources/sql/create-tables-mysql.sql \
       --manifest-root  <this repo>/snomed-release-validation-assertions \
       --no-derive-uuids \
-      --pack-version   2026.12.11 \
+      --pack-version   2026.12.12 \
       --out            <this repo>/src/main/resources/duck/store.json
 
     cd <this repo> && mvn -o test -Dtest=BundledStoreMatchesCorpusTest
@@ -70,7 +70,7 @@ are corpus scripts no manifest entry declares, so RVF never runs them on either
 engine. The publisher **refuses to write a store with zero assertions** — an
 empty store reports no findings and therefore passes every validation.
 
-    pack         international 2026.12.11 sha256:e8e84a6dafd2cd78 (corpus not a checkout)
+    pack         international 2026.12.12 sha256:3a692e3b831c130c (corpus not a checkout)
 
 The version is the **assertion corpus's own commit date**, not the build's: a
 rebuild of unchanged inputs must produce the same identity, and dates are
@@ -86,13 +86,16 @@ it, the publisher takes the clone's commit date - `2026.12.11` at this pin -
 which the AU overlay does not change, so the patched store would claim the
 same version as the unpatched one while running different SQL for 7
 assertions. The version is the later of the pin's commit date and the date of
-the latest AU patch, and must stay later than every version published before
+the latest AU patch (or of any other change to the store's inputs), and must stay later than every version published before
 it: the pack is ordered by version ("requires at least"), so reusing or
 predating one would let an older store count as the same or newer pack. It is
-`2026.12.11` (pin `daee4e8`; before that `2026.10.07`, the latest AU patch
-over `0160dd2`). With an explicit version the identity line reads
+`2026.12.12`: the pin `daee4e8` gave `2026.12.11`, and the VAL-554 column
+renames in the DDL and `prerequisites/` changed the store's SQL on the same
+pin, so a day was added (before that `2026.10.07`, the latest AU patch over
+`0160dd2`). With an explicit version the identity line reads
 `corpus not a checkout`, because no commit ref is recorded. Bump the version
-again on the next change to the pin or to `assertions-au/`; when the change
+again on the next change to the pin, to `assertions-au/`, or to either input
+below; when the change
 is an AU patch dated the same day as the pin, add a day.
 
 ## The two inputs that are not the corpus

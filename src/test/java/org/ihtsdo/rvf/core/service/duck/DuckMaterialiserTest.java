@@ -241,31 +241,32 @@ class DuckMaterialiserTest {
 	}
 
 	/**
-	 * AU's extended association refset carries column names the DDL does not
-	 * have at all, because RVF pours it into a generic shape positionally. There
-	 * is nothing to match by name, so the load stays positional - which is also
-	 * what MySQL does. Pinned so that "load by name" does not quietly become
-	 * "fail to load anything whose names we do not recognise".
+	 * A file can carry column names the DDL does not have at all - here an
+	 * extended association refset whose producer named the targets differently
+	 * from the AU headers the DDL follows. There is nothing to match by name, so
+	 * the load stays positional - which is also what MySQL does. Pinned so that
+	 * "load by name" does not quietly become "fail to load anything whose names
+	 * we do not recognise".
 	 */
 	@Test
 	void aFileWhoseColumnNamesTheDdlDoesNotDeclareStillLoadsPositionally(@TempDir Path release)
 			throws Exception {
 		write(release, "Snapshot/Refset/Content/der2_ccRefset_ExtendedAssociationSnapshot_AU1000036_20260831.txt", """
-				id	effectiveTime	active	moduleId	refsetId	referencedComponentId	targetAdministeredForm	targetManufacturedForm
+				id	effectiveTime	active	moduleId	refsetId	referencedComponentId	targetComponentId	value
 				a1	20260831	1	32506021000036107	900	111	222	333
 				""");
 		Map<String, String> columns = Map.of("extendedassociation_s",
-				"id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, "
-				+ "refsetid BIGINT, referencedcomponentid BIGINT, targetcomponentid BIGINT, value BIGINT");
+				"id VARCHAR, effectivetime VARCHAR, active VARCHAR, moduleid BIGINT, refsetid BIGINT, "
+				+ "referencedcomponentid BIGINT, targetadministeredform BIGINT, targetmanufacturedform BIGINT");
 
 		try (Connection con = DriverManager.getConnection("jdbc:duckdb:")) {
 			DuckMaterialiser.materialise(con, release, "prospective", columns);
 			try (Statement st = con.createStatement();
-					ResultSet rs = st.executeQuery(
-							"SELECT targetcomponentid, value FROM prospective.extendedassociation_s")) {
+					ResultSet rs = st.executeQuery("SELECT targetadministeredform, targetmanufacturedform"
+							+ " FROM prospective.extendedassociation_s")) {
 				assertTrue(rs.next());
-				assertEquals(222L, rs.getLong("targetcomponentid"));
-				assertEquals(333L, rs.getLong("value"));
+				assertEquals(222L, rs.getLong("targetadministeredform"));
+				assertEquals(333L, rs.getLong("targetmanufacturedform"));
 			}
 		}
 	}

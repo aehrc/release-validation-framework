@@ -1062,7 +1062,7 @@ def author_map_refset_files(r: Rows):
         ('a0000001-0000-4000-8000-000000000004', eff, '1', module, '900000000000489007', '703860006', '', 'fourth'),
         # - 13: no value at all
         ('a0000001-0000-4000-8000-000000000005', eff, '1', module, real_refset, '703860006', '', ''),
-        # - 14: two active rows agreeing on refset, component, target and value
+        # - 14: two active rows agreeing on refset, component, mapType and targetSnomedCtSubstance
         ('a0000001-0000-4000-8000-000000000006', eff, '1', module, real_refset, '703860006', 'same', 'same'),
         ('a0000001-0000-4000-8000-000000000007', eff, '1', module, real_refset, '703860006', 'same', 'same'),
     ]
@@ -1168,7 +1168,7 @@ FILES = {
     # appended to - which the merge handles: nothing existing means nothing kept.
     'der2_csRefset_AttributeValueMap': (
         ['id', 'effectiveTime', 'active', 'moduleId', 'refsetId',
-         'referencedComponentId', 'mapTarget', 'value'], 'attrvaluemap', ''),
+         'referencedComponentId', 'mapType', 'targetSnomedCtSubstance'], 'attrvaluemap', ''),
     'der2_iRefset_SimpleMap': (
         ['id', 'effectiveTime', 'active', 'moduleId', 'refsetId',
          'referencedComponentId', 'mapTarget'], 'imaprefset', ''),
