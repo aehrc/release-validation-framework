@@ -43,32 +43,38 @@ public class RF2FileStructureTester {
 		startTime = new Date();
 		List<String> fileNames = resourceManager.getFileNamesLargestFirst();
 		try (ExecutorService executorService = Executors.newCachedThreadPool()) {
-			List<Future<Boolean>> futures = new ArrayList<>();
+			List<Future<?>> futures = new ArrayList<>();
 			for (final String fileName : fileNames) {
 				if (!fileName.endsWith(".txt")) {
 					continue;
 				}
-				Future<Boolean> task = executorService.submit(() -> runTestForFile(fileName));
-				futures.add(task);
+				futures.add(executorService.submit(() -> runTestForFile(fileName)));
 			}
-			for (Future<Boolean> task : futures) {
+			for (Future<?> task : futures) {
 				try {
 					task.get();
-				} catch (InterruptedException | ExecutionException e) {
-					LOGGER.error("Task failed when structure testing due to:", e);
-					validationLog.executionError("Error", "Failed to check file due to:" + e.fillInStackTrace());
+				} catch (InterruptedException e) {
+					Thread.currentThread().interrupt();
+					logTaskFailure(e);
+				} catch (ExecutionException e) {
+					logTaskFailure(e);
 				}
 			}
 		}
 	}
 	
-	private boolean runTestForFile(String fileName) {
+	private void logTaskFailure(Exception e) {
+		LOGGER.error("Task failed when structure testing due to:", e);
+		validationLog.executionError("Error", "Failed to check file due to:" + e.fillInStackTrace());
+	}
+
+	private void runTestForFile(String fileName) {
 		FileScan scan;
 		try (BufferedReader reader = resourceManager.getReader(fileName, StandardCharsets.UTF_8)) {
 			scan = scan(reader);
 		} catch (Exception e) {
 			validationLog.executionError("Error", "Failed to read file:" + fileName);
-			return true;
+			return;
 		}
 
 		if (scan.totalLine() == 0) {
@@ -92,7 +98,6 @@ public class RF2FileStructureTester {
 			testReport.addError(scan.totalLine() + "-0", startTime, fileName, resourceManager.getFilePath(), fileName + " ast line terminator",TEST_TYPE, null,
 					actualResult.toString(), "the last line is terminated with CR+LF",null);
 		}
-		return true;
 	}
 
 	/**
@@ -121,101 +126,109 @@ public class RF2FileStructureTester {
 	 * 2.39s alone. {@code Scanner} was the most expensive of the three because it
 	 * tokenises with the regex engine.
 	 *
-	 * <p>The token count is reproduced exactly rather than approximated:
-	 * {@code Scanner} splits on each CRLF and returns the trailing segment only
-	 * when it is non-empty, so the count is the number of CRLF occurrences plus
-	 * one when anything follows the last of them. Adjacent CRLFs yield empty
-	 * tokens, which that formula counts, as Scanner does.
+	 * <p>The token count is reproduced exactly rather than approximated; see
+	 * {@link TerminatorScanner#scannerTokens} for the rule.
 	 */
 	static FileScan scan(java.io.Reader reader) throws java.io.IOException {
 		char[] buffer = new char[8192];
-		int totalLine = 0;
-		int crlfCount = 0;
-		long charsRead = 0;
-		long endOfLastCrlf = 0;
-		boolean pendingCarriageReturn = false;
-		boolean lineHasContent = false;
-		boolean firstSegmentEmpty = false;
-		String lastTerminator = "";
+		TerminatorScanner scanner = new TerminatorScanner();
 		int read;
 		while ((read = reader.read(buffer)) != -1) {
 			for (int i = 0; i < read; i++) {
-				char c = buffer[i];
-				charsRead++;
-				if (pendingCarriageReturn) {
-					pendingCarriageReturn = false;
-					if (c == '\n') {
-						totalLine++;
-						crlfCount++;
-						if (charsRead == 2) {
-							// The very first two characters, so the segment before
-							// this delimiter is empty.
-							firstSegmentEmpty = true;
-						}
-						endOfLastCrlf = charsRead;
-						lastTerminator = RF2_LINE_SEPARATOR;
-						lineHasContent = false;
-						continue;
-					}
-					// A lone CR ended that line; fall through and treat c as the
-					// first character of the next one.
-					totalLine++;
-					lastTerminator = "\r";
-					lineHasContent = false;
-				}
-				if (c == '\r') {
-					pendingCarriageReturn = true;
-				} else if (c == '\n') {
-					totalLine++;
-					lastTerminator = "\n";
-					lineHasContent = false;
-				} else {
-					lineHasContent = true;
-				}
+				scanner.accept(buffer[i]);
 			}
 		}
-		if (pendingCarriageReturn) {
-			totalLine++;
-			lastTerminator = "\r";
-			lineHasContent = false;
-		}
-		if (lineHasContent) {
-			// A final line with no terminator at all.
-			totalLine++;
-			lastTerminator = "";
-		}
-		return new FileScan(totalLine, scannerTokens(crlfCount, charsRead, endOfLastCrlf, firstSegmentEmpty),
-				lastTerminator);
+		return scanner.finish();
 	}
 
-	/**
-	 * The token count {@code Scanner.useDelimiter("\r\n")} would produce, which
-	 * is what the previous implementation compared against the line count.
-	 *
-	 * <p>Its rule is NOT "one token per delimiter". Splitting on every CRLF gives
-	 * {@code crlfCount + 1} segments, and Scanner returns all of them except an
-	 * empty FIRST segment and an empty LAST one:
-	 *
-	 * <pre>
-	 *   "a\r\nb\r\n"       -&gt; a, b, ""       -&gt; ["a", "b"]      2
-	 *   "a\r\n\r\nb\r\n"   -&gt; a, "", b, ""   -&gt; ["a", "", "b"]  3   interior empties KEPT
-	 *   "\r\n"            -&gt; "", ""         -&gt; []              0   both dropped
-	 *   "\r\n\r\n"        -&gt; "", "", ""     -&gt; [""]            1
-	 * </pre>
-	 *
-	 * <p>Getting this wrong is not academic: a file whose first line is empty
-	 * would report 1 token against 1 line and lose the line-terminator error it
-	 * should have raised. Verified against a real {@code Scanner} over fourteen
-	 * shapes covering every arrangement of leading, interior and trailing
-	 * delimiters, and pinned by RF2FileStructureTesterScanTest.
-	 */
-	private static int scannerTokens(final int crlfCount, final long charsRead,
-			final long endOfLastCrlf, final boolean firstSegmentEmpty) {
-		if (crlfCount == 0) {
-			return charsRead == 0 ? 0 : 1;
+	private static final class TerminatorScanner {
+		private int totalLine;
+		private int crlfCount;
+		private long charsRead;
+		private long endOfLastCrlf;
+		private boolean pendingCarriageReturn;
+		private boolean lineHasContent;
+		private boolean firstSegmentEmpty;
+		private String lastTerminator = "";
+
+		void accept(char c) {
+			charsRead++;
+			if (pendingCarriageReturn) {
+				pendingCarriageReturn = false;
+				if (c == '\n') {
+					endCrlfLine();
+					return;
+				}
+				// A lone CR ended that line; fall through and treat c as the
+				// first character of the next one.
+				endLine("\r");
+			}
+			if (c == '\r') {
+				pendingCarriageReturn = true;
+			} else if (c == '\n') {
+				endLine("\n");
+			} else {
+				lineHasContent = true;
+			}
 		}
-		final int segments = crlfCount + 1;
-		final boolean lastSegmentEmpty = charsRead == endOfLastCrlf;
-		return segments - (firstSegmentEmpty ? 1 : 0) - (lastSegmentEmpty ? 1 : 0);
+
+		private void endCrlfLine() {
+			crlfCount++;
+			if (charsRead == 2) {
+				// The very first two characters, so the segment before
+				// this delimiter is empty.
+				firstSegmentEmpty = true;
+			}
+			endOfLastCrlf = charsRead;
+			endLine(RF2_LINE_SEPARATOR);
+		}
+
+		private void endLine(String terminator) {
+			totalLine++;
+			lastTerminator = terminator;
+			lineHasContent = false;
+		}
+
+		FileScan finish() {
+			if (pendingCarriageReturn) {
+				pendingCarriageReturn = false;
+				endLine("\r");
+			}
+			if (lineHasContent) {
+				// A final line with no terminator at all.
+				endLine("");
+			}
+			return new FileScan(totalLine, scannerTokens(), lastTerminator);
+		}
+
+		/**
+		 * The token count {@code Scanner.useDelimiter("\r\n")} would produce, which
+		 * is what the previous implementation compared against the line count.
+		 *
+		 * <p>Its rule is NOT "one token per delimiter". Splitting on every CRLF gives
+		 * {@code crlfCount + 1} segments, and Scanner returns all of them except an
+		 * empty FIRST segment and an empty LAST one:
+		 *
+		 * <pre>
+		 *   "a\r\nb\r\n"       -&gt; a, b, ""       -&gt; ["a", "b"]      2
+		 *   "a\r\n\r\nb\r\n"   -&gt; a, "", b, ""   -&gt; ["a", "", "b"]  3   interior empties KEPT
+		 *   "\r\n"            -&gt; "", ""         -&gt; []              0   both dropped
+		 *   "\r\n\r\n"        -&gt; "", "", ""     -&gt; [""]            1
+		 * </pre>
+		 *
+		 * <p>Getting this wrong is not academic: a file whose first line is empty
+		 * would report 1 token against 1 line and lose the line-terminator error it
+		 * should have raised. Verified against a real {@code Scanner} over fourteen
+		 * shapes covering every arrangement of leading, interior and trailing
+		 * delimiters, and pinned by RF2FileStructureTesterScanTest.
+		 */
+		private int scannerTokens() {
+			if (crlfCount == 0) {
+				return charsRead == 0 ? 0 : 1;
+			}
+			final int segments = crlfCount + 1;
+			final boolean lastSegmentEmpty = charsRead == endOfLastCrlf;
+			return segments - (firstSegmentEmpty ? 1 : 0) - (lastSegmentEmpty ? 1 : 0);
+		}
 	}
 }

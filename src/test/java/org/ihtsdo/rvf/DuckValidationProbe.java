@@ -103,7 +103,7 @@ public final class DuckValidationProbe {
 				System.getProperty("probe.memory", ""), false,
 				// Cache knobs too, so the probe can measure it as a benchmark point.
 				System.getProperty("probe.cache.dir", ""),
-				Double.parseDouble(System.getProperty("probe.cache.gb", "0")),
+				Double.parseDouble(System.getProperty("probe.cache.gb", "0")), 1000, 1000,
 				noAssertionService());
 
 		long t0 = System.currentTimeMillis();

@@ -332,7 +332,8 @@ class DuckDbValidationServiceExtensionTest {
 		new DuckDbValidationService(reportService, archiveCollector(), whitelistService,
 				new ReleaseAcquisitionService(),
 				new DuckStoreLocator(storeFile.toString(), corpus.toString()),
-				corpus.toString(), work.toString(), "empty-rf2-snapshot.zip", "qa_result", 0, "", false, "", 0, noAssertionService())
+				corpus.toString(), work.toString(), "empty-rf2-snapshot.zip", "qa_result", 0, "", false, "", 0, 1000, 1000,
+				noAssertionService())
 				.runValidations(config, releases, "storage/", status);
 		return status;
 	}

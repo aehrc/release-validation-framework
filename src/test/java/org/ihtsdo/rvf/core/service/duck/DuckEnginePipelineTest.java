@@ -132,7 +132,8 @@ class DuckEnginePipelineTest {
 		// DuckAssertionSource::findAll IS the supplier the extractor wants -
 		// assertions carrying their resolved groups, from the store. No
 		// AssertionService, so nothing here needs MySQL.
-		new DuckFailuresExtractor(con, "rvf_results.qa_result", whitelistService, source::findAll)
+		new DuckFailuresExtractor(con, "rvf_results.qa_result", whitelistService, source::findAll,
+				1000, 1000, List.of("prospective"))
 				.extractTestResults(items, config);
 
 		TestRunItem inactive = items.stream()
@@ -178,7 +179,8 @@ class DuckEnginePipelineTest {
 		// DuckAssertionSource::findAll IS the supplier the extractor wants -
 		// assertions carrying their resolved groups, from the store. No
 		// AssertionService, so nothing here needs MySQL.
-		new DuckFailuresExtractor(con, "rvf_results.qa_result", whitelistService, source::findAll)
+		new DuckFailuresExtractor(con, "rvf_results.qa_result", whitelistService, source::findAll,
+				1000, 1000, List.of("prospective"))
 				.extractTestResults(items, config);
 
 		TestRunItem inactive = items.stream()
