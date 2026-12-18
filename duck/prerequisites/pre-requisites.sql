@@ -81,7 +81,7 @@ create index attributevaluemap_idx_active on attributevaluemap_active(active)//
 create index attributevaluemap_idx_moduleid on attributevaluemap_active(moduleid)//
 create index attributevaluemap_idx_refsetid on attributevaluemap_active(refsetid)//
 create index attributevaluemap_idx_referencedcomponentid on attributevaluemap_active(referencedcomponentid)//
-create index attributevaluemap_idx_maptarget on attributevaluemap_active(maptarget)//
+create index attributevaluemap_idx_maptype on attributevaluemap_active(maptype)//
 
 drop table if exists extendedassociation_active//
 CREATE TABLE extendedassociation_active ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci AS
@@ -92,8 +92,8 @@ create index extendedassociation_idx_active on extendedassociation_active(active
 create index extendedassociation_idx_moduleid on extendedassociation_active(moduleid)//
 create index extendedassociation_idx_refsetid on extendedassociation_active(refsetid)//
 create index extendedassociation_idx_referencedcomponentid on extendedassociation_active(referencedcomponentid)//
-create index extendedassociation_idx_targetcomponentid on extendedassociation_active(targetcomponentid)//
-create index extendedassociation_idx_value on extendedassociation_active(value)//
+create index extendedassociation_idx_targetadministeredform on extendedassociation_active(targetadministeredform)//
+create index extendedassociation_idx_targetmanufacturedform on extendedassociation_active(targetmanufacturedform)//
 
 drop table if exists identifier_active//
 CREATE TABLE identifier_active ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci AS

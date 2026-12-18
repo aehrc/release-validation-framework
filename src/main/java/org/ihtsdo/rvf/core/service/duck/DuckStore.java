@@ -130,8 +130,8 @@ public final class DuckStore {
 	 * it.
 	 *
 	 * <p>The digest is CHECKED here rather than copied. A digest a runtime only
-	 * repeats is a claim; one it recomputes is a fact, and the cost is 360
-	 * hashes of a uuid and a hash on a path that already parsed a 600KB tree.
+	 * repeats is a claim; one it recomputes is a fact, and the cost is a hash per
+	 * statement on a path that already parsed a 600KB tree.
 	 */
 	public Optional<PackRecord> identity() throws IOException {
 		JsonNode pack = root.path("pack");
@@ -139,12 +139,13 @@ public final class DuckStore {
 			return Optional.empty();
 		}
 		String declared = pack.path("digest").asText("");
-		String actual = assertionDigest();
+		String actual = digest();
 		if (!declared.equals(actual)) {
 			throw new IOException("store " + pack.path("name").asText("?") + "@"
 					+ pack.path("version").asText("?") + " declares digest "
-					+ declared + " but its assertions hash to " + actual
-					+ ". The store has been edited since it was published, so its "
+					+ declared + " but its contents hash to " + actual
+					+ ". The store has been edited since it was published, or was "
+					+ "published by a publisher that digested less of it, so its "
 					+ "identity does not describe what it would run.");
 		}
 		return Optional.of(new PackRecord(
@@ -157,41 +158,70 @@ public final class DuckStore {
 	/**
 	 * {@code sha256} over everything this store would EXECUTE.
 	 *
-	 * <p>The publisher's definition, reproduced exactly: the sorted
-	 * {@code uuid \t source hash} pairs, then {@code --}, then the sorted
-	 * {@code prerequisite file \t hash} pairs.
+	 * <p>The publisher's definition ({@code publish_store.store_digest}),
+	 * reproduced exactly - four sections joined by a {@code --} line:
+	 * <ol>
+	 * <li>per assertion, sorted by uuid: {@code uuid \t source hash \t sql hash};
+	 * <li>per prerequisite, sorted by file: {@code file \t source hash \t sql hash};
+	 * <li>the sql hash of {@code ports}, in order;
+	 * <li>per table, sorted: {@code table \t columns} from {@code tableColumns}.
+	 * </ol>
+	 * A sql hash is the sha256 of the statements' own sha256s joined by newlines.
 	 *
 	 * <p>Over identities rather than the serialised store, so key order,
-	 * indentation and a later added field cannot change it. Over the
-	 * PREREQUISITES too, because they build the tables every assertion reads: a
-	 * store with a changed pre-requisites.sql runs differently while its
-	 * assertion set is untouched, and a digest blind to that cannot answer
-	 * "would this reproduce the old report".
+	 * indentation and a later added field cannot change it. Over the compiled
+	 * statements and ports, not only the source hashes, because those are what
+	 * runs: the ports and every translation are the publisher's own SQL, and a
+	 * change to either left a source-hash digest untouched while the store ran
+	 * differently. Over the prerequisites because they build the tables every
+	 * assertion reads, and over {@code tableColumns} because tables are created
+	 * and loaded from it.
 	 */
-	public String assertionDigest() {
-		StringBuilder material = new StringBuilder();
+	public String digest() {
 		JsonNode assertions = root.path("assertions");
 		List<String> uuids = new ArrayList<>();
 		assertions.fieldNames().forEachRemaining(uuids::add);
 		Collections.sort(uuids);
-		for (int i = 0; i < uuids.size(); i++) {
-			if (i > 0) {
-				material.append('\n');
-			}
-			material.append(uuids.get(i)).append('\t')
-					.append(assertions.path(uuids.get(i)).path("sha256").asText(""));
+		List<String> assertionLines = new ArrayList<>();
+		for (String uuid : uuids) {
+			JsonNode a = assertions.path(uuid);
+			assertionLines.add(uuid + '\t' + a.path("sha256").asText("") + '\t'
+					+ sqlHash(a.path("statements")));
 		}
 		List<String> prerequisites = new ArrayList<>();
 		for (JsonNode node : root.path("prerequisites")) {
 			prerequisites.add(node.path("file").asText() + '\t'
-					+ node.path("sha256").asText(""));
+					+ node.path("sha256").asText("") + '\t' + sqlHash(node.path("statements")));
 		}
 		Collections.sort(prerequisites);
-		material.append("\n--\n").append(String.join("\n", prerequisites));
+		JsonNode tableColumns = root.path("tableColumns");
+		List<String> tables = new ArrayList<>();
+		tableColumns.fieldNames().forEachRemaining(tables::add);
+		Collections.sort(tables);
+		List<String> tableLines = new ArrayList<>();
+		for (String table : tables) {
+			tableLines.add(table + '\t' + tableColumns.path(table).asText());
+		}
+		String material = String.join("\n", assertionLines)
+				+ "\n--\n" + String.join("\n", prerequisites)
+				+ "\n--\n" + sqlHash(root.path("ports"))
+				+ "\n--\n" + String.join("\n", tableLines);
+		return "sha256:" + sha256Hex(material);
+	}
+
+	/** sha256 over a statement list, order-sensitive: the hashes of each, joined. */
+	private static String sqlHash(JsonNode statements) {
+		List<String> hashes = new ArrayList<>();
+		for (JsonNode statement : statements) {
+			hashes.add(sha256Hex(statement.asText()));
+		}
+		return sha256Hex(String.join("\n", hashes));
+	}
+
+	private static String sha256Hex(String text) {
 		try {
-			MessageDigest sha = MessageDigest.getInstance("SHA-256");
-			return "sha256:" + HexFormat.of()
-					.formatHex(sha.digest(material.toString().getBytes(StandardCharsets.UTF_8)));
+			return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
+					.digest(text.getBytes(StandardCharsets.UTF_8)));
 		} catch (NoSuchAlgorithmException e) {
 			throw new IllegalStateException("no SHA-256", e);
 		}

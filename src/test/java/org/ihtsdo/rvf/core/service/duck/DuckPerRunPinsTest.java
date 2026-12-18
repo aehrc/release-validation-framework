@@ -71,7 +71,7 @@ class DuckPerRunPinsTest {
 
 	/** One assertion per store, counting rows in the prospective release. */
 	private static String store(String uuid, String file) {
-		return """
+		String json = """
 				{
 				 "formatVersion": 1,
 				 "generator": {"tool": "DuckPerRunPinsTest"},
@@ -96,8 +96,14 @@ class DuckPerRunPinsTest {
 				 "pack": {"name": "international-fixture", "version": "2026.07.27",
 				          "digest": "%s", "assertions": 1}
 				}
-				""".formatted(uuid, file, sourceHash(file), file, file, moduleFor(file),
-				digestOf(uuid, sourceHash(file)));
+				""".formatted(uuid, file, sourceHash(file), file, file, moduleFor(file), "DIGEST");
+		// The digest the publisher would declare. Not what this test is about, so
+		// taken from DuckStore rather than restated; DuckStorePacksTest spells it out.
+		try {
+			return json.replace("\"DIGEST\"", "\"" + DuckStore.parse(json).digest() + "\"");
+		} catch (IOException e) {
+			throw new IllegalStateException(e);
+		}
 	}
 
 	/**
@@ -420,11 +426,6 @@ class DuckPerRunPinsTest {
 
 	private static String sourceOf(String file) {
 		return "-- " + file + "\ninsert into qa_result select 1;\n";
-	}
-
-	/** The publisher's digest for a one-assertion, no-prerequisite store. */
-	private static String digestOf(String uuid, String sourceHash) {
-		return "sha256:" + sha256Hex(uuid + "\t" + sourceHash + "\n--\n");
 	}
 
 	private static String sourceHash(String file) {
