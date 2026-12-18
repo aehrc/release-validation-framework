@@ -26,6 +26,8 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -132,11 +134,11 @@ public class ValidationRunner {
 			// Update reports and status after validations run
 			report.sortAssertionLists();
 			final Calendar endTime = Calendar.getInstance();
-			final long timeTaken = (endTime.getTimeInMillis() - startTime.getTimeInMillis()) / 60000;
-			logger.info("Finished execution with runId : {} in {} minutes ", validationConfig.getRunId(), timeTaken);
+			final long timeTaken = (endTime.getTimeInMillis() - startTime.getTimeInMillis()) / 1000;
+			logger.info("Finished execution with runId : {} in {}s, by step: {}", validationConfig.getRunId(), timeTaken, report.getStepTimeTakenInSeconds());
 			statusReport.setStartTime(startTime.getTime());
 			statusReport.setEndTime(endTime.getTime());
-			report.setTimeTakenInSeconds(timeTaken*60);
+			report.setTimeTakenInSeconds(timeTaken);
 			State state = statusReport.getFailureMessages().isEmpty() ? State.COMPLETE : State.FAILED;
 			updateRvfState(validationConfig, state);
 			updateExecutionSummary(statusReport, validationConfig);
@@ -182,13 +184,14 @@ public class ValidationRunner {
 	 * fast enough that structural is a visible fraction of the run.
 	 */
 	private void doRunValidations(ValidationRunConfig validationConfig, ValidationStatusReport statusReport) throws Exception {
+		Map<TestType, Long> stepTimes = new ConcurrentHashMap<>();
 		Map<String, Future<ValidationStatusReport>> taskMap = new HashMap<>();
 		try (ExecutorService executorService = Executors.newFixedThreadPool(5)) {
 			StringBuilder statusMessages = new StringBuilder();
 
 			ValidationStatusReport structuralStatusReport = new ValidationStatusReport(validationConfig);
 			structuralStatusReport.setResultReport(new ValidationReport());
-			taskMap.put("Structure Tests", executorService.submit(() -> {
+			taskMap.put("Structure Tests", submitTimed(executorService, TestType.ARCHIVE_STRUCTURAL, stepTimes, validationConfig, () -> {
 				runRF2StructureTests(validationConfig, structuralStatusReport);
 				return structuralStatusReport;
 			}));
@@ -198,7 +201,8 @@ public class ValidationRunner {
 				reportService.writeProgress(statusMessages.toString(), validationConfig.getStorageLocation());
 				ValidationStatusReport sqlValidationStatusReport = new ValidationStatusReport(validationConfig);
 				sqlValidationStatusReport.setResultReport(new ValidationReport());
-				taskMap.put("SQL Assertions", executorService.submit(() -> sqlAssertionValidationService.runRF2Validations(validationConfig, sqlValidationStatusReport)));
+				taskMap.put("SQL Assertions", submitTimed(executorService, TestType.SQL, stepTimes, validationConfig,
+						() -> sqlAssertionValidationService.runRF2Validations(validationConfig, sqlValidationStatusReport)));
 			}
 
 			if (validationConfig.isEnableDrools()) {
@@ -206,7 +210,8 @@ public class ValidationRunner {
 				reportService.writeProgress(statusMessages.toString(), validationConfig.getStorageLocation());
 				ValidationStatusReport droolsValidationStatusReport = new ValidationStatusReport(validationConfig);
 				droolsValidationStatusReport.setResultReport(new ValidationReport());
-				taskMap.put("Drools Assertions", executorService.submit(() -> droolsValidationService.runDroolsAssertions(validationConfig, droolsValidationStatusReport)));
+				taskMap.put("Drools Assertions", submitTimed(executorService, TestType.DROOL_RULES, stepTimes, validationConfig,
+						() -> droolsValidationService.runDroolsAssertions(validationConfig, droolsValidationStatusReport)));
 			}
 
 			if (validationConfig.isEnableMRCMValidation()) {
@@ -214,7 +219,8 @@ public class ValidationRunner {
 				reportService.writeProgress(statusMessages.toString(), validationConfig.getStorageLocation());
 				ValidationStatusReport mrcmValidationStatusReport = new ValidationStatusReport(validationConfig);
 				mrcmValidationStatusReport.setResultReport(new ValidationReport());
-				taskMap.put("MRCM Validation", executorService.submit(() -> mrcmValidationService.runMRCMAssertionTests(mrcmValidationStatusReport, validationConfig)));
+				taskMap.put("MRCM Validation", submitTimed(executorService, TestType.MRCM, stepTimes, validationConfig,
+						() -> mrcmValidationService.runMRCMAssertionTests(mrcmValidationStatusReport, validationConfig)));
 			}
 
 			if (validationConfig.isEnableTraceabilityValidation()) {
@@ -222,7 +228,7 @@ public class ValidationRunner {
 				reportService.writeProgress(statusMessages.toString(), validationConfig.getStorageLocation());
 				ValidationStatusReport traceabilityComparisonReport = new ValidationStatusReport(validationConfig);
 				traceabilityComparisonReport.setResultReport(new ValidationReport());
-				taskMap.put("Traceability Comparison", executorService.submit(() -> {
+				taskMap.put("Traceability Comparison", submitTimed(executorService, TestType.TRACEABILITY, stepTimes, validationConfig, () -> {
 					traceabilityComparisonService.runTraceabilityComparison(traceabilityComparisonReport, validationConfig);
 					return traceabilityComparisonReport;
 				}));
@@ -231,6 +237,7 @@ public class ValidationRunner {
 			for (Map.Entry<String, Future<ValidationStatusReport>> entry : taskMap.entrySet()) {
 				mergeValidationStatusReports(statusReport, entry.getValue().get());
 			}
+			statusReport.getResultReport().setStepTimeTakenInSeconds(stepTimes);
 		}
 
 		// After the merge, and only here.
@@ -246,6 +253,24 @@ public class ValidationRunner {
 		// validator still has SQL rows staged, and leaving them unassembled would
 		// both lose the archive and leak the fragment.
 		failureArchiveCollector.assemble(validationConfig.getStorageLocation());
+	}
+
+	private Future<ValidationStatusReport> submitTimed(ExecutorService executorService, TestType step, Map<TestType, Long> stepTimes,
+			ValidationRunConfig validationConfig, Callable<ValidationStatusReport> task) {
+		return executorService.submit(() -> {
+			long start = System.currentTimeMillis();
+			try {
+				return task.call();
+			} finally {
+				recordStepTime(stepTimes, step, start, validationConfig);
+			}
+		});
+	}
+
+	private void recordStepTime(Map<TestType, Long> stepTimes, TestType step, long start, ValidationRunConfig validationConfig) {
+		long seconds = (System.currentTimeMillis() - start) / 1000;
+		stepTimes.put(step, seconds);
+		logger.info("{} finished in {}s for runId {}", step, seconds, validationConfig.getRunId());
 	}
 
 	private void updateRvfState(final ValidationRunConfig config, final State state) throws JsonProcessingException, JMSException {
