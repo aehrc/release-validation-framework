@@ -22,8 +22,8 @@ set -euo pipefail
 TREE=${TREE:-/Users/mcm184/Projects/rvf-catchup}
 TAG=${TAG:-rvf-gate:catchup}
 JDK=${JDK:-/Users/mcm184/Library/Java/JavaVirtualMachines/jdk-25.0.4+7/Contents/Home}
-ASSERTIONS_REF=${ASSERTIONS_REF:-0160dd2ee830cf77e10678de753c8fc06de671d6}
-EXPECT_SQL=${EXPECT_SQL:-453}   # scripts in corpus 0160dd2
+ASSERTIONS_REF=${ASSERTIONS_REF:-daee4e82cdd901056ceaf7bd227566e525cd66d0}
+EXPECT_SQL=${EXPECT_SQL:-455}   # scripts in corpus daee4e8
 
 export JAVA_HOME="$JDK"
 export PATH="$JAVA_HOME/bin:$PATH"

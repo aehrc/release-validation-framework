@@ -18,7 +18,7 @@
 # only the assertions keyworded with that category ALONE
 # (AssertionGroupImporter's default-category rule), so release-type-validation,
 # file-centric-validation and component-centric-validation select 175 of the
-# 360 assertions in the store. Every multi-keyword assertion - INT, AU, US,
+# 360 assertions in the store at pin 0160dd2. Every multi-keyword assertion - INT, AU, US,
 # mdrs, LOINC, extension-only, STANDALONE_RELEASE, the per-country ones - was
 # outside the gate, and six live divergences sat there unbaselined while the
 # gate passed. The default names enough groups to select all 331 assertions
@@ -37,18 +37,19 @@
 # MySQL creates every group in groups.xml, empty or not, and accepts it. Naming
 # it would refuse the DuckDB leg for a group that adds no assertion anyway.
 #
-# WHAT IT SHOWS TODAY (2026-12-17, the default groups):
+# WHAT IT SHOWS TODAY (2026-12-17, the default groups, pin daee4e8):
 #
-#   both     run=398  SQL 347  ARCHIVE_STRUCTURAL 51  failures 372
-#   398 joined, 391 identical, 7 divergent, all 7 in the baselines
+#   both     run=400  SQL 349  ARCHIVE_STRUCTURAL 51  failures 372
+#   400 joined, 400 identical, 0 divergent
 #
 # Both legs load both releases and find real failures. The empty MySQL leg this
 # header used to describe was an LF-only fixture read by the CRLF loader; the
 # fixture is CRLF now, and pack() below still normalises any LF file. The 7
-# divergences are one DuckDB defect (a trailing space that PAD SPACE hides on
-# MySQL) and six assertions MySQL abandons mid-run on an error; each is in
-# ci/known-fixture-divergences.json or ci/known-engine-divergences.json with
-# its upstream fix.
+# divergences the wider groups first exposed (398 joined, 391 identical at pin
+# 0160dd2) were one DuckDB defect (a trailing space that PAD SPACE hides on
+# MySQL) and six assertions MySQL abandoned mid-run on an error. The pin bump to
+# daee4e8 carries the upstream fix for each, and their baseline entries are
+# retired (ci/known-fixture-divergences.json, ci/known-engine-divergences.json).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

@@ -1,6 +1,6 @@
 {
   "assertionType" : "component-centric-validation",
-  "totalAssertionsRun" : 96,
+  "totalAssertionsRun" : 98,
   "totalAssertionsFailed" : 93,
   "results" : [ {
     "assertionName" : "Active concepts must have correct definition status according to defined axioms.",
@@ -474,6 +474,11 @@
     } ],
     "totalFailed" : 1
   }, {
+    "assertionName" : "Active Component Annotation refset members must use a valid referencedComponentId and typeId.",
+    "assertionUuid" : "a7e3c1d4-5b28-4f90-8c6a-1d9e0f4b7a32",
+    "firstNInstances" : [ ],
+    "totalFailed" : 0
+  }, {
     "assertionName" : "IDs must be unique in the Simple Map Refset Snapshot file.",
     "assertionUuid" : "ad7ae768-d14a-4f15-a5cb-4c56b8b4fed6",
     "firstNInstances" : [ {
@@ -592,6 +597,11 @@
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 1
+  }, {
+    "assertionName" : "A refset with a refsetDescriptor that is a subset of another refset with a refsetDescriptor must have Attribute Types equal to, or specialisations of, the parent's in the same column.",
+    "assertionUuid" : "b74dee7c-8484-498b-aba3-0bacf368fac7",
+    "firstNInstances" : [ ],
+    "totalFailed" : 0
   }, {
     "assertionName" : "There is one and only one CTV3 simple map refset member per concept.",
     "assertionUuid" : "bab42070-7f25-11e1-b0c4-0800200c9a66",
@@ -1363,7 +1373,7 @@
     } ],
     "totalFailed" : 2
   }, {
-    "assertionName" : "Any refset with a refsetDescriptor record, that is a subset of another refset with a refsetDescriptor record, must have a refsetDescriptor that is either the same, or a specialisation of the parent's refset.",
+    "assertionName" : "A refset with a refsetDescriptor that is a subset of another refset with a refsetDescriptor must have Attribute Descriptions equal to, or specialisations of, the parent's in the same column.",
     "assertionUuid" : "fc0f240c-4a07-4995-acf6-52a7f41f2ce6",
     "firstNInstances" : [ ],
     "totalFailed" : 0
@@ -1862,7 +1872,7 @@
     "firstNInstances" : [ {
       "conceptId" : "363787002",
       "detail" : "Concept: id=363787002 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1870,7 +1880,7 @@
     }, {
       "conceptId" : "704346009",
       "detail" : "Concept: id=704346009 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1878,7 +1888,7 @@
     }, {
       "conceptId" : "386053000",
       "detail" : "Concept: id=386053000 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1886,7 +1896,7 @@
     }, {
       "conceptId" : "246501002",
       "detail" : "Concept: id=246501002 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1894,7 +1904,7 @@
     }, {
       "conceptId" : "703447009",
       "detail" : "Concept: id=703447009 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1902,7 +1912,7 @@
     }, {
       "conceptId" : "704327008",
       "detail" : "Concept: id=704327008 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1910,7 +1920,7 @@
     }, {
       "conceptId" : "119297000",
       "detail" : "Concept: id=119297000 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1918,7 +1928,7 @@
     }, {
       "conceptId" : "704347000",
       "detail" : "Concept: id=704347000 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1926,7 +1936,7 @@
     }, {
       "conceptId" : "414237002",
       "detail" : "Concept: id=414237002 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
@@ -1934,13 +1944,13 @@
     }, {
       "conceptId" : "704319004",
       "detail" : "Concept: id=704319004 referenced in the ExpressionAssociationRefset SNAPSHOT is unknown.",
-      "componentId" : null,
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
       "skipModuleCheck" : false
     } ],
-    "totalFailed" : 50
+    "totalFailed" : 147
   }, {
     "assertionName" : "IDs must be unique in the Concept Snapshot file.",
     "assertionUuid" : "309d0620-0a32-43a6-9d08-8e6bdefda3be",
@@ -2316,16 +2326,8 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mrcmmodulescoperefset_s",
       "skipModuleCheck" : false
-    }, {
-      "conceptId" : "723596005",
-      "detail" : "MRCM MODULE SCOPE REFSET: id=3e337c6a-217c-518c-bdd8-0c012d461973 MrcmRuleRefsetId in MRCM MODULE SCOPE SNAPSHOT does not exist in the RefsetId values of MRCM DOMAIN SNAPSHOT or MRCM ATTRIBUTE DOMAIN SNAPSHOT or MRCM ATTRIBUTE RANGE SNAPSHOT",
-      "componentId" : "3e337c6a-217c-518c-bdd8-0c012d461973",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.mrcmmodulescoperefset_s",
-      "skipModuleCheck" : false
     } ],
-    "totalFailed" : 6
+    "totalFailed" : 5
   }, {
     "assertionName" : "All active FSNs for a given concept have the same semantic tag.",
     "assertionUuid" : "5c0186f3-0b72-4685-8aad-eff15a7f8880",
