@@ -19,17 +19,17 @@
     "assertionName" : "The current Concept full file contains all previously published data unchanged.",
     "assertionUuid" : "84f5edda-1249-4d79-87da-e248e61f06a6",
     "firstNInstances" : [ {
-      "conceptId" : "100000000",
-      "detail" : "CONCEPT: id=100000000 is in previous full but not in current full.",
-      "componentId" : "100000000",
+      "conceptId" : "1000004",
+      "detail" : "CONCEPT: id=1000004 is in previous full but not in current full.",
+      "componentId" : "1000004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.concept_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "100000000",
-      "detail" : "CONCEPT: id=100000000 is in previous full but not in current full.",
-      "componentId" : "100000000",
+      "conceptId" : "1000004",
+      "detail" : "CONCEPT: id=1000004 is in previous full but not in current full.",
+      "componentId" : "1000004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.concept_f",
@@ -43,17 +43,17 @@
       "tableName" : "rvf_regression_test_previous.concept_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1000004",
-      "detail" : "CONCEPT: id=1000004 is in previous full but not in current full.",
-      "componentId" : "1000004",
+      "conceptId" : "100000000",
+      "detail" : "CONCEPT: id=100000000 is in previous full but not in current full.",
+      "componentId" : "100000000",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.concept_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1000004",
-      "detail" : "CONCEPT: id=1000004 is in previous full but not in current full.",
-      "componentId" : "1000004",
+      "conceptId" : "100000000",
+      "detail" : "CONCEPT: id=100000000 is in previous full but not in current full.",
+      "componentId" : "100000000",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.concept_f",
@@ -129,84 +129,84 @@
     "assertionName" : "The new Description Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "8f2a12df-6088-433a-85a5-866410314fe6",
     "firstNInstances" : [ {
-      "conceptId" : "703860006",
-      "detail" : "Description: id=2984057023 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "2984057023",
+      "conceptId" : "5379004",
+      "detail" : "Description: id=10000010 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "10000010",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
+      "tableName" : "rvf_regression_test_prospective.description_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703860006",
-      "detail" : "Description: id=2984057025 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "2984057025",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702386002",
-      "detail" : "Description: id=3004397016 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3004397016",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702386002",
-      "detail" : "Description: id=3006276018 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3006276018",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702386002",
-      "detail" : "Description: id=2989194011 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "2989194011",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702411003",
-      "detail" : "Description: id=2990804014 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "2990804014",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "700244001",
-      "detail" : "Description: id=3006191013 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3006191013",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703215002",
-      "detail" : "Description: id=3007330011 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3007330011",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
-      "detail" : "Description: id=2989790014 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "2989790014",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
+      "conceptId" : "45477008",
       "detail" : "Description: id=2989790017 is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "2989790017",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "60203004",
+      "detail" : "Description: id=100000016 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100000016",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "60203004",
+      "detail" : "Description: id=100001017 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100001017",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "60204005",
+      "detail" : "Description: id=100002012 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100002012",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "60205006",
+      "detail" : "Description: id=100003019 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100003019",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "60206007",
+      "detail" : "Description: id=100004013 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100004013",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "60206007",
+      "detail" : "Description: id=100005014 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100005014",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "60207003",
+      "detail" : "Description: id=100006010 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100006010",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "60208008",
+      "detail" : "Description: id=100007018 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100007018",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_f",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 35
@@ -240,12 +240,12 @@
     "assertionName" : "The new Language Refset Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "91e26b70-ea15-4057-8c31-a1bf91614654",
     "firstNInstances" : [ {
-      "conceptId" : "758399015",
-      "detail" : "LANGUAGE REFSET: id=00000692-31c5-5aac-81a8-2e54b488c824 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00000692-31c5-5aac-81a8-2e54b488c824",
+      "conceptId" : "82906017",
+      "detail" : "LANGUAGE REFSET: id=fffff743-124f-5070-b391-66068769db4b is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "fffff743-124f-5070-b391-66068769db4b",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_s",
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "132462014",
@@ -256,20 +256,44 @@
       "tableName" : "rvf_regression_test_prospective.langrefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "2731802019",
-      "detail" : "LANGUAGE REFSET: id=00000b14-886f-5d9f-bba5-64e03752cbbc is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00000b14-886f-5d9f-bba5-64e03752cbbc",
+      "conceptId" : "247464017",
+      "detail" : "LANGUAGE REFSET: id=ffffe99a-24ba-5253-bf74-8f60e21c52ca is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "ffffe99a-24ba-5253-bf74-8f60e21c52ca",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_s",
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "751600014",
-      "detail" : "LANGUAGE REFSET: id=00000fa8-54c4-5611-a39b-946ae76fd2f6 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00000fa8-54c4-5611-a39b-946ae76fd2f6",
+      "conceptId" : "262258012",
+      "detail" : "LANGUAGE REFSET: id=ffffff00-a5d5-5d34-934c-42129ee00493 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "ffffff00-a5d5-5d34-934c-42129ee00493",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_s",
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "301829010",
+      "detail" : "LANGUAGE REFSET: id=ffffdbff-6035-53ec-89e2-dbf0524c6a99 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "ffffdbff-6035-53ec-89e2-dbf0524c6a99",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "356368019",
+      "detail" : "LANGUAGE REFSET: id=ffffdf11-e33f-5ea5-8b04-c27602e0694e is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "ffffdf11-e33f-5ea5-8b04-c27602e0694e",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "389976017",
+      "detail" : "LANGUAGE REFSET: id=ffffebe2-96b0-511d-8dcd-aea431382ced is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "ffffebe2-96b0-511d-8dcd-aea431382ced",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "401837018",
@@ -280,41 +304,17 @@
       "tableName" : "rvf_regression_test_prospective.langrefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "2794052013",
-      "detail" : "LANGUAGE REFSET: id=00001828-bc61-59f0-811d-56732d1a8507 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00001828-bc61-59f0-811d-56732d1a8507",
+      "conceptId" : "589364015",
+      "detail" : "LANGUAGE REFSET: id=ffffefc9-d5f4-5b7f-964c-e8c91acbfef2 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "ffffefc9-d5f4-5b7f-964c-e8c91acbfef2",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_s",
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "712835011",
       "detail" : "LANGUAGE REFSET: id=00001f12-ad7d-54d9-9bef-89f5d2ef6b2b is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "00001f12-ad7d-54d9-9bef-89f5d2ef6b2b",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "3008913022",
-      "detail" : "LANGUAGE REFSET: id=000026dd-7c22-5d1f-870f-30a64f5bef55 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "000026dd-7c22-5d1f-870f-30a64f5bef55",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "713135019",
-      "detail" : "LANGUAGE REFSET: id=00002fb2-d982-5fbd-822f-045c938480c6 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00002fb2-d982-5fbd-822f-045c938480c6",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "713135019",
-      "detail" : "LANGUAGE REFSET: id=00002fb2-d982-5fbd-822f-045c938480c7 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00002fb2-d982-5fbd-822f-045c938480c7",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.langrefset_s",
@@ -325,17 +325,17 @@
     "assertionName" : "The Simple Map Refset Snapshot file must contain the latest Simple Map Refset changes.",
     "assertionUuid" : "959e11e7-9ff9-40b9-b833-387495e320d0",
     "firstNInstances" : [ {
-      "conceptId" : "703607009",
-      "detail" : "SimpleMapRefset: id=44e48b38-b6fc-5929-96bb-87330b833af2 is in delta but not in snapshot file.",
-      "componentId" : "44e48b38-b6fc-5929-96bb-87330b833af2",
+      "conceptId" : "10024003",
+      "detail" : "SimpleMapRefset: id=9ec10eaa-224b-50e0-9639-e43c3a87fac0 is in delta but not in snapshot file.",
+      "componentId" : "9ec10eaa-224b-50e0-9639-e43c3a87fac0",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "10024003",
-      "detail" : "SimpleMapRefset: id=9ec10eaa-224b-50e0-9639-e43c3a87fac0 is in delta but not in snapshot file.",
-      "componentId" : "9ec10eaa-224b-50e0-9639-e43c3a87fac0",
+      "conceptId" : "703607009",
+      "detail" : "SimpleMapRefset: id=44e48b38-b6fc-5929-96bb-87330b833af2 is in delta but not in snapshot file.",
+      "componentId" : "44e48b38-b6fc-5929-96bb-87330b833af2",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
@@ -372,17 +372,17 @@
     "assertionName" : "The current association refset delta file is an accurate derivative of the current full file.",
     "assertionUuid" : "a5efb25c-d3d9-4150-8ad9-c8101b2c8df0",
     "firstNInstances" : [ {
-      "conceptId" : "129459004",
-      "detail" : "ASSOCIATION REFSET: id=4d2876dc-20fb-571f-8170-5fb859567c8e is in DELTA file, but not in FULL file.",
-      "componentId" : "4d2876dc-20fb-571f-8170-5fb859567c8e",
+      "conceptId" : "1000004",
+      "detail" : "ASSOCIATION REFSET: id=499c1966-65d3-5384-aafb-28f4a20e34eb is in DELTA file, but not in FULL file.",
+      "componentId" : "499c1966-65d3-5384-aafb-28f4a20e34eb",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.associationrefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1000004",
-      "detail" : "ASSOCIATION REFSET: id=499c1966-65d3-5384-aafb-28f4a20e34eb is in DELTA file, but not in FULL file.",
-      "componentId" : "499c1966-65d3-5384-aafb-28f4a20e34eb",
+      "conceptId" : "10123006",
+      "detail" : "ASSOCIATION REFSET: id=38cae8c9-fc5c-5a39-9f87-b2ac578296ba is in DELTA file, but not in FULL file.",
+      "componentId" : "38cae8c9-fc5c-5a39-9f87-b2ac578296ba",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.associationrefset_d",
@@ -396,9 +396,9 @@
       "tableName" : "rvf_regression_test_prospective.associationrefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "10123006",
-      "detail" : "ASSOCIATION REFSET: id=38cae8c9-fc5c-5a39-9f87-b2ac578296ba is in DELTA file, but not in FULL file.",
-      "componentId" : "38cae8c9-fc5c-5a39-9f87-b2ac578296ba",
+      "conceptId" : "129459004",
+      "detail" : "ASSOCIATION REFSET: id=4d2876dc-20fb-571f-8170-5fb859567c8e is in DELTA file, but not in FULL file.",
+      "componentId" : "4d2876dc-20fb-571f-8170-5fb859567c8e",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.associationrefset_d",
@@ -410,16 +410,16 @@
     "assertionUuid" : "ad0f8978-c8a7-4d91-8e3e-a887e4830fec",
     "firstNInstances" : [ {
       "conceptId" : "702769005",
-      "detail" : "Mrcm Attribute Range Refset: id=ea2c6dc7-4aa2-5f2e-9038-a4380495856a is in current full file, but not in prior full or current delta file.",
-      "componentId" : "ea2c6dc7-4aa2-5f2e-9038-a4380495856a",
+      "detail" : "Mrcm Attribute Range Refset: id=4a783af9-9911-5ba4-a8fd-3315d5c29e1b is in current full file, but not in prior full or current delta file.",
+      "componentId" : "4a783af9-9911-5ba4-a8fd-3315d5c29e1b",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mrcmattributerangerefset_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "702769005",
-      "detail" : "Mrcm Attribute Range Refset: id=4a783af9-9911-5ba4-a8fd-3315d5c29e1b is in current full file, but not in prior full or current delta file.",
-      "componentId" : "4a783af9-9911-5ba4-a8fd-3315d5c29e1b",
+      "detail" : "Mrcm Attribute Range Refset: id=ea2c6dc7-4aa2-5f2e-9038-a4380495856a is in current full file, but not in prior full or current delta file.",
+      "componentId" : "ea2c6dc7-4aa2-5f2e-9038-a4380495856a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mrcmattributerangerefset_f",
@@ -430,17 +430,17 @@
     "assertionName" : "The new Text Definition Full file must be derived from the previously published Full file plus the new Delta content.",
     "assertionUuid" : "b0ce145b-323b-484c-9cdc-25ea021e179d",
     "firstNInstances" : [ {
-      "conceptId" : "703166003",
-      "detail" : "Definition: id=3008053018 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "3008053018",
+      "conceptId" : "699220008",
+      "detail" : "Definition: id=2983208030 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "2983208030",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699220008",
-      "detail" : "Definition: id=2983208030 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "2983208030",
+      "conceptId" : "703166003",
+      "detail" : "Definition: id=3008053018 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "3008053018",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_f",
@@ -527,17 +527,17 @@
     "assertionName" : "The new Simple Refset Full file must be derived from the previously published Full file plus the new Delta content.",
     "assertionUuid" : "b6926fdf-e24a-49ae-a50a-c7c972944804",
     "firstNInstances" : [ {
-      "conceptId" : "10144006",
-      "detail" : "SimpleRefsetId=2fe779a4-b2d1-5e0a-9fc4-90d45faf7f47 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "2fe779a4-b2d1-5e0a-9fc4-90d45faf7f47",
+      "conceptId" : "1016002",
+      "detail" : "SimpleRefsetId=89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f is in current full file, but not in prior full or current delta file.",
+      "componentId" : "89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplerefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1016002",
-      "detail" : "SimpleRefsetId=89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f is in current full file, but not in prior full or current delta file.",
-      "componentId" : "89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f",
+      "conceptId" : "10144006",
+      "detail" : "SimpleRefsetId=2fe779a4-b2d1-5e0a-9fc4-90d45faf7f47 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "2fe779a4-b2d1-5e0a-9fc4-90d45faf7f47",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplerefset_f",
@@ -564,28 +564,20 @@
     "assertionName" : "The new Association Refset Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "b7597328-a11d-4910-b677-91aef3bd3aea",
     "firstNInstances" : [ {
-      "conceptId" : "702411003",
-      "detail" : "ASSOCIATION REFSET: id=499c1966-65d3-5384-aafb-28f4a20e34eb is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "499c1966-65d3-5384-aafb-28f4a20e34eb",
+      "conceptId" : "1000004",
+      "detail" : "ASSOCIATION REFSET: id=fb7f359a-8a7b-5b89-8afc-ed60ba61eb71 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "fb7f359a-8a7b-5b89-8afc-ed60ba61eb71",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.associationrefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703649004",
-      "detail" : "ASSOCIATION REFSET: id=d16b9071-731c-5286-96ca-4f5aaddc0de1 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "d16b9071-731c-5286-96ca-4f5aaddc0de1",
+      "conceptId" : "1178005",
+      "detail" : "ASSOCIATION REFSET: id=6ca1088e-bb27-560d-9d36-876e2dcf5f28  is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "6ca1088e-bb27-560d-9d36-876e2dcf5f28",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.associationrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "10086003",
-      "detail" : "ASSOCIATION REFSET: id=ee9f28d3-de6c-58ec-b886-d86d30b01a56 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "ee9f28d3-de6c-58ec-b886-d86d30b01a56",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.associationrefset_s",
+      "tableName" : "rvf_regression_test_prospective.associationrefset_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "10086003",
@@ -596,17 +588,9 @@
       "tableName" : "rvf_regression_test_prospective.associationrefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "128534003",
-      "detail" : "ASSOCIATION REFSET: id=f6f31db7-4cb8-5747-9728-7f5349fcfd94 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "f6f31db7-4cb8-5747-9728-7f5349fcfd94",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.associationrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "700241009",
-      "detail" : "ASSOCIATION REFSET: id=e46f167f-5de0-5c43-89bd-5983edb2da17 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "e46f167f-5de0-5c43-89bd-5983edb2da17",
+      "conceptId" : "10086003",
+      "detail" : "ASSOCIATION REFSET: id=ee9f28d3-de6c-58ec-b886-d86d30b01a56 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "ee9f28d3-de6c-58ec-b886-d86d30b01a56",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.associationrefset_s",
@@ -628,7 +612,7 @@
       "tableName" : "rvf_regression_test_prospective.associationrefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699765003",
+      "conceptId" : "10171006",
       "detail" : "ASSOCIATION REFSET: id=fb7f359a-8a7b-5b89-8afc-ed60ba61eb71 is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "fb7f359a-8a7b-5b89-8afc-ed60ba61eb71",
       "moduleId" : null,
@@ -636,12 +620,28 @@
       "tableName" : "rvf_regression_test_prospective.associationrefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1000004",
-      "detail" : "ASSOCIATION REFSET: id=fb7f359a-8a7b-5b89-8afc-ed60ba61eb71 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "fb7f359a-8a7b-5b89-8afc-ed60ba61eb71",
+      "conceptId" : "10171006",
+      "detail" : "ASSOCIATION REFSET: id=fb7f359a-8a7b-5b89-8afc-ed60ba61eb73 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "fb7f359a-8a7b-5b89-8afc-ed60ba61eb73",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.associationrefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "10171006",
+      "detail" : "ASSOCIATION REFSET: id=fb7f359a-8a7b-5b89-8afc-ed60ba61eb73 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "fb7f359a-8a7b-5b89-8afc-ed60ba61eb73",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.associationrefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "12793000",
+      "detail" : "ASSOCIATION REFSET: id=f4af39cb-3f17-5390-b2a6-911955ab57f9  is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "f4af39cb-3f17-5390-b2a6-911955ab57f9",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.associationrefset_f",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 26
@@ -649,6 +649,46 @@
     "assertionName" : "The Association Refset Snapshot file must contain the latest Association Refset changes.",
     "assertionUuid" : "b808204b-5608-4865-b334-50a6d113b36b",
     "firstNInstances" : [ {
+      "conceptId" : "1000004",
+      "detail" : "ASSOCIATION REFSET: id=499c1966-65d3-5384-aafb-28f4a20e34eb is in delta but not in snapshot file.",
+      "componentId" : "499c1966-65d3-5384-aafb-28f4a20e34eb",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "1178005",
+      "detail" : "ASSOCIATION REFSET: id=6ca1088e-bb27-560d-9d36-876e2dcf5f28 is in delta but not in snapshot file.",
+      "componentId" : "6ca1088e-bb27-560d-9d36-876e2dcf5f28",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "10123006",
+      "detail" : "ASSOCIATION REFSET: id=38cae8c9-fc5c-5a39-9f87-b2ac578296ba is in delta but not in snapshot file.",
+      "componentId" : "38cae8c9-fc5c-5a39-9f87-b2ac578296ba",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "10171006",
+      "detail" : "ASSOCIATION REFSET: id=c379d5d1-9c77-5a03-a403-a07fc9b151d7 is in delta but not in snapshot file.",
+      "componentId" : "c379d5d1-9c77-5a03-a403-a07fc9b151d7",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "12793000",
+      "detail" : "ASSOCIATION REFSET: id=f4af39cb-3f17-5390-b2a6-911955ab57f9 is in delta but not in snapshot file.",
+      "componentId" : "f4af39cb-3f17-5390-b2a6-911955ab57f9",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "109501002",
       "detail" : "ASSOCIATION REFSET: id=9b5a8541-555d-5b12-9f25-cc143226c9bf is in delta but not in snapshot file.",
       "componentId" : "9b5a8541-555d-5b12-9f25-cc143226c9bf",
@@ -681,49 +721,9 @@
       "tableName" : "rvf_regression_test_prospective.associationrefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1178005",
-      "detail" : "ASSOCIATION REFSET: id=6ca1088e-bb27-560d-9d36-876e2dcf5f28 is in delta but not in snapshot file.",
-      "componentId" : "6ca1088e-bb27-560d-9d36-876e2dcf5f28",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "123653002",
       "detail" : "ASSOCIATION REFSET: id=e2552c51-23fb-5f36-8029-7772e3a937cb is in delta but not in snapshot file.",
       "componentId" : "e2552c51-23fb-5f36-8029-7772e3a937cb",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "12793000",
-      "detail" : "ASSOCIATION REFSET: id=f4af39cb-3f17-5390-b2a6-911955ab57f9 is in delta but not in snapshot file.",
-      "componentId" : "f4af39cb-3f17-5390-b2a6-911955ab57f9",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "128202008",
-      "detail" : "ASSOCIATION REFSET: id=24fe29e9-bacb-537a-bdc0-6fb66e8982ba is in delta but not in snapshot file.",
-      "componentId" : "24fe29e9-bacb-537a-bdc0-6fb66e8982ba",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "129459004",
-      "detail" : "ASSOCIATION REFSET: id=4d2876dc-20fb-571f-8170-5fb859567c8e is in delta but not in snapshot file.",
-      "componentId" : "4d2876dc-20fb-571f-8170-5fb859567c8e",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.associationrefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "1000004",
-      "detail" : "ASSOCIATION REFSET: id=499c1966-65d3-5384-aafb-28f4a20e34eb is in delta but not in snapshot file.",
-      "componentId" : "499c1966-65d3-5384-aafb-28f4a20e34eb",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.associationrefset_d",
@@ -734,6 +734,30 @@
     "assertionName" : "The current language refset delta file is an accurate derivative of the current full file.",
     "assertionUuid" : "b87c6dfe-c109-4c8d-91f2-a15a17631ad2",
     "firstNInstances" : [ {
+      "conceptId" : "285204019",
+      "detail" : "LANGUAGE REFSET: id=001a76cb-25d4-5448-978d-8acf63c0125d is in DELTA file, but not in FULL file.",
+      "componentId" : "001a76cb-25d4-5448-978d-8acf63c0125d",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "713135019",
+      "detail" : "LANGUAGE REFSET: id=00002fb2-d982-5fbd-822f-045c938480c6 is in DELTA file, but not in FULL file.",
+      "componentId" : "00002fb2-d982-5fbd-822f-045c938480c6",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "1233328012",
+      "detail" : "LANGUAGE REFSET: id=00227b5b-bb17-5c5d-9f71-0f306063f8e1 is in DELTA file, but not in FULL file.",
+      "componentId" : "00227b5b-bb17-5c5d-9f71-0f306063f8e1",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "2989495017",
       "detail" : "LANGUAGE REFSET: id=0001081b-f3a3-5115-960e-aa1b35ea3e59 is in DELTA file, but not in FULL file.",
       "componentId" : "0001081b-f3a3-5115-960e-aa1b35ea3e59",
@@ -750,22 +774,6 @@
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "3010212010",
-      "detail" : "LANGUAGE REFSET: id=0008f7ac-8144-5699-8513-d1084e719b5f is in DELTA file, but not in FULL file.",
-      "componentId" : "0008f7ac-8144-5699-8513-d1084e719b5f",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "3007593011",
-      "detail" : "LANGUAGE REFSET: id=000917e5-a73d-575d-82a4-5b488a6c071f is in DELTA file, but not in FULL file.",
-      "componentId" : "000917e5-a73d-575d-82a4-5b488a6c071f",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_d",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "3005766014",
       "detail" : "LANGUAGE REFSET: id=00168a48-cb48-5231-b3d3-f5b90528f7a5 is in DELTA file, but not in FULL file.",
       "componentId" : "00168a48-cb48-5231-b3d3-f5b90528f7a5",
@@ -774,9 +782,9 @@
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "285204019",
-      "detail" : "LANGUAGE REFSET: id=001a76cb-25d4-5448-978d-8acf63c0125d is in DELTA file, but not in FULL file.",
-      "componentId" : "001a76cb-25d4-5448-978d-8acf63c0125d",
+      "conceptId" : "3007593011",
+      "detail" : "LANGUAGE REFSET: id=000917e5-a73d-575d-82a4-5b488a6c071f is in DELTA file, but not in FULL file.",
+      "componentId" : "000917e5-a73d-575d-82a4-5b488a6c071f",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
@@ -793,14 +801,6 @@
       "conceptId" : "3008249010",
       "detail" : "LANGUAGE REFSET: id=002266d4-937d-50fa-9db8-daab8aba8ba9 is in DELTA file, but not in FULL file.",
       "componentId" : "002266d4-937d-50fa-9db8-daab8aba8ba9",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "1233328012",
-      "detail" : "LANGUAGE REFSET: id=00227b5b-bb17-5c5d-9f71-0f306063f8e1 is in DELTA file, but not in FULL file.",
-      "componentId" : "00227b5b-bb17-5c5d-9f71-0f306063f8e1",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
@@ -874,6 +874,30 @@
     "assertionName" : "The Language Refset Snapshot file must contain the latest Language Refset changes.",
     "assertionUuid" : "bd27d80a-42f1-4412-8111-fdf72fa32904",
     "firstNInstances" : [ {
+      "conceptId" : "285204019",
+      "detail" : "LANGUAGE REFSET: id=001a76cb-25d4-5448-978d-8acf63c0125d is in delta but not in snapshot file.",
+      "componentId" : "001a76cb-25d4-5448-978d-8acf63c0125d",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "713135019",
+      "detail" : "LANGUAGE REFSET: id=00002fb2-d982-5fbd-822f-045c938480c6 is in delta but not in snapshot file.",
+      "componentId" : "00002fb2-d982-5fbd-822f-045c938480c6",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "1233328012",
+      "detail" : "LANGUAGE REFSET: id=00227b5b-bb17-5c5d-9f71-0f306063f8e1 is in delta but not in snapshot file.",
+      "componentId" : "00227b5b-bb17-5c5d-9f71-0f306063f8e1",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "2989495017",
       "detail" : "LANGUAGE REFSET: id=0001081b-f3a3-5115-960e-aa1b35ea3e59 is in delta but not in snapshot file.",
       "componentId" : "0001081b-f3a3-5115-960e-aa1b35ea3e59",
@@ -890,22 +914,6 @@
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "3010212010",
-      "detail" : "LANGUAGE REFSET: id=0008f7ac-8144-5699-8513-d1084e719b5f is in delta but not in snapshot file.",
-      "componentId" : "0008f7ac-8144-5699-8513-d1084e719b5f",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "3007593011",
-      "detail" : "LANGUAGE REFSET: id=000917e5-a73d-575d-82a4-5b488a6c071f is in delta but not in snapshot file.",
-      "componentId" : "000917e5-a73d-575d-82a4-5b488a6c071f",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_d",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "3005766014",
       "detail" : "LANGUAGE REFSET: id=00168a48-cb48-5231-b3d3-f5b90528f7a5 is in delta but not in snapshot file.",
       "componentId" : "00168a48-cb48-5231-b3d3-f5b90528f7a5",
@@ -914,9 +922,9 @@
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "285204019",
-      "detail" : "LANGUAGE REFSET: id=001a76cb-25d4-5448-978d-8acf63c0125d is in delta but not in snapshot file.",
-      "componentId" : "001a76cb-25d4-5448-978d-8acf63c0125d",
+      "conceptId" : "3007593011",
+      "detail" : "LANGUAGE REFSET: id=000917e5-a73d-575d-82a4-5b488a6c071f is in delta but not in snapshot file.",
+      "componentId" : "000917e5-a73d-575d-82a4-5b488a6c071f",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
@@ -938,17 +946,9 @@
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1233328012",
-      "detail" : "LANGUAGE REFSET: id=00227b5b-bb17-5c5d-9f71-0f306063f8e1 is in delta but not in snapshot file.",
-      "componentId" : "00227b5b-bb17-5c5d-9f71-0f306063f8e1",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "713135019",
-      "detail" : "LANGUAGE REFSET: id=00002fb2-d982-5fbd-822f-045c938480c6 is in delta but not in snapshot file.",
-      "componentId" : "00002fb2-d982-5fbd-822f-045c938480c6",
+      "conceptId" : "3010212010",
+      "detail" : "LANGUAGE REFSET: id=0008f7ac-8144-5699-8513-d1084e719b5f is in delta but not in snapshot file.",
+      "componentId" : "0008f7ac-8144-5699-8513-d1084e719b5f",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.langrefset_d",
@@ -985,25 +985,17 @@
     "assertionName" : "The current SimpleMap refset full file contains all previously published data unchanged.",
     "assertionUuid" : "c19b9008-bbc9-4209-a3d7-896d414df565",
     "firstNInstances" : [ {
-      "conceptId" : "699820000",
-      "detail" : "SimpleMapRefset: id=0314672a-f4e5-548d-bb84-f82eac418b99 is in prior full file, but not in current full file.",
-      "componentId" : "0314672a-f4e5-548d-bb84-f82eac418b99",
+      "conceptId" : "1016002",
+      "detail" : "SimpleMapRefset: id=310e09ab-f0e7-50b1-b1ba-e7ec9fc74446 is in prior full file, but not in current full file.",
+      "componentId" : "310e09ab-f0e7-50b1-b1ba-e7ec9fc74446",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699621004",
-      "detail" : "SimpleMapRefset: id=425999cc-49c2-5e22-9ccd-928963ab1b98 is in prior full file, but not in current full file.",
-      "componentId" : "425999cc-49c2-5e22-9ccd-928963ab1b98",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "699960000",
-      "detail" : "SimpleMapRefset: id=530928b4-1718-527a-bba0-3826eb9232b3 is in prior full file, but not in current full file.",
-      "componentId" : "530928b4-1718-527a-bba0-3826eb9232b3",
+      "conceptId" : "10144006",
+      "detail" : "SimpleMapRefset: id=f4aaf4d6-e40d-5454-983e-5f7fd809497c is in prior full file, but not in current full file.",
+      "componentId" : "f4aaf4d6-e40d-5454-983e-5f7fd809497c",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
@@ -1012,14 +1004,6 @@
       "conceptId" : "699596009",
       "detail" : "SimpleMapRefset: id=5c2aefac-5d12-5858-9f7e-f94848ad7287 is in prior full file, but not in current full file.",
       "componentId" : "5c2aefac-5d12-5858-9f7e-f94848ad7287",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "699644001",
-      "detail" : "SimpleMapRefset: id=fad3438f-deeb-5c21-b20e-4787f220882a is in prior full file, but not in current full file.",
-      "componentId" : "fad3438f-deeb-5c21-b20e-4787f220882a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
@@ -1041,17 +1025,33 @@
       "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "10144006",
-      "detail" : "SimpleMapRefset: id=f4aaf4d6-e40d-5454-983e-5f7fd809497c is in prior full file, but not in current full file.",
-      "componentId" : "f4aaf4d6-e40d-5454-983e-5f7fd809497c",
+      "conceptId" : "699621004",
+      "detail" : "SimpleMapRefset: id=425999cc-49c2-5e22-9ccd-928963ab1b98 is in prior full file, but not in current full file.",
+      "componentId" : "425999cc-49c2-5e22-9ccd-928963ab1b98",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1016002",
-      "detail" : "SimpleMapRefset: id=310e09ab-f0e7-50b1-b1ba-e7ec9fc74446 is in prior full file, but not in current full file.",
-      "componentId" : "310e09ab-f0e7-50b1-b1ba-e7ec9fc74446",
+      "conceptId" : "699644001",
+      "detail" : "SimpleMapRefset: id=fad3438f-deeb-5c21-b20e-4787f220882a is in prior full file, but not in current full file.",
+      "componentId" : "fad3438f-deeb-5c21-b20e-4787f220882a",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "699820000",
+      "detail" : "SimpleMapRefset: id=0314672a-f4e5-548d-bb84-f82eac418b99 is in prior full file, but not in current full file.",
+      "componentId" : "0314672a-f4e5-548d-bb84-f82eac418b99",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "699960000",
+      "detail" : "SimpleMapRefset: id=530928b4-1718-527a-bba0-3826eb9232b3 is in prior full file, but not in current full file.",
+      "componentId" : "530928b4-1718-527a-bba0-3826eb9232b3",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.simplemaprefset_f",
@@ -1062,14 +1062,6 @@
     "assertionName" : "The Text Definition Snapshot file must contain the latest Text Definition changes.",
     "assertionUuid" : "c837a6f8-f06a-4599-944c-eaa3a6d68c18",
     "firstNInstances" : [ {
-      "conceptId" : "703166003",
-      "detail" : "DEFINITION: id=3008053018 is in delta but not in snapshot file.",
-      "componentId" : "3008053018",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_d",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "441774005",
       "detail" : "DEFINITION: id=2989768014 is in delta but not in snapshot file.",
       "componentId" : "2989768014",
@@ -1078,25 +1070,9 @@
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "700237005",
-      "detail" : "DEFINITION: id=2989691019 is in delta but not in snapshot file.",
-      "componentId" : "2989691019",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "112581000119104",
-      "detail" : "DEFINITION: id=3005197017 is in delta but not in snapshot file.",
-      "componentId" : "3005197017",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702561005",
-      "detail" : "DEFINITION: id=3005888018 is in delta but not in snapshot file.",
-      "componentId" : "3005888018",
+      "conceptId" : "699220008",
+      "detail" : "DEFINITION: id=2983208019 is in delta but not in snapshot file.",
+      "componentId" : "2983208019",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
@@ -1110,9 +1086,33 @@
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699220008",
-      "detail" : "DEFINITION: id=2983208019 is in delta but not in snapshot file.",
-      "componentId" : "2983208019",
+      "conceptId" : "700237005",
+      "detail" : "DEFINITION: id=2989691019 is in delta but not in snapshot file.",
+      "componentId" : "2989691019",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.textdefinition_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702561005",
+      "detail" : "DEFINITION: id=3005888018 is in delta but not in snapshot file.",
+      "componentId" : "3005888018",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.textdefinition_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703166003",
+      "detail" : "DEFINITION: id=3008053018 is in delta but not in snapshot file.",
+      "componentId" : "3008053018",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.textdefinition_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "112581000119104",
+      "detail" : "DEFINITION: id=3005197017 is in delta but not in snapshot file.",
+      "componentId" : "3005197017",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
@@ -1196,17 +1196,17 @@
     "assertionName" : "The current text definition delta file is an accurate derivative of the current full file.",
     "assertionUuid" : "dc71ca52-f58e-45c7-8f31-c747206a391c",
     "firstNInstances" : [ {
-      "conceptId" : "703166003",
-      "detail" : "Definition: id=3008053018 is in DELTA file, but not in FULL file.",
-      "componentId" : "3008053018",
+      "conceptId" : "278512001",
+      "detail" : "Definition: id=2995945017 is in DELTA file, but not in FULL file.",
+      "componentId" : "2995945017",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "278512001",
-      "detail" : "Definition: id=2995945017 is in DELTA file, but not in FULL file.",
-      "componentId" : "2995945017",
+      "conceptId" : "699220008",
+      "detail" : "Definition: id=2983208019 is in DELTA file, but not in FULL file.",
+      "componentId" : "2983208019",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
@@ -1220,9 +1220,9 @@
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699220008",
-      "detail" : "Definition: id=2983208019 is in DELTA file, but not in FULL file.",
-      "componentId" : "2983208019",
+      "conceptId" : "703166003",
+      "detail" : "Definition: id=3008053018 is in DELTA file, but not in FULL file.",
+      "componentId" : "3008053018",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
@@ -1318,25 +1318,9 @@
     "assertionName" : "The Concept Snapshot file must contain the latest Concept changes.",
     "assertionUuid" : "e2d4a6be-cd76-4e03-afe8-5c7783aaa2c7",
     "firstNInstances" : [ {
-      "conceptId" : "700241009",
-      "detail" : "CONCEPT: id=700241009 is in delta but not in snapshot file.",
-      "componentId" : "700241009",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.concept_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703649004",
-      "detail" : "CONCEPT: id=703649004 is in delta but not in snapshot file.",
-      "componentId" : "703649004",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.concept_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702850009",
-      "detail" : "CONCEPT: id=702850009 is in delta but not in snapshot file.",
-      "componentId" : "702850009",
+      "conceptId" : "699765003",
+      "detail" : "CONCEPT: id=699765003 is in delta but not in snapshot file.",
+      "componentId" : "699765003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_d",
@@ -1350,9 +1334,25 @@
       "tableName" : "rvf_regression_test_prospective.concept_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699765003",
-      "detail" : "CONCEPT: id=699765003 is in delta but not in snapshot file.",
-      "componentId" : "699765003",
+      "conceptId" : "700241009",
+      "detail" : "CONCEPT: id=700241009 is in delta but not in snapshot file.",
+      "componentId" : "700241009",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.concept_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702850009",
+      "detail" : "CONCEPT: id=702850009 is in delta but not in snapshot file.",
+      "componentId" : "702850009",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.concept_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703649004",
+      "detail" : "CONCEPT: id=703649004 is in delta but not in snapshot file.",
+      "componentId" : "703649004",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_d",
@@ -1415,41 +1415,9 @@
     "assertionName" : "The current Language refset full file contains all previously published data unchanged.",
     "assertionUuid" : "f0b4c712-781a-4ca5-872e-883cf1949f12",
     "firstNInstances" : [ {
-      "conceptId" : "758399015",
-      "detail" : "LANGUAGE-REFSET: id=00000692-31c5-5aac-81a8-2e54b488c824 is in previous full file, but not in current full file.",
-      "componentId" : "00000692-31c5-5aac-81a8-2e54b488c824",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "758399015",
-      "detail" : "LANGUAGE-REFSET: id=00000692-31c5-5aac-81a8-2e54b488c824 is in previous full file, but not in current full file.",
-      "componentId" : "00000692-31c5-5aac-81a8-2e54b488c824",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "132462014",
       "detail" : "LANGUAGE-REFSET: id=0000097d-42b2-500d-88bb-46066baa9bad is in previous full file, but not in current full file.",
       "componentId" : "0000097d-42b2-500d-88bb-46066baa9bad",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "2731802019",
-      "detail" : "LANGUAGE-REFSET: id=00000b14-886f-5d9f-bba5-64e03752cbbc is in previous full file, but not in current full file.",
-      "componentId" : "00000b14-886f-5d9f-bba5-64e03752cbbc",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "751600014",
-      "detail" : "LANGUAGE-REFSET: id=00000fa8-54c4-5611-a39b-946ae76fd2f6 is in previous full file, but not in current full file.",
-      "componentId" : "00000fa8-54c4-5611-a39b-946ae76fd2f6",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.langrefset_f",
@@ -1463,25 +1431,57 @@
       "tableName" : "rvf_regression_test_previous.langrefset_f",
       "skipModuleCheck" : false
     }, {
+      "conceptId" : "712835011",
+      "detail" : "LANGUAGE-REFSET: id=00001f12-ad7d-54d9-9bef-89f5d2ef6b2b is in previous full file, but not in current full file.",
+      "componentId" : "00001f12-ad7d-54d9-9bef-89f5d2ef6b2b",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "712835011",
+      "detail" : "LANGUAGE-REFSET: id=00001f12-ad7d-54d9-9bef-89f5d2ef6b2b is in previous full file, but not in current full file.",
+      "componentId" : "00001f12-ad7d-54d9-9bef-89f5d2ef6b2b",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "751600014",
+      "detail" : "LANGUAGE-REFSET: id=00000fa8-54c4-5611-a39b-946ae76fd2f6 is in previous full file, but not in current full file.",
+      "componentId" : "00000fa8-54c4-5611-a39b-946ae76fd2f6",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "758399015",
+      "detail" : "LANGUAGE-REFSET: id=00000692-31c5-5aac-81a8-2e54b488c824 is in previous full file, but not in current full file.",
+      "componentId" : "00000692-31c5-5aac-81a8-2e54b488c824",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "758399015",
+      "detail" : "LANGUAGE-REFSET: id=00000692-31c5-5aac-81a8-2e54b488c824 is in previous full file, but not in current full file.",
+      "componentId" : "00000692-31c5-5aac-81a8-2e54b488c824",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "2731802019",
+      "detail" : "LANGUAGE-REFSET: id=00000b14-886f-5d9f-bba5-64e03752cbbc is in previous full file, but not in current full file.",
+      "componentId" : "00000b14-886f-5d9f-bba5-64e03752cbbc",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "2794052013",
       "detail" : "LANGUAGE-REFSET: id=00001828-bc61-59f0-811d-56732d1a8507 is in previous full file, but not in current full file.",
       "componentId" : "00001828-bc61-59f0-811d-56732d1a8507",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "712835011",
-      "detail" : "LANGUAGE-REFSET: id=00001f12-ad7d-54d9-9bef-89f5d2ef6b2b is in previous full file, but not in current full file.",
-      "componentId" : "00001f12-ad7d-54d9-9bef-89f5d2ef6b2b",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "712835011",
-      "detail" : "LANGUAGE-REFSET: id=00001f12-ad7d-54d9-9bef-89f5d2ef6b2b is in previous full file, but not in current full file.",
-      "componentId" : "00001f12-ad7d-54d9-9bef-89f5d2ef6b2b",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.langrefset_f",
@@ -1501,16 +1501,16 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "2608473011",
-      "detail" : "ATTRIBUTE VALUE REFSET: id=00000629-2697-5041-9438-3845fb99fe93 is in DELTA file, but not in FULL file.",
-      "componentId" : "00000629-2697-5041-9438-3845fb99fe93",
+      "detail" : "ATTRIBUTE VALUE REFSET: id=00000629-2697-5041-9438-3845fb99fe92 is in DELTA file, but not in FULL file.",
+      "componentId" : "00000629-2697-5041-9438-3845fb99fe92",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "2608473011",
-      "detail" : "ATTRIBUTE VALUE REFSET: id=00000629-2697-5041-9438-3845fb99fe92 is in DELTA file, but not in FULL file.",
-      "componentId" : "00000629-2697-5041-9438-3845fb99fe92",
+      "detail" : "ATTRIBUTE VALUE REFSET: id=00000629-2697-5041-9438-3845fb99fe93 is in DELTA file, but not in FULL file.",
+      "componentId" : "00000629-2697-5041-9438-3845fb99fe93",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
@@ -1534,41 +1534,9 @@
     "assertionName" : "The new Attribute Value Refset Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "f4f24394-cb3e-48b2-8cd0-7ec6c8671947",
     "firstNInstances" : [ {
-      "conceptId" : "2608473011",
-      "detail" : "ATTRIBUTE VALUE REFSET: id=00000629-2697-5041-9438-3845fb99fe92 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00000629-2697-5041-9438-3845fb99fe92",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "2712245011",
-      "detail" : "ATTRIBUTE VALUE REFSET: id=00001827-6f7f-5ecc-ae89-39c50d95cbf1 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00001827-6f7f-5ecc-ae89-39c50d95cbf1",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_s",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "118747013",
       "detail" : "ATTRIBUTE VALUE REFSET: id=0000c19f-5198-5edf-8ba3-8a5d210ab10b is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "0000c19f-5198-5edf-8ba3-8a5d210ab10b",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "282210013",
-      "detail" : "ATTRIBUTE VALUE REFSET: id=0000d2eb-3374-5d3f-84ec-2e6f12fba831 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "0000d2eb-3374-5d3f-84ec-2e6f12fba831",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "568143011",
-      "detail" : "ATTRIBUTE VALUE REFSET: id=00011b4a-a953-5fcd-b4e3-13c703ff981a is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00011b4a-a953-5fcd-b4e3-13c703ff981a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.attributevaluerefset_s",
@@ -1598,20 +1566,52 @@
       "tableName" : "rvf_regression_test_prospective.attributevaluerefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "527806011",
-      "detail" : "ATTRIBUTE VALUE REFSET: id=0001d24b-d872-5077-8955-b9c7e055b015 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "0001d24b-d872-5077-8955-b9c7e055b015",
+      "conceptId" : "221150012",
+      "detail" : "ATTRIBUTE VALUE REFSET: id=00053190-351c-5c98-80a9-6e618d71d6c5 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "00053190-351c-5c98-80a9-6e618d71d6c5",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "250933017",
+      "detail" : "ATTRIBUTE VALUE REFSET: id=000dce0d-951a-5a02-84f0-efed3f8d6292 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "000dce0d-951a-5a02-84f0-efed3f8d6292",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "253376014",
+      "detail" : "ATTRIBUTE VALUE REFSET: id=000354d6-71e6-52d0-b50d-80271f7fc0ff is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "000354d6-71e6-52d0-b50d-80271f7fc0ff",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "282210013",
+      "detail" : "ATTRIBUTE VALUE REFSET: id=0000d2eb-3374-5d3f-84ec-2e6f12fba831 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "0000d2eb-3374-5d3f-84ec-2e6f12fba831",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.attributevaluerefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "2608473011",
-      "detail" : "ATTRIBUTE VALUE REFSET: id=00000629-2697-5041-9438-3845fb99fe93 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "00000629-2697-5041-9438-3845fb99fe93",
+      "conceptId" : "303136015",
+      "detail" : "ATTRIBUTE VALUE REFSET: id=0003c669-30f9-51ee-8be4-b32e87941e3b is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "0003c669-30f9-51ee-8be4-b32e87941e3b",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_s",
+      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "326941012",
+      "detail" : "ATTRIBUTE VALUE REFSET: id=0008e6d6-5c42-59f5-b02a-8466df0973f6 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "0008e6d6-5c42-59f5-b02a-8466df0973f6",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_f",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 31
@@ -1661,9 +1661,9 @@
     "assertionName" : "The Stated Relationship Snapshot file must contain the latest Stated Relationship changes.",
     "assertionUuid" : "01ce3ac9-d168-4333-99d7-8d2f228f5ec9",
     "firstNInstances" : [ {
-      "conceptId" : "702411003",
-      "detail" : "StatedRelationship: id=4969198024 is in delta but not in snapshot file.",
-      "componentId" : "4969198024",
+      "conceptId" : "8837000",
+      "detail" : "StatedRelationship: id=5050147022 is in delta but not in snapshot file.",
+      "componentId" : "5050147022",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
@@ -1672,22 +1672,6 @@
       "conceptId" : "205627002",
       "detail" : "StatedRelationship: id=5025315021 is in delta but not in snapshot file.",
       "componentId" : "5025315021",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702496007",
-      "detail" : "StatedRelationship: id=4969200029 is in delta but not in snapshot file.",
-      "componentId" : "4969200029",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "8837000",
-      "detail" : "StatedRelationship: id=5050147022 is in delta but not in snapshot file.",
-      "componentId" : "5050147022",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
@@ -1708,6 +1692,22 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
       "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702411003",
+      "detail" : "StatedRelationship: id=4969198024 is in delta but not in snapshot file.",
+      "componentId" : "4969198024",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702496007",
+      "detail" : "StatedRelationship: id=4969200029 is in delta but not in snapshot file.",
+      "componentId" : "4969200029",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
+      "skipModuleCheck" : false
     } ],
     "totalFailed" : 6
   }, {
@@ -1715,16 +1715,16 @@
     "assertionUuid" : "054bccb0-c678-4722-94dd-b664e0c6267e",
     "firstNInstances" : [ {
       "conceptId" : "900000000000207008",
-      "detail" : "Mrcm Module Scope Refset: id=80d2bc33-3e87-5a8d-83c5-f842ae558214 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "80d2bc33-3e87-5a8d-83c5-f842ae558214",
+      "detail" : "Mrcm Module Scope Refset: id=3e337c6a-217c-518c-bdd8-0c012d461973 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "3e337c6a-217c-518c-bdd8-0c012d461973",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mrcmmodulescoperefset_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "900000000000207008",
-      "detail" : "Mrcm Module Scope Refset: id=3e337c6a-217c-518c-bdd8-0c012d461973 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "3e337c6a-217c-518c-bdd8-0c012d461973",
+      "detail" : "Mrcm Module Scope Refset: id=80d2bc33-3e87-5a8d-83c5-f842ae558214 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "80d2bc33-3e87-5a8d-83c5-f842ae558214",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mrcmmodulescoperefset_f",
@@ -1735,6 +1735,70 @@
     "assertionName" : "The Description Snapshot file must contain the latest Description changes.",
     "assertionUuid" : "073832f4-6dc5-4781-9e56-9c3bc45d01bd",
     "firstNInstances" : [ {
+      "conceptId" : "45477008",
+      "detail" : "DESCRIPTION: id=2989790014 is in delta file but not in snapshot file.",
+      "componentId" : "2989790014",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "698906002",
+      "detail" : "DESCRIPTION: id=2981505010 is in delta file but not in snapshot file.",
+      "componentId" : "2981505010",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=2984057008 is in delta file but not in snapshot file.",
+      "componentId" : "2984057008",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=2984057019 is in delta file but not in snapshot file.",
+      "componentId" : "2984057019",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=3005197021 is in delta file but not in snapshot file.",
+      "componentId" : "3005197021",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=3008913020 is in delta file but not in snapshot file.",
+      "componentId" : "3008913020",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700501004",
+      "detail" : "DESCRIPTION: id=2990804014 is in delta file but not in snapshot file.",
+      "componentId" : "2990804014",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702386002",
+      "detail" : "DESCRIPTION: id=2989194011 is in delta file but not in snapshot file.",
+      "componentId" : "2989194011",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "702386002",
       "detail" : "DESCRIPTION: id=3004397016 is in delta file but not in snapshot file.",
       "componentId" : "3004397016",
@@ -1750,70 +1814,6 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_d",
       "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702386002",
-      "detail" : "DESCRIPTION: id=2989194011 is in delta file but not in snapshot file.",
-      "componentId" : "2989194011",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "700501004",
-      "detail" : "DESCRIPTION: id=2990804014 is in delta file but not in snapshot file.",
-      "componentId" : "2990804014",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "45477008",
-      "detail" : "DESCRIPTION: id=2989790014 is in delta file but not in snapshot file.",
-      "componentId" : "2989790014",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
-      "detail" : "DESCRIPTION: id=3008366010 is in delta file but not in snapshot file.",
-      "componentId" : "3008366010",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
-      "detail" : "DESCRIPTION: id=3008366019 is in delta file but not in snapshot file.",
-      "componentId" : "3008366019",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
-      "detail" : "DESCRIPTION: id=3008366012 is in delta file but not in snapshot file.",
-      "componentId" : "3008366012",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "700132006",
-      "detail" : "DESCRIPTION: id=3008913020 is in delta file but not in snapshot file.",
-      "componentId" : "3008913020",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "700132006",
-      "detail" : "DESCRIPTION: id=3005197021 is in delta file but not in snapshot file.",
-      "componentId" : "3005197021",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
     } ],
     "totalFailed" : 14
   }, {
@@ -1821,8 +1821,56 @@
     "assertionUuid" : "0988de1d-29dd-4668-bcbf-032d38692492",
     "firstNInstances" : [ {
       "conceptId" : "1016002",
+      "detail" : "SIMPLE REFSET: id=89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplerefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "1016002",
       "detail" : "SIMPLE REFSET: id=89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "699765003",
+      "detail" : "SIMPLE REFSET: id=65f4359b-bf19-5d99-abc1-7139bbff5d47 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d47",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "699765003",
+      "detail" : "SIMPLE REFSET: id=65f4359b-bf19-5d99-abc1-7139bbff5d47 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d47",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702386002",
+      "detail" : "SIMPLE REFSET: id=74d0e838-34eb-5a9a-8f02-5584487d55db is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "74d0e838-34eb-5a9a-8f02-5584487d55db",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702850005",
+      "detail" : "SIMPLE REFSET: id=65f4359b-bf19-5d99-abc1-7139bbff5d47 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d47",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703649004",
+      "detail" : "SIMPLE REFSET: id=74d0e838-34eb-5a9a-8f02-5584487d55db is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "74d0e838-34eb-5a9a-8f02-5584487d55db",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplerefset_s",
@@ -1842,54 +1890,6 @@
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702386002",
-      "detail" : "SIMPLE REFSET: id=74d0e838-34eb-5a9a-8f02-5584487d55db is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "74d0e838-34eb-5a9a-8f02-5584487d55db",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703649004",
-      "detail" : "SIMPLE REFSET: id=74d0e838-34eb-5a9a-8f02-5584487d55db is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "74d0e838-34eb-5a9a-8f02-5584487d55db",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702850005",
-      "detail" : "SIMPLE REFSET: id=65f4359b-bf19-5d99-abc1-7139bbff5d47 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d47",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "699765003",
-      "detail" : "SIMPLE REFSET: id=65f4359b-bf19-5d99-abc1-7139bbff5d47 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d47",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "699765003",
-      "detail" : "SIMPLE REFSET: id=65f4359b-bf19-5d99-abc1-7139bbff5d47 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d47",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplerefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "1016002",
-      "detail" : "SIMPLE REFSET: id=89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f is in FULL file, but not in SNAPSHOT file.",
-      "componentId" : "89e0cc2b-ba8d-55cd-bb02-6ba52dbc201f",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplerefset_f",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 9
@@ -1949,6 +1949,14 @@
     "assertionName" : "The new Simple Map Refset Full file must be derived from the previously published Full file plus the new Delta content.",
     "assertionUuid" : "13363e71-60ab-4d1b-975c-f38f7d87d106",
     "firstNInstances" : [ {
+      "conceptId" : "1005009",
+      "detail" : "SimpleMapRefset: id=4adf6461-1b28-55a2-b8af-adc20f05b41e is in current full file, but not in prior full or current delta file.",
+      "componentId" : "4adf6461-1b28-55a2-b8af-adc20f05b41e",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "10013000",
       "detail" : "SimpleMapRefset: id=16339215-f38d-5df4-a1b0-e82da29b42ae is in current full file, but not in prior full or current delta file.",
       "componentId" : "16339215-f38d-5df4-a1b0-e82da29b42ae",
@@ -2005,14 +2013,6 @@
       "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1005009",
-      "detail" : "SimpleMapRefset: id=4adf6461-1b28-55a2-b8af-adc20f05b41e is in current full file, but not in prior full or current delta file.",
-      "componentId" : "4adf6461-1b28-55a2-b8af-adc20f05b41e",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "10056005",
       "detail" : "SimpleMapRefset: id=165ecdba-3630-5468-986e-56da6e845f2b is in current full file, but not in prior full or current delta file.",
       "componentId" : "165ecdba-3630-5468-986e-56da6e845f2b",
@@ -2026,38 +2026,6 @@
     "assertionName" : "The new Text Definition Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "13985234-923e-4d91-911b-b3262e353cfa",
     "firstNInstances" : [ {
-      "conceptId" : "702411003",
-      "detail" : "Definition: id=3008053018 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3008053018",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702769005",
-      "detail" : "Definition: id=2989768014 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "2989768014",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "700237005",
-      "detail" : "Definition: id=2989691019 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "2989691019",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703672002",
-      "detail" : "Definition: id=3005197017 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3005197017",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_s",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "278512001",
       "detail" : "Definition: id=2995945017 is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "2995945017",
@@ -2074,20 +2042,12 @@
       "tableName" : "rvf_regression_test_prospective.textdefinition_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703672002",
-      "detail" : "Definition: id=3005197021 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3005197021",
+      "conceptId" : "441774005",
+      "detail" : "Definition: id=2989768014 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "2989768014",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703672002",
-      "detail" : "Definition: id=3005197021 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3005197021",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.textdefinition_s",
+      "tableName" : "rvf_regression_test_prospective.textdefinition_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "699220008",
@@ -2098,12 +2058,52 @@
       "tableName" : "rvf_regression_test_prospective.textdefinition_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703672002",
-      "detail" : "Definition: id=3008913022 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "3008913022",
+      "conceptId" : "699220008",
+      "detail" : "Definition: id=2983208030 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "2983208030",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.textdefinition_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "699683004",
+      "detail" : "Definition: id=2988954017 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "2988954017",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.textdefinition_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700237005",
+      "detail" : "Definition: id=2989691019 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "2989691019",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.textdefinition_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700237005",
+      "detail" : "Definition: id=2989691019 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "2989691019",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702411003",
+      "detail" : "Definition: id=3008053018 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "3008053018",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.textdefinition_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702561005",
+      "detail" : "Definition: id=3005888018 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "3005888018",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.textdefinition_f",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 18
@@ -2124,22 +2124,6 @@
     "assertionName" : "The Inferred Relationship Snapshot file must contain the latest Inferred Relationship changes.",
     "assertionUuid" : "177a7271-7986-433b-8506-fff39e6c1004",
     "firstNInstances" : [ {
-      "conceptId" : "699754008",
-      "detail" : "Relationship: id=1000005027 is in delta, but not in snapshot file.",
-      "componentId" : "1000005027",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.relationship_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "699754008",
-      "detail" : "Relationship: id=1000007027 is in delta, but not in snapshot file.",
-      "componentId" : "1000007027",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.relationship_d",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "266125005",
       "detail" : "Relationship: id=1001778028 is in delta, but not in snapshot file.",
       "componentId" : "1001778028",
@@ -2203,6 +2187,22 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.relationship_d",
       "skipModuleCheck" : false
+    }, {
+      "conceptId" : "267216000",
+      "detail" : "Relationship: id=1002334021 is in delta, but not in snapshot file.",
+      "componentId" : "1002334021",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.relationship_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "699754008",
+      "detail" : "Relationship: id=1000005027 is in delta, but not in snapshot file.",
+      "componentId" : "1000005027",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.relationship_d",
+      "skipModuleCheck" : false
     } ],
     "totalFailed" : 11
   }, {
@@ -2210,7 +2210,7 @@
     "assertionUuid" : "1b9e2371-1b0a-46d4-ac9d-fd222329ad9d",
     "firstNInstances" : [ {
       "conceptId" : "702769005",
-      "detail" : "Relationship Concrete Values: id=3100000006026 is in current full file, but not in prior full file.",
+      "detail" : "Relationship Concrete Values: id=3100000006026 is in current FULL file, but not in delta file.",
       "componentId" : "3100000006026",
       "moduleId" : null,
       "fullComponent" : null,
@@ -2218,7 +2218,7 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "702769005",
-      "detail" : "Relationship Concrete Values: id=3100000006026 is in current FULL file, but not in delta file.",
+      "detail" : "Relationship Concrete Values: id=3100000006026 is in current full file, but not in prior full file.",
       "componentId" : "3100000006026",
       "moduleId" : null,
       "fullComponent" : null,
@@ -2230,17 +2230,17 @@
     "assertionName" : "The current delta file is an accurate derivative of the current full file.",
     "assertionUuid" : "1be975bb-2a1b-4c21-ae61-6e9fcd556718",
     "firstNInstances" : [ {
-      "conceptId" : "700132008",
-      "detail" : "CONCEPT: id=700132008 is in DELTA file, but not in FULL file.",
-      "componentId" : "700132008",
+      "conceptId" : "699765003",
+      "detail" : "CONCEPT: id=699765003 is in DELTA file, but not in FULL file.",
+      "componentId" : "699765003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699765003",
-      "detail" : "CONCEPT: id=699765003 is in DELTA file, but not in FULL file.",
-      "componentId" : "699765003",
+      "conceptId" : "700132008",
+      "detail" : "CONCEPT: id=700132008 is in DELTA file, but not in FULL file.",
+      "componentId" : "700132008",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_d",
@@ -2251,81 +2251,81 @@
     "assertionName" : "The new Simple Map Refset Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "1d38106d-495e-4d86-8936-33c7e5a12a8f",
     "firstNInstances" : [ {
-      "conceptId" : "703649004",
-      "detail" : "SIMPLE MAP REFSET: id=b977f180-396d-513b-a7e4-524645b4fecb is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "b977f180-396d-513b-a7e4-524645b4fecb",
+      "conceptId" : "1005009",
+      "detail" : "SIMPLE MAP REFSET: id=4adf6461-1b28-55a2-b8af-adc20f05b41e is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "4adf6461-1b28-55a2-b8af-adc20f05b41e",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703615007",
-      "detail" : "SIMPLE MAP REFSET: id=e855c4de-407c-56f7-865e-7423580dd95c is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "e855c4de-407c-56f7-865e-7423580dd95c",
+      "conceptId" : "10013000",
+      "detail" : "SIMPLE MAP REFSET: id=16339215-f38d-5df4-a1b0-e82da29b42ae is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "16339215-f38d-5df4-a1b0-e82da29b42ae",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703711007",
-      "detail" : "SIMPLE MAP REFSET: id=f4203391-3431-5822-bada-026ff1d45c33 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "f4203391-3431-5822-bada-026ff1d45c33",
+      "conceptId" : "10024003",
+      "detail" : "SIMPLE MAP REFSET: id=9ec10eaa-224b-50e0-9639-e43c3a87fac0 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "9ec10eaa-224b-50e0-9639-e43c3a87fac0",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703815005",
-      "detail" : "SIMPLE MAP REFSET: id=dcfb5554-b50f-5ca0-8684-29b1b1b2ecd6 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "dcfb5554-b50f-5ca0-8684-29b1b1b2ecd6",
+      "conceptId" : "10025002",
+      "detail" : "SIMPLE MAP REFSET: id=7f8df69b-d812-5046-b90f-e19f3e78a31d is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "7f8df69b-d812-5046-b90f-e19f3e78a31d",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703605001",
-      "detail" : "SIMPLE MAP REFSET: id=1cb64068-effb-5e1d-b9d4-a861f45a29d2 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "1cb64068-effb-5e1d-b9d4-a861f45a29d2",
+      "conceptId" : "10026001",
+      "detail" : "SIMPLE MAP REFSET: id=dd96b855-96c0-5108-ae12-0e3d9d3c7e2f is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "dd96b855-96c0-5108-ae12-0e3d9d3c7e2f",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703634007",
-      "detail" : "SIMPLE MAP REFSET: id=dc853820-0f73-539a-811a-e28db48e430f is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "dc853820-0f73-539a-811a-e28db48e430f",
+      "conceptId" : "10036009",
+      "detail" : "SIMPLE MAP REFSET: id=027006d2-7b27-5577-bac9-3dcc25dd09b1 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "027006d2-7b27-5577-bac9-3dcc25dd09b1",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703828003",
-      "detail" : "SIMPLE MAP REFSET: id=f2e60ac2-6370-533d-921d-15ed46d0f22e is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "f2e60ac2-6370-533d-921d-15ed46d0f22e",
+      "conceptId" : "10042008",
+      "detail" : "SIMPLE MAP REFSET: id=6a31dc48-d478-5882-a45d-93fe5af12c32 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "6a31dc48-d478-5882-a45d-93fe5af12c32",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703607009",
-      "detail" : "SIMPLE MAP REFSET: id=34e48b38-b6fc-5929-96bb-87330b833af1 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "34e48b38-b6fc-5929-96bb-87330b833af1",
+      "conceptId" : "10047002",
+      "detail" : "SIMPLE MAP REFSET: id=41cabf19-1403-5522-9786-da42f98cfe55 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "41cabf19-1403-5522-9786-da42f98cfe55",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703568007",
-      "detail" : "SIMPLE MAP REFSET: id=cff7ca5c-286c-52b3-9322-e489c65c8de4 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "cff7ca5c-286c-52b3-9322-e489c65c8de4",
+      "conceptId" : "10056005",
+      "detail" : "SIMPLE MAP REFSET: id=165ecdba-3630-5468-986e-56da6e845f2b is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "165ecdba-3630-5468-986e-56da6e845f2b",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703568007",
-      "detail" : "SIMPLE MAP REFSET: id=cff7ca5c-286c-52b3-9322-e489c65c8de4 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "cff7ca5c-286c-52b3-9322-e489c65c8de4",
+      "conceptId" : "699820000",
+      "detail" : "SIMPLE MAP REFSET: id=0314672a-f4e5-548d-bb84-f82eac418b99 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "0314672a-f4e5-548d-bb84-f82eac418b99",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplemaprefset_s",
@@ -2336,6 +2336,14 @@
     "assertionName" : "The current AttributeValue refset full file contains all previously published data unchanged.",
     "assertionUuid" : "1f6b5876-7714-4362-a065-3906d059a122",
     "firstNInstances" : [ {
+      "conceptId" : "70820013",
+      "detail" : "AtributeValue: id=002a7167-9950-529d-884d-9d1b1e2de051 is in previous full file, but not in current full file.",
+      "componentId" : "002a7167-9950-529d-884d-9d1b1e2de051",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "148188012",
       "detail" : "AtributeValue: id=00047856-81c0-5a8b-8fb2-806d90e26316 is in previous full file, but not in current full file.",
       "componentId" : "00047856-81c0-5a8b-8fb2-806d90e26316",
@@ -2344,9 +2352,9 @@
       "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "2150260011",
-      "detail" : "AtributeValue: id=000d1d9a-1a1f-5961-b63c-f39ad2ee4969 is in previous full file, but not in current full file.",
-      "componentId" : "000d1d9a-1a1f-5961-b63c-f39ad2ee4969",
+      "conceptId" : "370638006",
+      "detail" : "AtributeValue: id=00272529-c323-5f6d-935d-7f4017e56415 is in previous full file, but not in current full file.",
+      "componentId" : "00272529-c323-5f6d-935d-7f4017e56415",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
@@ -2368,17 +2376,9 @@
       "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1195950018",
-      "detail" : "AtributeValue: id=0019c365-7563-50a4-8940-7490aa6ed125 is in previous full file, but not in current full file.",
-      "componentId" : "0019c365-7563-50a4-8940-7490aa6ed125",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "370638006",
-      "detail" : "AtributeValue: id=00272529-c323-5f6d-935d-7f4017e56415 is in previous full file, but not in current full file.",
-      "componentId" : "00272529-c323-5f6d-935d-7f4017e56415",
+      "conceptId" : "1193315019",
+      "detail" : "AtributeValue: id=002c2656-cc9d-5a1f-a6b2-4b3e1182a4d6 is in previous full file, but not in current full file.",
+      "componentId" : "002c2656-cc9d-5a1f-a6b2-4b3e1182a4d6",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
@@ -2392,17 +2392,17 @@
       "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "70820013",
-      "detail" : "AtributeValue: id=002a7167-9950-529d-884d-9d1b1e2de051 is in previous full file, but not in current full file.",
-      "componentId" : "002a7167-9950-529d-884d-9d1b1e2de051",
+      "conceptId" : "1195950018",
+      "detail" : "AtributeValue: id=0019c365-7563-50a4-8940-7490aa6ed125 is in previous full file, but not in current full file.",
+      "componentId" : "0019c365-7563-50a4-8940-7490aa6ed125",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "1193315019",
-      "detail" : "AtributeValue: id=002c2656-cc9d-5a1f-a6b2-4b3e1182a4d6 is in previous full file, but not in current full file.",
-      "componentId" : "002c2656-cc9d-5a1f-a6b2-4b3e1182a4d6",
+      "conceptId" : "2150260011",
+      "detail" : "AtributeValue: id=000d1d9a-1a1f-5961-b63c-f39ad2ee4969 is in previous full file, but not in current full file.",
+      "componentId" : "000d1d9a-1a1f-5961-b63c-f39ad2ee4969",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.attributevaluerefset_f",
@@ -2447,9 +2447,49 @@
     "assertionName" : "The new Stated Relationship Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "23f18cc4-d2d7-4759-96e3-c7d0f0b30a3a",
     "firstNInstances" : [ {
-      "conceptId" : "702411003",
-      "detail" : "Stated relationship: id=4969198024 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "4969198024",
+      "conceptId" : "102977005",
+      "detail" : "Stated relationship: id=3829433029 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "3829433029",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "103085008",
+      "detail" : "Stated relationship: id=3829435020 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "3829435020",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "103085008",
+      "detail" : "Stated relationship: id=3829436021 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "3829436021",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "103142002",
+      "detail" : "Stated relationship: id=3829437028 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "3829437028",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "103143007",
+      "detail" : "Stated relationship: id=3829438022 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "3829438022",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "109443007",
+      "detail" : "Stated relationship: id=4994338024 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "4994338024",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
@@ -2458,30 +2498,6 @@
       "conceptId" : "128534003",
       "detail" : "Stated relationship: id=4998022027 is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "4998022027",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702451000",
-      "detail" : "Stated relationship: id=4969199027 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "4969199027",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703426005",
-      "detail" : "Stated relationship: id=5042420023 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "5042420023",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "109443007",
-      "detail" : "Stated relationship: id=4994338024 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "4994338024",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
@@ -2503,28 +2519,12 @@
       "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703649004",
-      "detail" : "Stated relationship: id=4969200029 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "4969200029",
+      "conceptId" : "413337008",
+      "detail" : "Stated relationship: id=3829434024 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "3829434024",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "698449007",
-      "detail" : "Stated relationship: id=4768117023 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "4768117023",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702386002",
-      "detail" : "Stated relationship: id=4768117024 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "4768117024",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_s",
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_f",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 20
@@ -2537,6 +2537,30 @@
     "assertionName" : "The new Language Refset Full file must be derived from the previously published Full file plus the new Delta content.",
     "assertionUuid" : "28c3a31d-7a9d-48f6-8eb9-18c25b6306fb",
     "firstNInstances" : [ {
+      "conceptId" : "82906017",
+      "detail" : "Language refset: id=fffff743-124f-5070-b391-66068769db4b is in current full file, but not in prior full or current delta file.",
+      "componentId" : "fffff743-124f-5070-b391-66068769db4b",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "247464017",
+      "detail" : "Language refset: id=ffffe99a-24ba-5253-bf74-8f60e21c52ca is in current full file, but not in prior full or current delta file.",
+      "componentId" : "ffffe99a-24ba-5253-bf74-8f60e21c52ca",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "262258012",
+      "detail" : "Language refset: id=ffffff00-a5d5-5d34-934c-42129ee00493 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "ffffff00-a5d5-5d34-934c-42129ee00493",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "301829010",
       "detail" : "Language refset: id=ffffdbff-6035-53ec-89e2-dbf0524c6a99 is in current full file, but not in prior full or current delta file.",
       "componentId" : "ffffdbff-6035-53ec-89e2-dbf0524c6a99",
@@ -2553,17 +2577,25 @@
       "tableName" : "rvf_regression_test_prospective.langrefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "247464017",
-      "detail" : "Language refset: id=ffffe99a-24ba-5253-bf74-8f60e21c52ca is in current full file, but not in prior full or current delta file.",
-      "componentId" : "ffffe99a-24ba-5253-bf74-8f60e21c52ca",
+      "conceptId" : "389976017",
+      "detail" : "Language refset: id=ffffebe2-96b0-511d-8dcd-aea431382ced is in current full file, but not in prior full or current delta file.",
+      "componentId" : "ffffebe2-96b0-511d-8dcd-aea431382ced",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.langrefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "389976017",
-      "detail" : "Language refset: id=ffffebe2-96b0-511d-8dcd-aea431382ced is in current full file, but not in prior full or current delta file.",
-      "componentId" : "ffffebe2-96b0-511d-8dcd-aea431382ced",
+      "conceptId" : "589364015",
+      "detail" : "Language refset: id=ffffefc9-d5f4-5b7f-964c-e8c91acbfef2 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "ffffefc9-d5f4-5b7f-964c-e8c91acbfef2",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.langrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "589364015",
+      "detail" : "Language refset: id=ffffefc9-d5f4-5b7f-964c-e8c91acbfef2 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "ffffefc9-d5f4-5b7f-964c-e8c91acbfef2",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.langrefset_f",
@@ -2576,71 +2608,15 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.langrefset_f",
       "skipModuleCheck" : false
-    }, {
-      "conceptId" : "589364015",
-      "detail" : "Language refset: id=ffffefc9-d5f4-5b7f-964c-e8c91acbfef2 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "ffffefc9-d5f4-5b7f-964c-e8c91acbfef2",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "589364015",
-      "detail" : "Language refset: id=ffffefc9-d5f4-5b7f-964c-e8c91acbfef2 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "ffffefc9-d5f4-5b7f-964c-e8c91acbfef2",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "82906017",
-      "detail" : "Language refset: id=fffff743-124f-5070-b391-66068769db4b is in current full file, but not in prior full or current delta file.",
-      "componentId" : "fffff743-124f-5070-b391-66068769db4b",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "262258012",
-      "detail" : "Language refset: id=ffffff00-a5d5-5d34-934c-42129ee00493 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "ffffff00-a5d5-5d34-934c-42129ee00493",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.langrefset_f",
-      "skipModuleCheck" : false
     } ],
     "totalFailed" : 9
   }, {
     "assertionName" : "The current stated relationship delta file is an accurate derivative of the current full file.",
     "assertionUuid" : "2a938c7e-0803-44a1-8358-339daa87ee39",
     "firstNInstances" : [ {
-      "conceptId" : "702411003",
-      "detail" : "Stated relationship: id=4969198024 is in delta file, but not in FULL file.",
-      "componentId" : "4969198024",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "128534003",
-      "detail" : "Stated relationship: id=4998022027 is in delta file, but not in FULL file.",
-      "componentId" : "4998022027",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702451000",
-      "detail" : "Stated relationship: id=4969199027 is in delta file, but not in FULL file.",
-      "componentId" : "4969199027",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703426005",
-      "detail" : "Stated relationship: id=5042420023 is in delta file, but not in FULL file.",
-      "componentId" : "5042420023",
+      "conceptId" : "8837000",
+      "detail" : "Stated relationship: id=5050147022 is in delta file, but not in FULL file.",
+      "componentId" : "5050147022",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
@@ -2649,6 +2625,14 @@
       "conceptId" : "109443007",
       "detail" : "Stated relationship: id=4994338024 is in delta file, but not in FULL file.",
       "componentId" : "4994338024",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "128534003",
+      "detail" : "Stated relationship: id=4998022027 is in delta file, but not in FULL file.",
+      "componentId" : "4998022027",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
@@ -2670,25 +2654,41 @@
       "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "702496007",
-      "detail" : "Stated relationship: id=4969200029 is in delta file, but not in FULL file.",
-      "componentId" : "4969200029",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "8837000",
-      "detail" : "Stated relationship: id=5050147022 is in delta file, but not in FULL file.",
-      "componentId" : "5050147022",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "698412001",
       "detail" : "Stated relationship: id=4795108028 is in delta file, but not in FULL file.",
       "componentId" : "4795108028",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "698412011",
+      "detail" : "Stated relationship: id=4793408028 is in delta file, but not in FULL file.",
+      "componentId" : "4793408028",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "698449007",
+      "detail" : "Stated relationship: id=4768117023 is in delta file, but not in FULL file.",
+      "componentId" : "4768117023",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702411003",
+      "detail" : "Stated relationship: id=4969198024 is in delta file, but not in FULL file.",
+      "componentId" : "4969198024",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702451000",
+      "detail" : "Stated relationship: id=4969199027 is in delta file, but not in FULL file.",
+      "componentId" : "4969199027",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.stated_relationship_d",
@@ -2733,17 +2733,9 @@
     "assertionName" : "The new OWL Expression Refset Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "2cc6624a-159b-4251-96b5-16b13b6bfdb4",
     "firstNInstances" : [ {
-      "conceptId" : "781497003",
-      "detail" : "OWL Expression: id=8016bcd2-83e7-47c1-a998-8f9c6d3a97c3 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "8016bcd2-83e7-47c1-a998-8f9c6d3a97c3",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.owlexpressionrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "781497003",
-      "detail" : "OWL Expression: id=8016bcd2-83e7-47c1-a998-8f9c6d3a97c3 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "8016bcd2-83e7-47c1-a998-8f9c6d3a97c3",
+      "conceptId" : "772599006",
+      "detail" : "OWL Expression: id=80d13eb6-fa6f-4b12-aa93-73a573ee9244 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "80d13eb6-fa6f-4b12-aa93-73a573ee9244",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.owlexpressionrefset_s",
@@ -2757,20 +2749,28 @@
       "tableName" : "rvf_regression_test_prospective.owlexpressionrefset_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "772599006",
-      "detail" : "OWL Expression: id=80d13eb6-fa6f-4b12-aa93-73a573ee9244 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "80d13eb6-fa6f-4b12-aa93-73a573ee9244",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.owlexpressionrefset_s",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "781497003",
       "detail" : "OWL Expression: id=8016bcd2-83e7-47c1-a998-8f9c6d3a96c2 is in FULL file, but not in SNAPSHOT file.",
       "componentId" : "8016bcd2-83e7-47c1-a998-8f9c6d3a96c2",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.owlexpressionrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "781497003",
+      "detail" : "OWL Expression: id=8016bcd2-83e7-47c1-a998-8f9c6d3a97c3 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "8016bcd2-83e7-47c1-a998-8f9c6d3a97c3",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.owlexpressionrefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "781497003",
+      "detail" : "OWL Expression: id=8016bcd2-83e7-47c1-a998-8f9c6d3a97c3 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "8016bcd2-83e7-47c1-a998-8f9c6d3a97c3",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.owlexpressionrefset_s",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 5
@@ -2796,17 +2796,17 @@
     "assertionName" : "The Simple Refset Snapshot file must contain the latest Simple Refset changes.",
     "assertionUuid" : "365b7d89-74d0-411e-93c6-4a3748736a3b",
     "firstNInstances" : [ {
-      "conceptId" : "699765003",
-      "detail" : "Simple refset: id=65f4359b-bf19-5d99-abc1-7139bbff5d68 is in delta file, but not in snapshot file.",
-      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d68",
+      "conceptId" : "102456001",
+      "detail" : "Simple refset: id=22934c1b-b7dd-537c-b2cc-caa9ca5ae6f3 is in delta file, but not in snapshot file.",
+      "componentId" : "22934c1b-b7dd-537c-b2cc-caa9ca5ae6f3",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplerefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "102456001",
-      "detail" : "Simple refset: id=22934c1b-b7dd-537c-b2cc-caa9ca5ae6f3 is in delta file, but not in snapshot file.",
-      "componentId" : "22934c1b-b7dd-537c-b2cc-caa9ca5ae6f3",
+      "conceptId" : "699765003",
+      "detail" : "Simple refset: id=65f4359b-bf19-5d99-abc1-7139bbff5d68 is in delta file, but not in snapshot file.",
+      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d68",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplerefset_d",
@@ -2817,17 +2817,17 @@
     "assertionName" : "TextDefinition components with a new effectiveTime must be different from their previously published version.",
     "assertionUuid" : "372e59d5-d6f3-4708-93d0-6cb92da69006",
     "firstNInstances" : [ {
-      "conceptId" : "699683004",
-      "detail" : "Definition: id=2988954017 is in the delta file, but no actual changes made since the previous release.",
-      "componentId" : "2988954017",
+      "conceptId" : "699220008",
+      "detail" : "Definition: id=2983208019 is in the delta file, but no actual changes made since the previous release.",
+      "componentId" : "2983208019",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699220008",
-      "detail" : "Definition: id=2983208019 is in the delta file, but no actual changes made since the previous release.",
-      "componentId" : "2983208019",
+      "conceptId" : "699683004",
+      "detail" : "Definition: id=2988954017 is in the delta file, but no actual changes made since the previous release.",
+      "componentId" : "2988954017",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.textdefinition_d",
@@ -2839,19 +2839,19 @@
     "assertionUuid" : "388b2eff-f8b0-418c-9794-d35aaa4d748b",
     "firstNInstances" : [ {
       "conceptId" : "900000000000207008",
-      "detail" : "MRCM Module Scope Refset: id=a36f6c67-0c7a-5b55-bf8f-c361ac6256a0 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "a36f6c67-0c7a-5b55-bf8f-c361ac6256a0",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.mrcmmodulescoperefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "900000000000207008",
       "detail" : "MRCM Module Scope Refset: id=80d2bc33-3e87-5a8d-83c5-f842ae558214 is in FULL file, but not in SNAPSHOT file.",
       "componentId" : "80d2bc33-3e87-5a8d-83c5-f842ae558214",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mrcmmodulescoperefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "900000000000207008",
+      "detail" : "MRCM Module Scope Refset: id=a36f6c67-0c7a-5b55-bf8f-c361ac6256a0 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "a36f6c67-0c7a-5b55-bf8f-c361ac6256a0",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.mrcmmodulescoperefset_s",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 2
@@ -2885,33 +2885,57 @@
     "assertionName" : "The current description delta file is an accurate derivative of the current full file.",
     "assertionUuid" : "3efbc7d7-3485-4f7f-8c07-f1a7c5a0fdf6",
     "firstNInstances" : [ {
-      "conceptId" : "702386002",
-      "detail" : "DESCRIPTION: id=3004397016 is in DELTA file, but not in FULL file.",
-      "componentId" : "3004397016",
+      "conceptId" : "45477008",
+      "detail" : "DESCRIPTION: id=2989790014 is in DELTA file, but not in FULL file.",
+      "componentId" : "2989790014",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "702386002",
-      "detail" : "DESCRIPTION: id=3006276018 is in DELTA file, but not in FULL file.",
-      "componentId" : "3006276018",
+      "conceptId" : "698906002",
+      "detail" : "DESCRIPTION: id=2981505010 is in DELTA file, but not in FULL file.",
+      "componentId" : "2981505010",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "702386002",
-      "detail" : "DESCRIPTION: id=2989194011 is in DELTA file, but not in FULL file.",
-      "componentId" : "2989194011",
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=2984057008 is in DELTA file, but not in FULL file.",
+      "componentId" : "2984057008",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "700501004",
-      "detail" : "DESCRIPTION: id=2990804014 is in DELTA file, but not in FULL file.",
-      "componentId" : "2990804014",
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=2984057019 is in DELTA file, but not in FULL file.",
+      "componentId" : "2984057019",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=3005197021 is in DELTA file, but not in FULL file.",
+      "componentId" : "3005197021",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=3008862015 is in DELTA file, but not in FULL file.",
+      "componentId" : "3008862015",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.description_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "700132006",
+      "detail" : "DESCRIPTION: id=3008913020 is in DELTA file, but not in FULL file.",
+      "componentId" : "3008913020",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_d",
@@ -2925,41 +2949,17 @@
       "tableName" : "rvf_regression_test_prospective.description_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703215002",
-      "detail" : "DESCRIPTION: id=3007330011 is in DELTA file, but not in FULL file.",
-      "componentId" : "3007330011",
+      "conceptId" : "700501004",
+      "detail" : "DESCRIPTION: id=2990804014 is in DELTA file, but not in FULL file.",
+      "componentId" : "2990804014",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "45477008",
-      "detail" : "DESCRIPTION: id=2989790014 is in DELTA file, but not in FULL file.",
-      "componentId" : "2989790014",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
-      "detail" : "DESCRIPTION: id=3008366010 is in DELTA file, but not in FULL file.",
-      "componentId" : "3008366010",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
-      "detail" : "DESCRIPTION: id=3008366019 is in DELTA file, but not in FULL file.",
-      "componentId" : "3008366019",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.description_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
-      "detail" : "DESCRIPTION: id=3008366012 is in DELTA file, but not in FULL file.",
-      "componentId" : "3008366012",
+      "conceptId" : "702386002",
+      "detail" : "DESCRIPTION: id=2989194011 is in DELTA file, but not in FULL file.",
+      "componentId" : "2989194011",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_d",
@@ -2970,6 +2970,22 @@
     "assertionName" : "The current Definition full file contains all previously published data unchanged.",
     "assertionUuid" : "433adc93-fdd5-462a-b1fa-11fb4045a9ec",
     "firstNInstances" : [ {
+      "conceptId" : "36813001",
+      "detail" : "DEFINITION: id=2987155015 is in the previous full file, but not in the current full file.",
+      "componentId" : "2987155015",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.textdefinition_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "62950007",
+      "detail" : "DEFINITION: id=2973601010 is in the previous full file, but not in the current full file.",
+      "componentId" : "2973601010",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.textdefinition_f",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "609406000",
       "detail" : "DEFINITION: id=2988807015 is in the previous full file, but not in the current full file.",
       "componentId" : "2988807015",
@@ -2978,17 +2994,25 @@
       "tableName" : "rvf_regression_test_previous.textdefinition_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "699528002",
-      "detail" : "DEFINITION: id=2988808013 is in the previous full file, but not in the current full file.",
-      "componentId" : "2988808013",
+      "conceptId" : "698055008",
+      "detail" : "DEFINITION: id=2987064010 is in the previous full file, but not in the current full file.",
+      "componentId" : "2987064010",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.textdefinition_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "36813001",
-      "detail" : "DEFINITION: id=2987155015 is in the previous full file, but not in the current full file.",
-      "componentId" : "2987155015",
+      "conceptId" : "699220008",
+      "detail" : "DEFINITION: id=2983208019 is in the previous full file, but not in the current full file.",
+      "componentId" : "2983208019",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.textdefinition_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "699528002",
+      "detail" : "DEFINITION: id=2988808013 is in the previous full file, but not in the current full file.",
+      "componentId" : "2988808013",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.textdefinition_f",
@@ -3005,30 +3029,6 @@
       "conceptId" : "699666008",
       "detail" : "DEFINITION: id=2985919011 is in the previous full file, but not in the current full file.",
       "componentId" : "2985919011",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.textdefinition_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "698055008",
-      "detail" : "DEFINITION: id=2987064010 is in the previous full file, but not in the current full file.",
-      "componentId" : "2987064010",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.textdefinition_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "62950007",
-      "detail" : "DEFINITION: id=2973601010 is in the previous full file, but not in the current full file.",
-      "componentId" : "2973601010",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.textdefinition_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "699220008",
-      "detail" : "DEFINITION: id=2983208019 is in the previous full file, but not in the current full file.",
-      "componentId" : "2983208019",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.textdefinition_f",
@@ -3078,17 +3078,17 @@
     "assertionName" : "The current simple refset delta file is an accurate derivative of the current full file.",
     "assertionUuid" : "4789c1f0-1776-448e-9ddf-8d1b9986a5cc",
     "firstNInstances" : [ {
-      "conceptId" : "699765003",
-      "detail" : "SIMPLE REFSET: id=65f4359b-bf19-5d99-abc1-7139bbff5d68 is in DELTA file, but not in FULL file.",
-      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d68",
+      "conceptId" : "102456001",
+      "detail" : "SIMPLE REFSET: id=22934c1b-b7dd-537c-b2cc-caa9ca5ae6f3 is in DELTA file, but not in FULL file.",
+      "componentId" : "22934c1b-b7dd-537c-b2cc-caa9ca5ae6f3",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplerefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "102456001",
-      "detail" : "SIMPLE REFSET: id=22934c1b-b7dd-537c-b2cc-caa9ca5ae6f3 is in DELTA file, but not in FULL file.",
-      "componentId" : "22934c1b-b7dd-537c-b2cc-caa9ca5ae6f3",
+      "conceptId" : "699765003",
+      "detail" : "SIMPLE REFSET: id=65f4359b-bf19-5d99-abc1-7139bbff5d68 is in DELTA file, but not in FULL file.",
+      "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d68",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplerefset_d",
@@ -3099,6 +3099,46 @@
     "assertionName" : "The current Description full file contains all previously published data unchanged.",
     "assertionUuid" : "492bacf0-7d88-45ba-ab26-974150ed9541",
     "firstNInstances" : [ {
+      "conceptId" : "48003000",
+      "detail" : "DESCRIPTION: id=2981504014 is in previous full file but not in current full file.",
+      "componentId" : "2981504014",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "118019001",
+      "detail" : "DESCRIPTION: id=2972874012 is in previous full file but not in current full file.",
+      "componentId" : "2972874012",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "124680001",
+      "detail" : "DESCRIPTION: id=2970811019 is in previous full file but not in current full file.",
+      "componentId" : "2970811019",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "166855002",
+      "detail" : "DESCRIPTION: id=2972087017 is in previous full file but not in current full file.",
+      "componentId" : "2972087017",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.description_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "392485006",
+      "detail" : "DESCRIPTION: id=2968820011 is in previous full file but not in current full file.",
+      "componentId" : "2968820011",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.description_f",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "697990000",
       "detail" : "DESCRIPTION: id=2968407015 is in previous full file but not in current full file.",
       "componentId" : "2968407015",
@@ -3115,49 +3155,9 @@
       "tableName" : "rvf_regression_test_previous.description_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "118019001",
-      "detail" : "DESCRIPTION: id=2972874012 is in previous full file but not in current full file.",
-      "componentId" : "2972874012",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.description_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "48003000",
-      "detail" : "DESCRIPTION: id=2981504014 is in previous full file but not in current full file.",
-      "componentId" : "2981504014",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.description_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "124680001",
-      "detail" : "DESCRIPTION: id=2970811019 is in previous full file but not in current full file.",
-      "componentId" : "2970811019",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.description_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "392485006",
-      "detail" : "DESCRIPTION: id=2968820011 is in previous full file but not in current full file.",
-      "componentId" : "2968820011",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.description_f",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "698906002",
       "detail" : "DESCRIPTION: id=2981505010 is in previous full file but not in current full file.",
       "componentId" : "2981505010",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.description_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "166855002",
-      "detail" : "DESCRIPTION: id=2972087017 is in previous full file but not in current full file.",
-      "componentId" : "2972087017",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.description_f",
@@ -3176,14 +3176,6 @@
     "assertionName" : "The new Map Correlation and Origin Refset Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "4bdb1e4d-0ee9-4b5b-a486-cf8c561a3bc1",
     "firstNInstances" : [ {
-      "conceptId" : "707689009",
-      "detail" : "mapCorrelationOriginRefset: id=bba35386-acbe-4389-ab28-81d4ffe654a8 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "bba35386-acbe-4389-ab28-81d4ffe654a8",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.mapcorrelationoriginrefset_s",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "707685003",
       "detail" : "mapCorrelationOriginRefset: id=bba35386-acbe-4389-ab28-81d4ffe654a8 is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "bba35386-acbe-4389-ab28-81d4ffe654a8",
@@ -3198,6 +3190,14 @@
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mapcorrelationoriginrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "707689009",
+      "detail" : "mapCorrelationOriginRefset: id=bba35386-acbe-4389-ab28-81d4ffe654a8 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "bba35386-acbe-4389-ab28-81d4ffe654a8",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.mapcorrelationoriginrefset_s",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 3
@@ -3232,19 +3232,19 @@
     "assertionUuid" : "501dc4c4-49d4-41d9-9751-271687d54820",
     "firstNInstances" : [ {
       "conceptId" : "702769005",
-      "detail" : "MRCM Attribute Domain Refset: id=9bdbbcf2-710b-5f7d-953b-99462c25e519 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "9bdbbcf2-710b-5f7d-953b-99462c25e519",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.mrcmattributedomainrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "702769005",
       "detail" : "MRCM Attribute Domain Refset: id=97d12531-596d-5ba9-ba72-6829943e1936 is in FULL file, but not in SNAPSHOT file.",
       "componentId" : "97d12531-596d-5ba9-ba72-6829943e1936",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mrcmattributedomainrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "702769005",
+      "detail" : "MRCM Attribute Domain Refset: id=9bdbbcf2-710b-5f7d-953b-99462c25e519 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "9bdbbcf2-710b-5f7d-953b-99462c25e519",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.mrcmattributedomainrefset_s",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 2
@@ -3253,19 +3253,19 @@
     "assertionUuid" : "504d10af-deba-46f0-85d5-f792749b0d62",
     "firstNInstances" : [ {
       "conceptId" : "703860006",
-      "detail" : "MRCM Domain Refset: id=e339cbd9-9c52-57d4-8af4-49828816da32 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "e339cbd9-9c52-57d4-8af4-49828816da32",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.mrcmdomainrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703860006",
       "detail" : "MRCM Domain Refset: id=8a994c50-de8a-5b01-a0e2-585ce239176d is in FULL file, but not in SNAPSHOT file.",
       "componentId" : "8a994c50-de8a-5b01-a0e2-585ce239176d",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.mrcmdomainrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703860006",
+      "detail" : "MRCM Domain Refset: id=e339cbd9-9c52-57d4-8af4-49828816da32 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "e339cbd9-9c52-57d4-8af4-49828816da32",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.mrcmdomainrefset_s",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 2
@@ -3338,6 +3338,14 @@
     "assertionName" : "The current extended map snapshot file contains all the data from current delta file.",
     "assertionUuid" : "5c37bee7-62ad-41f9-93e3-12eb4803e614",
     "firstNInstances" : [ {
+      "conceptId" : "127009",
+      "detail" : "ExtendedMap: id=49361643-765b-54e7-8033-9b8f8426f081 is in DELTA file, but not in SNAPSHOT file.",
+      "componentId" : "49361643-765b-54e7-8033-9b8f8426f081",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "188001",
       "detail" : "ExtendedMap: id=64d66e24-7bad-5f16-a3ae-82826c42141b is in DELTA file, but not in SNAPSHOT file.",
       "componentId" : "64d66e24-7bad-5f16-a3ae-82826c42141b",
@@ -3355,16 +3363,16 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "652005",
-      "detail" : "ExtendedMap: id=c94195c7-f38c-5863-97de-6fc24cbd9b6a is in DELTA file, but not in SNAPSHOT file.",
-      "componentId" : "c94195c7-f38c-5863-97de-6fc24cbd9b6a",
+      "detail" : "ExtendedMap: id=83de4b6e-9a2a-5d8c-b9f4-aacdc0e64e01 is in DELTA file, but not in SNAPSHOT file.",
+      "componentId" : "83de4b6e-9a2a-5d8c-b9f4-aacdc0e64e01",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "652005",
-      "detail" : "ExtendedMap: id=83de4b6e-9a2a-5d8c-b9f4-aacdc0e64e01 is in DELTA file, but not in SNAPSHOT file.",
-      "componentId" : "83de4b6e-9a2a-5d8c-b9f4-aacdc0e64e01",
+      "detail" : "ExtendedMap: id=c94195c7-f38c-5863-97de-6fc24cbd9b6a is in DELTA file, but not in SNAPSHOT file.",
+      "componentId" : "c94195c7-f38c-5863-97de-6fc24cbd9b6a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
@@ -3379,8 +3387,8 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "801006",
-      "detail" : "ExtendedMap: id=f70f52e1-951e-58eb-a423-f5ab218d2de2 is in DELTA file, but not in SNAPSHOT file.",
-      "componentId" : "f70f52e1-951e-58eb-a423-f5ab218d2de2",
+      "detail" : "ExtendedMap: id=5ba7b2dd-e03b-5fe4-a656-0e8eb65ea05b is in DELTA file, but not in SNAPSHOT file.",
+      "componentId" : "5ba7b2dd-e03b-5fe4-a656-0e8eb65ea05b",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
@@ -3395,16 +3403,8 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "801006",
-      "detail" : "ExtendedMap: id=5ba7b2dd-e03b-5fe4-a656-0e8eb65ea05b is in DELTA file, but not in SNAPSHOT file.",
-      "componentId" : "5ba7b2dd-e03b-5fe4-a656-0e8eb65ea05b",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "127009",
-      "detail" : "ExtendedMap: id=49361643-765b-54e7-8033-9b8f8426f081 is in DELTA file, but not in SNAPSHOT file.",
-      "componentId" : "49361643-765b-54e7-8033-9b8f8426f081",
+      "detail" : "ExtendedMap: id=f70f52e1-951e-58eb-a423-f5ab218d2de2 is in DELTA file, but not in SNAPSHOT file.",
+      "componentId" : "f70f52e1-951e-58eb-a423-f5ab218d2de2",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
@@ -3415,38 +3415,6 @@
     "assertionName" : "The new Extended Map Refset Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "5c37bee7-62ad-41f9-93e3-12eb4803e615",
     "firstNInstances" : [ {
-      "conceptId" : "140004",
-      "detail" : "ExtendedMap: id=174a7931-88f1-5fc7-99fc-f0fc8f104f87 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "174a7931-88f1-5fc7-99fc-f0fc8f104f87",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "177007",
-      "detail" : "ExtendedMap: id=9d7c45ee-5a0d-5a3c-95dd-30b8b4853550 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "9d7c45ee-5a0d-5a3c-95dd-30b8b4853550",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "140004",
-      "detail" : "ExtendedMap: id=217a9bea-0b4e-5499-8a61-e4d661e722b1 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "217a9bea-0b4e-5499-8a61-e4d661e722b1",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "140004",
-      "detail" : "ExtendedMap: id=69703317-411e-5d4d-b853-eef523f0109c is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "69703317-411e-5d4d-b853-eef523f0109c",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_s",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "127008",
       "detail" : "ExtendedMap: id=1d507f04-26a6-5a9d-8f3c-abb34b971a62 is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "1d507f04-26a6-5a9d-8f3c-abb34b971a62",
@@ -3494,6 +3462,38 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_s",
       "skipModuleCheck" : false
+    }, {
+      "conceptId" : "140004",
+      "detail" : "ExtendedMap: id=174a7931-88f1-5fc7-99fc-f0fc8f104f87 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "174a7931-88f1-5fc7-99fc-f0fc8f104f87",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "140004",
+      "detail" : "ExtendedMap: id=174a7931-88f1-5fc7-99fc-f0fc8f104f87 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "174a7931-88f1-5fc7-99fc-f0fc8f104f87",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "140004",
+      "detail" : "ExtendedMap: id=217a9bea-0b4e-5499-8a61-e4d661e722b1 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "217a9bea-0b4e-5499-8a61-e4d661e722b1",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "140004",
+      "detail" : "ExtendedMap: id=69703317-411e-5d4d-b853-eef523f0109c is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "69703317-411e-5d4d-b853-eef523f0109c",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_s",
+      "skipModuleCheck" : false
     } ],
     "totalFailed" : 20
   }, {
@@ -3529,6 +3529,14 @@
     "assertionName" : "The current complex map snapshot file contains all the data from current delta file.",
     "assertionUuid" : "5c37bee7-62ad-41f9-93e3-12eb4803e619",
     "firstNInstances" : [ {
+      "conceptId" : "144008",
+      "detail" : "ComplexMap: id=1ef4b939-b726-571a-aa3f-9230aadb9f06 is in DELTA file, but not in SNAPSHOT file.",
+      "componentId" : "1ef4b939-b726-571a-aa3f-9230aadb9f06",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.complexmaprefset_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "1178005",
       "detail" : "ComplexMap: id=c110d029-bd46-5ccf-9390-07a8493ea420 is in DELTA file, but not in SNAPSHOT file.",
       "componentId" : "c110d029-bd46-5ccf-9390-07a8493ea420",
@@ -3600,20 +3608,36 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.complexmaprefset_d",
       "skipModuleCheck" : false
-    }, {
-      "conceptId" : "144008",
-      "detail" : "ComplexMap: id=1ef4b939-b726-571a-aa3f-9230aadb9f06 is in DELTA file, but not in SNAPSHOT file.",
-      "componentId" : "1ef4b939-b726-571a-aa3f-9230aadb9f06",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.complexmaprefset_d",
-      "skipModuleCheck" : false
     } ],
     "totalFailed" : 10
   }, {
     "assertionName" : "The new Complex Map Refset Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "5c37bee7-62ad-41f9-93e3-12eb4803e620",
     "firstNInstances" : [ {
+      "conceptId" : "105000",
+      "detail" : "ComplexMap: id=d2e6a1dd-6735-5f3c-878f-d28bb3260509 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "d2e6a1dd-6735-5f3c-878f-d28bb3260509",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.complexmaprefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "105000",
+      "detail" : "ComplexMap: id=d2e6a1dd-6735-5f3c-878f-d28bb3260599 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "d2e6a1dd-6735-5f3c-878f-d28bb3260599",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.complexmaprefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "122003",
+      "detail" : "ComplexMap: id=433cf306-fbc0-50be-ba64-939089978794 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "433cf306-fbc0-50be-ba64-939089978794",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.complexmaprefset_f",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "122003",
       "detail" : "ComplexMap: id=433cf306-fbc0-50be-ba64-939089978794 is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "433cf306-fbc0-50be-ba64-939089978794",
@@ -3631,48 +3655,24 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "140004",
-      "detail" : "ComplexMap: id=222ff2ab-5291-5780-8bb4-0143c91cd90d is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "222ff2ab-5291-5780-8bb4-0143c91cd90d",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.complexmaprefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "141000",
-      "detail" : "ComplexMap: id=11fd666e-deff-54b8-95d4-6ed13566900f is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "11fd666e-deff-54b8-95d4-6ed13566900f",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.complexmaprefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "144008",
-      "detail" : "ComplexMap: id=1ef4b939-b726-571a-aa3f-9230aadb9f06 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "1ef4b939-b726-571a-aa3f-9230aadb9f06",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.complexmaprefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "105000",
-      "detail" : "ComplexMap: id=d2e6a1dd-6735-5f3c-878f-d28bb3260599 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "d2e6a1dd-6735-5f3c-878f-d28bb3260599",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.complexmaprefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "105000",
-      "detail" : "ComplexMap: id=d2e6a1dd-6735-5f3c-878f-d28bb3260509 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "d2e6a1dd-6735-5f3c-878f-d28bb3260509",
+      "detail" : "ComplexMap: id=217a9bea-0b4e-5499-8a61-e4d661e722b2 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "217a9bea-0b4e-5499-8a61-e4d661e722b2",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.complexmaprefset_s",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "140004",
-      "detail" : "ComplexMap: id=217a9bea-0b4e-5499-8a61-e4d661e722b2 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "217a9bea-0b4e-5499-8a61-e4d661e722b2",
+      "detail" : "ComplexMap: id=222ff2ab-5291-5780-8bb4-0143c91cd90d is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "222ff2ab-5291-5780-8bb4-0143c91cd90d",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.complexmaprefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "140004",
+      "detail" : "ComplexMap: id=222ff2ab-5291-5780-8bb4-0143c91cd90d is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "222ff2ab-5291-5780-8bb4-0143c91cd90d",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.complexmaprefset_s",
@@ -3700,7 +3700,7 @@
     "assertionUuid" : "5c37bee7-62ad-41f9-93e3-12eb4803e626",
     "firstNInstances" : [ {
       "conceptId" : "255116009",
-      "detail" : "Inferred relationship: id=1000000027 is in current full file, but not in prior full file.",
+      "detail" : "Inferred relationship: id=1000000027 is in current FULL file, but not in delta file.",
       "componentId" : "1000000027",
       "moduleId" : null,
       "fullComponent" : null,
@@ -3708,7 +3708,7 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "255116009",
-      "detail" : "Inferred relationship: id=1000000027 is in current FULL file, but not in delta file.",
+      "detail" : "Inferred relationship: id=1000000027 is in current full file, but not in prior full file.",
       "componentId" : "1000000027",
       "moduleId" : null,
       "fullComponent" : null,
@@ -3725,6 +3725,14 @@
     "assertionName" : "Changes from the the current extended map delta file must be in the current full file.",
     "assertionUuid" : "5e203a1f-2b6d-462a-a6f9-93cbc3893611",
     "firstNInstances" : [ {
+      "conceptId" : "127009",
+      "detail" : "ExtendedMap: id=49361643-765b-54e7-8033-9b8f8426f081 is in DELTA file, but not in FULL file.",
+      "componentId" : "49361643-765b-54e7-8033-9b8f8426f081",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "188001",
       "detail" : "ExtendedMap: id=64d66e24-7bad-5f16-a3ae-82826c42141b is in DELTA file, but not in FULL file.",
       "componentId" : "64d66e24-7bad-5f16-a3ae-82826c42141b",
@@ -3742,16 +3750,16 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "652005",
-      "detail" : "ExtendedMap: id=c94195c7-f38c-5863-97de-6fc24cbd9b6a is in DELTA file, but not in FULL file.",
-      "componentId" : "c94195c7-f38c-5863-97de-6fc24cbd9b6a",
+      "detail" : "ExtendedMap: id=83de4b6e-9a2a-5d8c-b9f4-aacdc0e64e01 is in DELTA file, but not in FULL file.",
+      "componentId" : "83de4b6e-9a2a-5d8c-b9f4-aacdc0e64e01",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "652005",
-      "detail" : "ExtendedMap: id=83de4b6e-9a2a-5d8c-b9f4-aacdc0e64e01 is in DELTA file, but not in FULL file.",
-      "componentId" : "83de4b6e-9a2a-5d8c-b9f4-aacdc0e64e01",
+      "detail" : "ExtendedMap: id=c94195c7-f38c-5863-97de-6fc24cbd9b6a is in DELTA file, but not in FULL file.",
+      "componentId" : "c94195c7-f38c-5863-97de-6fc24cbd9b6a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
@@ -3766,8 +3774,8 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "801006",
-      "detail" : "ExtendedMap: id=f70f52e1-951e-58eb-a423-f5ab218d2de2 is in DELTA file, but not in FULL file.",
-      "componentId" : "f70f52e1-951e-58eb-a423-f5ab218d2de2",
+      "detail" : "ExtendedMap: id=5ba7b2dd-e03b-5fe4-a656-0e8eb65ea05b is in DELTA file, but not in FULL file.",
+      "componentId" : "5ba7b2dd-e03b-5fe4-a656-0e8eb65ea05b",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
@@ -3782,16 +3790,8 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "801006",
-      "detail" : "ExtendedMap: id=5ba7b2dd-e03b-5fe4-a656-0e8eb65ea05b is in DELTA file, but not in FULL file.",
-      "componentId" : "5ba7b2dd-e03b-5fe4-a656-0e8eb65ea05b",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "127009",
-      "detail" : "ExtendedMap: id=49361643-765b-54e7-8033-9b8f8426f081 is in DELTA file, but not in FULL file.",
-      "componentId" : "49361643-765b-54e7-8033-9b8f8426f081",
+      "detail" : "ExtendedMap: id=f70f52e1-951e-58eb-a423-f5ab218d2de2 is in DELTA file, but not in FULL file.",
+      "componentId" : "f70f52e1-951e-58eb-a423-f5ab218d2de2",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.extendedmaprefset_d",
@@ -3802,6 +3802,14 @@
     "assertionName" : "Changes from the the current complex map delta file must be in the current full file.",
     "assertionUuid" : "5e203a1f-2b6d-462a-a6f9-93cbc3893616",
     "firstNInstances" : [ {
+      "conceptId" : "144008",
+      "detail" : "ComplexMap: id=1ef4b939-b726-571a-aa3f-9230aadb9f06 is in DELTA file, but not in FULL file.",
+      "componentId" : "1ef4b939-b726-571a-aa3f-9230aadb9f06",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.complexmaprefset_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "1178005",
       "detail" : "ComplexMap: id=c110d029-bd46-5ccf-9390-07a8493ea420 is in DELTA file, but not in FULL file.",
       "componentId" : "c110d029-bd46-5ccf-9390-07a8493ea420",
@@ -3873,14 +3881,6 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.complexmaprefset_d",
       "skipModuleCheck" : false
-    }, {
-      "conceptId" : "144008",
-      "detail" : "ComplexMap: id=1ef4b939-b726-571a-aa3f-9230aadb9f06 is in DELTA file, but not in FULL file.",
-      "componentId" : "1ef4b939-b726-571a-aa3f-9230aadb9f06",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.complexmaprefset_d",
-      "skipModuleCheck" : false
     } ],
     "totalFailed" : 10
   }, {
@@ -3900,6 +3900,22 @@
     "assertionName" : "The Attribute Value Refset Snapshot file must contain the latest Attribute Value Refset changes.",
     "assertionUuid" : "602a3d22-b3b0-48cc-8ebb-949f96580834",
     "firstNInstances" : [ {
+      "conceptId" : "221150012",
+      "detail" : "ATTRUBUTE VALUE REFSET: id=00053190-351c-5c98-80a9-6e618d71d6c5 is in delta but not in snapshot file.",
+      "componentId" : "00053190-351c-5c98-80a9-6e618d71d6c5",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "250933017",
+      "detail" : "ATTRUBUTE VALUE REFSET: id=000dce0d-951a-5a02-84f0-efed3f8d6292 is in delta but not in snapshot file.",
+      "componentId" : "000dce0d-951a-5a02-84f0-efed3f8d6292",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "253376014",
       "detail" : "ATTRUBUTE VALUE REFSET: id=000354d6-71e6-52d0-b50d-80271f7fc0ff is in delta but not in snapshot file.",
       "componentId" : "000354d6-71e6-52d0-b50d-80271f7fc0ff",
@@ -3911,30 +3927,6 @@
       "conceptId" : "303136015",
       "detail" : "ATTRUBUTE VALUE REFSET: id=0003c669-30f9-51ee-8be4-b32e87941e3b is in delta but not in snapshot file.",
       "componentId" : "0003c669-30f9-51ee-8be4-b32e87941e3b",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "2659209014",
-      "detail" : "ATTRUBUTE VALUE REFSET: id=00050513-4b8b-5c1e-a3b6-5e5ea80048a2 is in delta but not in snapshot file.",
-      "componentId" : "00050513-4b8b-5c1e-a3b6-5e5ea80048a2",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "221150012",
-      "detail" : "ATTRUBUTE VALUE REFSET: id=00053190-351c-5c98-80a9-6e618d71d6c5 is in delta but not in snapshot file.",
-      "componentId" : "00053190-351c-5c98-80a9-6e618d71d6c5",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "598526010",
-      "detail" : "ATTRUBUTE VALUE REFSET: id=00076c8d-5864-58b5-b0b1-579254c346f9 is in delta but not in snapshot file.",
-      "componentId" : "00076c8d-5864-58b5-b0b1-579254c346f9",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
@@ -3956,9 +3948,17 @@
       "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "250933017",
-      "detail" : "ATTRUBUTE VALUE REFSET: id=000dce0d-951a-5a02-84f0-efed3f8d6292 is in delta but not in snapshot file.",
-      "componentId" : "000dce0d-951a-5a02-84f0-efed3f8d6292",
+      "conceptId" : "598526010",
+      "detail" : "ATTRUBUTE VALUE REFSET: id=00076c8d-5864-58b5-b0b1-579254c346f9 is in delta but not in snapshot file.",
+      "componentId" : "00076c8d-5864-58b5-b0b1-579254c346f9",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "2659209014",
+      "detail" : "ATTRUBUTE VALUE REFSET: id=00050513-4b8b-5c1e-a3b6-5e5ea80048a2 is in delta but not in snapshot file.",
+      "componentId" : "00050513-4b8b-5c1e-a3b6-5e5ea80048a2",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.attributevaluerefset_d",
@@ -4003,33 +4003,57 @@
     "assertionName" : "The new Concept Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "645e3292-18d6-41df-b42a-58ba4d7240d5",
     "firstNInstances" : [ {
-      "conceptId" : "702411003",
-      "detail" : "CONCEPT: id=702411003 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "702411003",
+      "conceptId" : "100001001",
+      "detail" : "CONCEPT: id=100001001 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100001001",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.concept_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "100002008",
+      "detail" : "CONCEPT: id=100002008 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "100002008",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.concept_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "238875005",
+      "detail" : "CONCEPT: id=238875005 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "238875005",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703649005",
-      "detail" : "CONCEPT: id=703649005 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "703649005",
+      "conceptId" : "338875005",
+      "detail" : "CONCEPT: id=338875005 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "338875005",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703649004",
-      "detail" : "CONCEPT: id=703649004 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "703649004",
+      "conceptId" : "603649004",
+      "detail" : "CONCEPT: id=603649004 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "603649004",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.concept_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "609452007",
+      "detail" : "CONCEPT: id=609452007 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "609452007",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "702850005",
-      "detail" : "CONCEPT: id=702850005 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "702850005",
+      "conceptId" : "699765003",
+      "detail" : "CONCEPT: id=699765003 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "699765003",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_s",
@@ -4058,36 +4082,28 @@
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.concept_s",
       "skipModuleCheck" : false
-    }, {
-      "conceptId" : "699765003",
-      "detail" : "CONCEPT: id=699765003 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "699765003",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.concept_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "609452007",
-      "detail" : "CONCEPT: id=609452007 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "609452007",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.concept_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "238875005",
-      "detail" : "CONCEPT: id=238875005 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "238875005",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.concept_s",
-      "skipModuleCheck" : false
     } ],
     "totalFailed" : 19
   }, {
     "assertionName" : "The current Association refset full file contains all previously published data unchanged.",
     "assertionUuid" : "653ce147-780e-4b3d-8afe-bd8d116c8c17",
     "firstNInstances" : [ {
+      "conceptId" : "10748004",
+      "detail" : "ASSOCIATION: id=0f28b04d-bac7-57b6-960f-12d81ff5ad33: refset member is in prior full file, but not in current full file.",
+      "componentId" : "0f28b04d-bac7-57b6-960f-12d81ff5ad33",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.associationrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "10748004",
+      "detail" : "ASSOCIATION: id=2339cbc0-eb93-5aa2-abde-92a2081b09b9: refset member is in prior full file, but not in current full file.",
+      "componentId" : "2339cbc0-eb93-5aa2-abde-92a2081b09b9",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.associationrefset_f",
+      "skipModuleCheck" : false
+    }, {
       "conceptId" : "102490005",
       "detail" : "ASSOCIATION: id=30848315-ed11-569d-9dfb-14c02f617d58: refset member is in prior full file, but not in current full file.",
       "componentId" : "30848315-ed11-569d-9dfb-14c02f617d58",
@@ -4112,17 +4128,9 @@
       "tableName" : "rvf_regression_test_previous.associationrefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "10748004",
-      "detail" : "ASSOCIATION: id=0f28b04d-bac7-57b6-960f-12d81ff5ad33: refset member is in prior full file, but not in current full file.",
-      "componentId" : "0f28b04d-bac7-57b6-960f-12d81ff5ad33",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.associationrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "10748004",
-      "detail" : "ASSOCIATION: id=2339cbc0-eb93-5aa2-abde-92a2081b09b9: refset member is in prior full file, but not in current full file.",
-      "componentId" : "2339cbc0-eb93-5aa2-abde-92a2081b09b9",
+      "conceptId" : "111313001",
+      "detail" : "ASSOCIATION: id=23105414-e6df-5bf8-8cca-94fb6cc5167f: refset member is in prior full file, but not in current full file.",
+      "componentId" : "23105414-e6df-5bf8-8cca-94fb6cc5167f",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.associationrefset_f",
@@ -4131,14 +4139,6 @@
       "conceptId" : "111313001",
       "detail" : "ASSOCIATION: id=8cc43e3f-fc2d-5cc0-a29f-7dafea796568: refset member is in prior full file, but not in current full file.",
       "componentId" : "8cc43e3f-fc2d-5cc0-a29f-7dafea796568",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.associationrefset_f",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "111313001",
-      "detail" : "ASSOCIATION: id=23105414-e6df-5bf8-8cca-94fb6cc5167f: refset member is in prior full file, but not in current full file.",
-      "componentId" : "23105414-e6df-5bf8-8cca-94fb6cc5167f",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.associationrefset_f",
@@ -4165,33 +4165,9 @@
     "assertionName" : "The current simple map refset delta file is an accurate derivative of the current full file.",
     "assertionUuid" : "659e5e7e-c84f-4c63-b95f-e5d4f26705b5",
     "firstNInstances" : [ {
-      "conceptId" : "703649004",
-      "detail" : "SIMPLE MAP REFSET: id=b977f180-396d-513b-a7e4-524645b4fecb is in DELTA file, but not in FULL file.",
-      "componentId" : "b977f180-396d-513b-a7e4-524645b4fecb",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703615007",
-      "detail" : "SIMPLE MAP REFSET: id=e855c4de-407c-56f7-865e-7423580dd95c is in DELTA file, but not in FULL file.",
-      "componentId" : "e855c4de-407c-56f7-865e-7423580dd95c",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703711007",
-      "detail" : "SIMPLE MAP REFSET: id=f4203391-3431-5822-bada-026ff1d45c33 is in DELTA file, but not in FULL file.",
-      "componentId" : "f4203391-3431-5822-bada-026ff1d45c33",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703815005",
-      "detail" : "SIMPLE MAP REFSET: id=dcfb5554-b50f-5ca0-8684-29b1b1b2ecd6 is in DELTA file, but not in FULL file.",
-      "componentId" : "dcfb5554-b50f-5ca0-8684-29b1b1b2ecd6",
+      "conceptId" : "10024003",
+      "detail" : "SIMPLE MAP REFSET: id=9ec10eaa-224b-50e0-9639-e43c3a87fac0 is in DELTA file, but not in FULL file.",
+      "componentId" : "9ec10eaa-224b-50e0-9639-e43c3a87fac0",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
@@ -4200,22 +4176,6 @@
       "conceptId" : "703605001",
       "detail" : "SIMPLE MAP REFSET: id=1cb64068-effb-5e1d-b9d4-a861f45a29d2 is in DELTA file, but not in FULL file.",
       "componentId" : "1cb64068-effb-5e1d-b9d4-a861f45a29d2",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703634007",
-      "detail" : "SIMPLE MAP REFSET: id=dc853820-0f73-539a-811a-e28db48e430f is in DELTA file, but not in FULL file.",
-      "componentId" : "dc853820-0f73-539a-811a-e28db48e430f",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "703828003",
-      "detail" : "SIMPLE MAP REFSET: id=f2e60ac2-6370-533d-921d-15ed46d0f22e is in DELTA file, but not in FULL file.",
-      "componentId" : "f2e60ac2-6370-533d-921d-15ed46d0f22e",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
@@ -4237,9 +4197,49 @@
       "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "10024003",
-      "detail" : "SIMPLE MAP REFSET: id=9ec10eaa-224b-50e0-9639-e43c3a87fac0 is in DELTA file, but not in FULL file.",
-      "componentId" : "9ec10eaa-224b-50e0-9639-e43c3a87fac0",
+      "conceptId" : "703615007",
+      "detail" : "SIMPLE MAP REFSET: id=e855c4de-407c-56f7-865e-7423580dd95c is in DELTA file, but not in FULL file.",
+      "componentId" : "e855c4de-407c-56f7-865e-7423580dd95c",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703634007",
+      "detail" : "SIMPLE MAP REFSET: id=dc853820-0f73-539a-811a-e28db48e430f is in DELTA file, but not in FULL file.",
+      "componentId" : "dc853820-0f73-539a-811a-e28db48e430f",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703649004",
+      "detail" : "SIMPLE MAP REFSET: id=b977f180-396d-513b-a7e4-524645b4fecb is in DELTA file, but not in FULL file.",
+      "componentId" : "b977f180-396d-513b-a7e4-524645b4fecb",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703711007",
+      "detail" : "SIMPLE MAP REFSET: id=f4203391-3431-5822-bada-026ff1d45c33 is in DELTA file, but not in FULL file.",
+      "componentId" : "f4203391-3431-5822-bada-026ff1d45c33",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703815005",
+      "detail" : "SIMPLE MAP REFSET: id=dcfb5554-b50f-5ca0-8684-29b1b1b2ecd6 is in DELTA file, but not in FULL file.",
+      "componentId" : "dcfb5554-b50f-5ca0-8684-29b1b1b2ecd6",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "703828003",
+      "detail" : "SIMPLE MAP REFSET: id=f2e60ac2-6370-533d-921d-15ed46d0f22e is in DELTA file, but not in FULL file.",
+      "componentId" : "f2e60ac2-6370-533d-921d-15ed46d0f22e",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.simplemaprefset_d",
@@ -4250,14 +4250,6 @@
     "assertionName" : "The current Simple refset full file contains all previously published data unchanged.",
     "assertionUuid" : "673cf38a-a913-4e0e-be32-356ac433ede8",
     "firstNInstances" : [ {
-      "conceptId" : "102272007",
-      "detail" : "Simple Refset: id=f9732f68-2af3-555a-bc7a-fa4a852caca6 is in prior full file, but not in current full file.",
-      "componentId" : "f9732f68-2af3-555a-bc7a-fa4a852caca6",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_previous.simplerefset_f",
-      "skipModuleCheck" : false
-    }, {
       "conceptId" : "10230007",
       "detail" : "Simple Refset: id=8321561e-3e21-5b90-87f8-83fcd65310ad is in prior full file, but not in current full file.",
       "componentId" : "8321561e-3e21-5b90-87f8-83fcd65310ad",
@@ -4277,6 +4269,14 @@
       "conceptId" : "10242002",
       "detail" : "Simple Refset: id=65f4359b-bf19-5d99-abc1-7139bbff5d47 is in prior full file, but not in current full file.",
       "componentId" : "65f4359b-bf19-5d99-abc1-7139bbff5d47",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_previous.simplerefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "102272007",
+      "detail" : "Simple Refset: id=f9732f68-2af3-555a-bc7a-fa4a852caca6 is in prior full file, but not in current full file.",
+      "componentId" : "f9732f68-2af3-555a-bc7a-fa4a852caca6",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.simplerefset_f",
@@ -4309,16 +4309,16 @@
     "assertionUuid" : "6c37bee7-62ad-41f9-93e3-12eb4803e618",
     "firstNInstances" : [ {
       "conceptId" : "705114005",
-      "detail" : "ExpressionAssociationRefset: id=1ca0b461-66a6-45c8-b01e-5a227c1fc27b is in previous full file but not in current full file.",
-      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27b",
+      "detail" : "ExpressionAssociationRefset: id=1ca0b461-66a6-45c8-b01e-5a227c1fc27a is in previous full file but not in current full file.",
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.expressionassociationrefset_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "705114005",
-      "detail" : "ExpressionAssociationRefset: id=1ca0b461-66a6-45c8-b01e-5a227c1fc27a is in previous full file but not in current full file.",
-      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27a",
+      "detail" : "ExpressionAssociationRefset: id=1ca0b461-66a6-45c8-b01e-5a227c1fc27b is in previous full file but not in current full file.",
+      "componentId" : "1ca0b461-66a6-45c8-b01e-5a227c1fc27b",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.expressionassociationrefset_f",
@@ -4359,30 +4359,6 @@
     "assertionUuid" : "6c37bee7-62ad-41f9-93e3-12eb4803e620",
     "firstNInstances" : [ {
       "conceptId" : "705114005",
-      "detail" : "ExpressionAssociationRefset: id=a4f9d42e-eb98-468b-9024-e5aa236eb16f is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "a4f9d42e-eb98-468b-9024-e5aa236eb16f",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "705114005",
-      "detail" : "ExpressionAssociationRefset: id=da1539dd-d763-4cd6-bc5c-4b52a840ae70 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "da1539dd-d763-4cd6-bc5c-4b52a840ae70",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "705114005",
-      "detail" : "ExpressionAssociationRefset: id=da1539dd-d763-4cd6-bc5c-4b52a840ae70 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "da1539dd-d763-4cd6-bc5c-4b52a840ae70",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "705114005",
       "detail" : "ExpressionAssociationRefset: id=a4f9d42e-eb98-468b-9024-e5aa236eb16f is in FULL file, but not in SNAPSHOT file.",
       "componentId" : "a4f9d42e-eb98-468b-9024-e5aa236eb16f",
       "moduleId" : null,
@@ -4391,11 +4367,35 @@
       "skipModuleCheck" : false
     }, {
       "conceptId" : "705114005",
+      "detail" : "ExpressionAssociationRefset: id=a4f9d42e-eb98-468b-9024-e5aa236eb16f is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "a4f9d42e-eb98-468b-9024-e5aa236eb16f",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "705114005",
       "detail" : "ExpressionAssociationRefset: id=C48A6D89-BF40-449D-8DB2-3B8EE0B8C57D is in FULL file, but not in SNAPSHOT file.",
       "componentId" : "C48A6D89-BF40-449D-8DB2-3B8EE0B8C57D",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "705114005",
+      "detail" : "ExpressionAssociationRefset: id=da1539dd-d763-4cd6-bc5c-4b52a840ae70 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "da1539dd-d763-4cd6-bc5c-4b52a840ae70",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "705114005",
+      "detail" : "ExpressionAssociationRefset: id=da1539dd-d763-4cd6-bc5c-4b52a840ae70 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "da1539dd-d763-4cd6-bc5c-4b52a840ae70",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.expressionassociationrefset_s",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 5
@@ -4442,20 +4442,12 @@
     "assertionName" : "The new Inferred Relationship Snapshot file must be derived from the new Full file.",
     "assertionUuid" : "79582950-bf7a-4f63-92cf-7809a29b5dc3",
     "firstNInstances" : [ {
-      "conceptId" : "702411003",
-      "detail" : "Inferred relationship: id=1000000021 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "1000000021",
+      "conceptId" : "10002003",
+      "detail" : "Inferred relationship: id=1000002029 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "1000002029",
       "moduleId" : null,
       "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.relationship_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "280844000",
-      "detail" : "Inferred relationship: id=100000028 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "100000028",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.relationship_s",
+      "tableName" : "rvf_regression_test_prospective.relationship_f",
       "skipModuleCheck" : false
     }, {
       "conceptId" : "10002003",
@@ -4469,14 +4461,6 @@
       "conceptId" : "10002003",
       "detail" : "Inferred relationship: id=1000002029 is in SNAPSHOT file, but not in FULL file.",
       "componentId" : "1000002029",
-      "moduleId" : null,
-      "fullComponent" : null,
-      "tableName" : "rvf_regression_test_prospective.relationship_s",
-      "skipModuleCheck" : false
-    }, {
-      "conceptId" : "10392004",
-      "detail" : "Inferred relationship: id=10000023 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "10000023",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.relationship_s",
@@ -4506,20 +4490,36 @@
       "tableName" : "rvf_regression_test_prospective.relationship_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703649004",
-      "detail" : "Inferred relationship: id=1000006026 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "1000006026",
+      "conceptId" : "10041001",
+      "detail" : "Inferred relationship: id=4969199027 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "4969199027",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.relationship_s",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "703649004",
-      "detail" : "Inferred relationship: id=1000006026 is in SNAPSHOT file, but not in FULL file.",
-      "componentId" : "1000006026",
+      "conceptId" : "10392004",
+      "detail" : "Inferred relationship: id=10000023 is in SNAPSHOT file, but not in FULL file.",
+      "componentId" : "10000023",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.relationship_s",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "255116009",
+      "detail" : "Inferred relationship: id=1000000021 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "1000000021",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.relationship_f",
+      "skipModuleCheck" : false
+    }, {
+      "conceptId" : "255116009",
+      "detail" : "Inferred relationship: id=1000000027 is in FULL file, but not in SNAPSHOT file.",
+      "componentId" : "1000000027",
+      "moduleId" : null,
+      "fullComponent" : null,
+      "tableName" : "rvf_regression_test_prospective.relationship_f",
       "skipModuleCheck" : false
     } ],
     "totalFailed" : 19
@@ -4553,9 +4553,9 @@
     "assertionName" : "The current MapCorrelationOriginRefset full file contains all previously published data unchanged.",
     "assertionUuid" : "7c37bee7-62ad-41f9-93e3-12eb4803e618",
     "firstNInstances" : [ {
-      "conceptId" : "703064003",
-      "detail" : "mapCorrelationOriginRefset: id=f40c3232-dd2a-4626-b5b0-f29418195a89 is in previous full file but not in current full file.",
-      "componentId" : "f40c3232-dd2a-4626-b5b0-f29418195a89",
+      "conceptId" : "415067009",
+      "detail" : "mapCorrelationOriginRefset: id=384af198-c0e9-46a9-a63c-52362b6c8c55 is in previous full file but not in current full file.",
+      "componentId" : "384af198-c0e9-46a9-a63c-52362b6c8c55",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.mapcorrelationoriginrefset_f",
@@ -4569,9 +4569,9 @@
       "tableName" : "rvf_regression_test_previous.mapcorrelationoriginrefset_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "415067009",
-      "detail" : "mapCorrelationOriginRefset: id=384af198-c0e9-46a9-a63c-52362b6c8c55 is in previous full file but not in current full file.",
-      "componentId" : "384af198-c0e9-46a9-a63c-52362b6c8c55",
+      "conceptId" : "703064003",
+      "detail" : "mapCorrelationOriginRefset: id=f40c3232-dd2a-4626-b5b0-f29418195a89 is in previous full file but not in current full file.",
+      "componentId" : "f40c3232-dd2a-4626-b5b0-f29418195a89",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_previous.mapcorrelationoriginrefset_f",
@@ -4616,17 +4616,17 @@
     "assertionName" : "The new Description Full file must be derived from the previously published Full file plus the new Delta content.",
     "assertionUuid" : "7c4165b0-bff2-4b62-b70c-f68d5a147053",
     "firstNInstances" : [ {
-      "conceptId" : "60203004",
-      "detail" : "Description: id=100000016 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "100000016",
+      "conceptId" : "5379004",
+      "detail" : "Description: id=10000010 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "10000010",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_f",
       "skipModuleCheck" : false
     }, {
-      "conceptId" : "5379004",
-      "detail" : "Description: id=10000010 is in current full file, but not in prior full or current delta file.",
-      "componentId" : "10000010",
+      "conceptId" : "60203004",
+      "detail" : "Description: id=100000016 is in current full file, but not in prior full or current delta file.",
+      "componentId" : "100000016",
       "moduleId" : null,
       "fullComponent" : null,
       "tableName" : "rvf_regression_test_prospective.description_f",
