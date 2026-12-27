@@ -4,6 +4,7 @@ import org.ihtsdo.otf.jms.MessagingHelper;
 import org.ihtsdo.rvf.core.service.ValidationRunner;
 import org.ihtsdo.rvf.core.service.config.ValidationRunConfig;
 import org.ihtsdo.rvf.core.service.pojo.ValidationStatusResponse;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -37,6 +38,11 @@ class ValidationMessageListenerShadowTest {
 	void wire() {
 		ReflectionTestUtils.setField(listener, "runner", runner);
 		ReflectionTestUtils.setField(listener, "messagingHelper", messagingHelper);
+	}
+
+	@AfterEach
+	void close() {
+		listener.close();
 	}
 
 	private ValidationRunConfig receive(boolean shadow) throws Exception {

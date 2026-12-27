@@ -33,7 +33,9 @@ public class ValidationMessageListener implements Closeable {
 	
 	private static final AtomicBoolean isRunning = new AtomicBoolean(false);
 
-	private static final ExecutorService EXECUTOR_SERVICE = Executors.newSingleThreadExecutor();
+	// Owned by this instance because close() shuts it down: a static one was shut down for the
+	// whole JVM by the first listener to close, after which every other listener rejected work.
+	private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 	
 	@Autowired
 	private ValidationRunner runner;
@@ -81,7 +83,7 @@ public class ValidationMessageListener implements Closeable {
 	}
 
 	private void updateRvfStateToRunningAsync(final ValidationRunConfig config) {
-		EXECUTOR_SERVICE.execute(() -> {
+		executorService.execute(() -> {
 			final String responseQueue = config.getResponseQueue();
 			if (responseQueue != null) {
 				try {
@@ -100,6 +102,6 @@ public class ValidationMessageListener implements Closeable {
 
 	@Override
 	public void close() {
-		EXECUTOR_SERVICE.shutdown();
+		executorService.shutdown();
 	}
 }
