@@ -197,13 +197,11 @@ class AssertionPackReloadTest {
 	private static String identifiedStore(String uuid, String file, String macro,
 			String name, String version) {
 		String json = store(uuid, file, macro);
-		String material = uuid + "\t" + sourceHash(file) + "\n--\n";
 		String digest;
 		try {
-			digest = "sha256:" + HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
-					.digest(material.getBytes(StandardCharsets.UTF_8)));
-		} catch (Exception e) {
-			throw new IllegalStateException(e);
+			digest = DuckStore.parse(json).digest();
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
 		}
 		return json.replace(" \"assertions\": {",
 				" \"pack\": {\"name\": \"" + name + "\", \"version\": \"" + version

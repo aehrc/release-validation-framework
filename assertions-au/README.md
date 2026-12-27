@@ -9,8 +9,8 @@ of leaving a stray file no manifest names. UUIDs, file names and manifest
 entries are unchanged: RVF runs the AU text under the SI identity.
 
 The bundled DuckDB store (`../src/main/resources/duck/store.json`) is published
-from the overlaid corpus, pack `international 2026.12.11`
-(`sha256:e8e84a6dafd2cd78`); see `../duck/README.md` for why the version is
+from the overlaid corpus, pack `international 2026.12.17`
+(`sha256:33b78db36cd9ccd5`); see `../duck/README.md` for why the version is
 explicit. Changing a file here means republishing it.
 
 Rulings are those of AU nightly triage run 1789600580440 (`R1`, `R3`, `R4`, `R7`,

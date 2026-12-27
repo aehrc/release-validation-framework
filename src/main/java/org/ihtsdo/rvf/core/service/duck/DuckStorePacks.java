@@ -276,9 +276,15 @@ public final class DuckStorePacks {
 		return new ObjectMapper().readTree(store.toJson());
 	}
 
-	/** {@code YYYY.MM.DD} - the only version shape this can order. */
+	/**
+	 * {@code YYYY.MM.DD}, or {@code YYYY.MM.DD.N} for the Nth further store
+	 * published that day - the only version shapes this can order. N is at least
+	 * 1 with no leading zero, so {@code .01} and {@code .1} are not two spellings
+	 * of one version, and at most 9 digits so it fits an int. The publisher's
+	 * {@code pack_version.py} parses the same grammar.
+	 */
 	private static final Pattern DATE_VERSION = Pattern.compile(
-			"(\\d{4})\\.(\\d{2})\\.(\\d{2})");
+			"(\\d{4})\\.(\\d{2})\\.(\\d{2})(?:\\.([1-9]\\d{0,8}))?");
 
 	/**
 	 * Every pack's declared requirements against what this merge actually holds.
@@ -328,12 +334,13 @@ public final class DuckStorePacks {
 					// Versions are DATES here, not semver, so the comparison has
 					// to be defined rather than assumed. A lexicographic compare
 					// happens to order YYYY.MM.DD and silently mis-orders
-					// everything else - 2026.9.1 above 2026.10.1 - so anything
-					// this cannot parse is refused rather than guessed at.
+					// everything else - 2026.9.1 above 2026.10.1, 2026.12.17.9
+					// above 2026.12.17.10 - so anything this cannot parse is
+					// refused rather than guessed at.
 					conflicts.add(pack.label() + " requires " + need.describe()
 							+ " and " + label(target) + " is " + target.version()
-							+ ", but versions are compared as YYYY.MM.DD dates and one "
-							+ "of these is not one, so the requirement cannot be checked");
+							+ ", but versions are compared as YYYY.MM.DD or YYYY.MM.DD.N "
+							+ "and one of these is neither, so the requirement cannot be checked");
 				} else if (ordered < 0) {
 					conflicts.add(pack.label() + " requires " + need.describe()
 							+ ", but this merge has " + label(target)
@@ -350,25 +357,35 @@ public final class DuckStorePacks {
 	}
 
 	/**
-	 * {@code left <=> right} as dates, or null when either is not one.
+	 * {@code left <=> right} as dated versions, or null when either is not one.
+	 *
+	 * <p>Field by field, with a bare date ordering before the same date's
+	 * {@code .1}: {@code 2026.12.17 < 2026.12.17.1 < 2026.12.17.2 < 2026.12.18},
+	 * and {@code .10} after {@code .9}.
 	 *
 	 * <p>Null rather than a fallback: the caller refuses on it, and the whole
 	 * point of this method existing is that "it happens to sort correctly" is
 	 * not a comparison.
 	 */
-	private static Integer compareDateVersions(String left, String right) {
+	static Integer compareDateVersions(String left, String right) {
 		Matcher l = DATE_VERSION.matcher(left == null ? "" : left);
 		Matcher r = DATE_VERSION.matcher(right == null ? "" : right);
 		if (!l.matches() || !r.matches()) {
 			return null;
 		}
-		for (int group = 1; group <= 3; group++) {
-			int diff = Integer.parseInt(l.group(group)) - Integer.parseInt(r.group(group));
+		for (int group = 1; group <= 4; group++) {
+			int diff = Integer.compare(versionField(l, group), versionField(r, group));
 			if (diff != 0) {
-				return diff < 0 ? -1 : 1;
+				return diff;
 			}
 		}
 		return 0;
+	}
+
+	/** One field of a matched version; an absent {@code .N} is 0. */
+	private static int versionField(Matcher version, int group) {
+		String field = version.group(group);
+		return field == null ? 0 : Integer.parseInt(field);
 	}
 
 	private static Map<String, String> portsByName(Pack pack, List<String> conflicts) {

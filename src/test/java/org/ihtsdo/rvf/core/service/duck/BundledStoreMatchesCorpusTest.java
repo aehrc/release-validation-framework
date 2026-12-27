@@ -79,6 +79,19 @@ class BundledStoreMatchesCorpusTest {
 	}
 
 	/**
+	 * The publisher's digest and the engine's recomputation agree on the real
+	 * store. They are two implementations of one definition, in two languages and
+	 * two repositories, and a disagreement makes the bundled store unloadable
+	 * once packs are pinned - {@code identity()} refuses it as edited. Needs no
+	 * corpus: the digest is over the store alone.
+	 */
+	@Test
+	void theBundledStoresDeclaredDigestIsWhatItHolds() throws IOException {
+		DuckStore store = new DuckStoreLocator("", "").load();
+		assertTrue(store.identity().isPresent(), "the bundled store states an identity");
+	}
+
+	/**
 	 * Every assertion the corpus declares must be IN the store, unless it is
 	 * named in {@code duck/known-store-omissions.json} with a reason.
 	 *

@@ -7,6 +7,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -267,17 +268,31 @@ class DuckStorePacksTest {
 	/**
 	 * The publisher's digest, computed independently of the code under test.
 	 *
-	 * <p>Spelled out rather than delegated to {@code assertionDigest()}: a test
-	 * that asks the implementation what the answer is cannot notice the
-	 * implementation changing its mind. The material covers the prerequisites
-	 * too, because they build the tables every assertion reads.
+	 * <p>Spelled out rather than delegated to {@code digest()}: a test that asks
+	 * the implementation what the answer is cannot notice the implementation
+	 * changing its mind. The material is {@code publish_store.store_digest}'s:
+	 * each assertion's source hash and compiled statements, then each
+	 * prerequisite's, then the ports, then {@code tableColumns} - everything the
+	 * store executes, for {@link #identified}'s fixture.
 	 */
 	private static String digestOf(String uuid, String sourceHash) {
+		String material = uuid + "\t" + sourceHash + "\t" + sqlHash("SELECT 1")
+				+ "\n--\npre-requisites.sql\th1\t" + sqlHash(
+						"CREATE OR REPLACE TABLE rvfph_prospective_.concept_active AS SELECT * FROM concept_s")
+				+ "\n--\n" + sqlHash(MACRO_A)
+				+ "\n--\nconcept_s\tid BIGINT, active VARCHAR";
+		return "sha256:" + sha256Hex(material);
+	}
+
+	private static String sqlHash(String... statements) {
+		return sha256Hex(String.join("\n",
+				java.util.Arrays.stream(statements).map(DuckStorePacksTest::sha256Hex).toList()));
+	}
+
+	private static String sha256Hex(String text) {
 		try {
-			java.security.MessageDigest sha = java.security.MessageDigest.getInstance("SHA-256");
-			String material = uuid + "\t" + sourceHash + "\n--\npre-requisites.sql\th1";
-			return "sha256:" + java.util.HexFormat.of().formatHex(sha.digest(
-					material.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+			return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+					.digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
 		} catch (Exception e) {
 			throw new IllegalStateException(e);
 		}
@@ -294,6 +309,39 @@ class DuckStorePacksTest {
 		IOException e = assertThrows(IOException.class,
 				() -> DuckStore.parse(tampered).identity());
 		assertTrue(e.getMessage().contains("declares digest"), e.getMessage());
+	}
+
+	@Test
+	void aChangedPortBreaksTheDigest() throws Exception {
+		// Ports are the publisher's own SQL, not the corpus's: no source hash
+		// moves when one changes, and the store still runs differently.
+		String tampered = identified("international", "2026.07.27", UUID_A, "aaaa")
+				.replace(MACRO_A, MACRO_A_DIFFERENT);
+		IOException e = assertThrows(IOException.class,
+				() -> DuckStore.parse(tampered).identity());
+		assertTrue(e.getMessage().contains("declares digest"), e.getMessage());
+	}
+
+	@Test
+	void aChangedTranslationBreaksTheDigest() throws Exception {
+		// The compiled statement changed while the source hash did not - what a
+		// different translation of the same assertion looks like.
+		String tampered = identified("international", "2026.07.27", UUID_A, "aaaa")
+				.replace("\"statements\": [\"SELECT 1\"]", "\"statements\": [\"SELECT 2\"]");
+		IOException e = assertThrows(IOException.class,
+				() -> DuckStore.parse(tampered).identity());
+		assertTrue(e.getMessage().contains("declares digest"), e.getMessage());
+	}
+
+	@Test
+	void aChangedPrerequisiteStatementOrTableShapeBreaksTheDigest() throws Exception {
+		String store = identified("international", "2026.07.27", UUID_A, "aaaa");
+		for (String tampered : List.of(
+				store.replace("AS SELECT * FROM concept_s", "AS SELECT id FROM concept_s"),
+				store.replace("\"id BIGINT, active VARCHAR\"", "\"id BIGINT, active BIGINT\""))) {
+			assertThrows(IOException.class, () -> DuckStore.parse(tampered).identity(),
+					"edited store accepted: " + tampered);
+		}
 	}
 
 
@@ -355,6 +403,62 @@ class DuckStorePacksTest {
 						packOf("amtv4", "2026.09.1", requiring(UUID_B, "b.sql",
 								"{\"pack\": \"international\", \"atLeast\": \"2026.07.27\"}")))));
 		assertTrue(String.join("", e.getConflicts()).contains("cannot be checked"),
+				e.getMessage());
+	}
+
+	@Test
+	void versionsOrderByDateThenBySequence() {
+		// 2026.12.17 < 2026.12.17.1 < 2026.12.17.2 < 2026.12.18: a bare date is
+		// the first store of its day, .N the Nth after it.
+		List<String> ordered = List.of("2026.12.17", "2026.12.17.1", "2026.12.17.2", "2026.12.18");
+		for (int i = 0; i < ordered.size(); i++) {
+			for (int j = 0; j < ordered.size(); j++) {
+				assertEquals(Integer.compare(i, j),
+						DuckStorePacks.compareDateVersions(ordered.get(i), ordered.get(j)),
+						ordered.get(i) + " <=> " + ordered.get(j));
+			}
+		}
+	}
+
+	@Test
+	void aSequenceNumberIsANumberNotAString() {
+		// A string compare puts .9 above .10.
+		assertEquals(1, DuckStorePacks.compareDateVersions("2026.12.17.10", "2026.12.17.9"));
+		assertEquals(-1, DuckStorePacks.compareDateVersions("2026.12.17.9", "2026.12.17.10"));
+		assertEquals(1, DuckStorePacks.compareDateVersions("2026.12.18", "2026.12.17.123456789"));
+	}
+
+	@Test
+	void aMalformedVersionIsStillRefused() {
+		for (String malformed : List.of("", "v2", "2026.9.1", "2026.12.7", "2026.12.17.",
+				"2026.12.17.0", "2026.12.17.01", "2026.12.17.1.1", "2026.12.17.x", "2026.12.17.-1",
+				" 2026.12.17", "2026.12.17 ", "2026.12.17.1234567890", "2026-12-17", "2026.12.17.\u0661")) {
+			assertNull(DuckStorePacks.compareDateVersions(malformed, "2026.12.17"),
+					"'" + malformed + "' was ordered");
+			assertNull(DuckStorePacks.compareDateVersions("2026.12.17", malformed),
+					"'" + malformed + "' was ordered");
+		}
+		assertNull(DuckStorePacks.compareDateVersions(null, "2026.12.17"));
+	}
+
+	@Test
+	void anAtLeastRequirementOrdersSequencedVersions() throws Exception {
+		// Through the merge, not just the comparator: a .N base satisfies a bare
+		// date floor, and a floor one sequence above it is refused.
+		assertEquals(2, DuckStorePacks.merge(List.of(
+				packOf("international", "2026.12.17.1",
+						pack(UUID_A, "a.sql", "SELECT 1", MACRO_A, "h1")),
+				packOf("amtv4", "2026.12.17", requiring(UUID_B, "b.sql",
+						"{\"pack\": \"international\", \"atLeast\": \"2026.12.17\"}"))))
+				.assertions().size());
+		DuckStorePacks.ConflictException e = assertThrows(
+				DuckStorePacks.ConflictException.class,
+				() -> DuckStorePacks.merge(List.of(
+						packOf("international", "2026.12.17.9",
+								pack(UUID_A, "a.sql", "SELECT 1", MACRO_A, "h1")),
+						packOf("amtv4", "2026.12.18", requiring(UUID_B, "b.sql",
+								"{\"pack\": \"international\", \"atLeast\": \"2026.12.17.10\"}")))));
+		assertTrue(String.join("", e.getConflicts()).contains("international@2026.12.17.9"),
 				e.getMessage());
 	}
 
