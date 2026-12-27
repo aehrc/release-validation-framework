@@ -387,8 +387,11 @@ public class DuckFailuresExtractor {
 
 	private List<FailureDetail> fetchFailureDetails(Long executionId, String assertionUuid, int failureExportMax, Integer offset, Integer rowCount)
 			throws SQLException {
+		// The same order as MysqlFailuresExtractor, NULLs first as MySQL sorts them, so both
+		// engines report the same first N and page the same way.
 		String resultSQL = "select concept_id, details, component_id, table_name, skip_module_check from " + qaResultTable +
-				" where assertion_id = ? and run_id = ?";
+				" where assertion_id = ? and run_id = ?"
+				+ " order by concept_id nulls first, component_id nulls first, details nulls first";
 		if (offset != null && rowCount != null) {
 			// DuckDB has no "limit offset,count" form. "limit ? offset ?" is
 			// count-then-offset, the reverse of the MySQL parameter order below -

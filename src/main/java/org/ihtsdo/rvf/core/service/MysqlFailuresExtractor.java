@@ -299,8 +299,11 @@ public class MysqlFailuresExtractor {
 
     private List<FailureDetail> fetchFailureDetails(Connection connection, Long executionId, Long assertionId, int failureExportMax, Integer offset, Integer rowCount)
             throws SQLException {
+        // Ordered by content, so the first N reported and every page are the same whatever
+        // order the assertion happened to insert its rows in - that order follows the plan
+        // MySQL picks for the assertion's query, so an index change alone would reshuffle it.
         String resultSQL = "select concept_id, details, component_id, table_name, skip_module_check from " + dataSource.getDefaultCatalog() + "." + qaResultTableName +
-                " where assertion_id = ? and run_id = ?";
+                " where assertion_id = ? and run_id = ? order by concept_id, component_id, details";
         if (offset != null && rowCount != null) {
             resultSQL += " limit ?,?";
         } else if (failureExportMax > 0) {
