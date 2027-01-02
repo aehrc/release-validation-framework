@@ -35,7 +35,7 @@ after every change, because RVF trusts those headers absolutely. See §6.
 
 | # | do | detail |
 |---|---|---|
-| 1 | enable ADO definition **66 `rvf-duckdb-nightly`** | flip it from `disabled` to `enabled`. Nothing else: it needs no storage account, share name or account key, the client secret is already in the `ncts-release` group, and it works out its own previous release |
+| 1 | ~~enable ADO definition 66~~ | done, then superseded: the nightly runs in def 42 `daily-rvf`'s RvfStage (job RunRvfDuckdb, `rvf_engine_daily=duckdb`). 66 carries no trigger now, so enabling it only allows a manual re-validation of one daily-rvf run |
 | 2 | run the **cross-node** check | §5a. Everything else is proven; this one needs a deliberate look at which node each pod is on |
 
 **Split API and worker is the decided shape** (5 September). The single-container
@@ -757,7 +757,7 @@ relocating them into a `deploy/` tree would break both for tidiness alone.
 | file | why |
 |---|---|
 | `az/azure-pipeline.image.yml` | rebuilds and pushes the image; **already wired as ADO definition 65 `rvf-duckdb-server-image`** - run it, nothing to set up |
-| `az/azure-pipeline.nightly.yml` | the nightly against the deployed API. **Blocked on the two answers in §8** |
+| `az/azure-pipeline.nightly.yml` | ADO definition 66: re-validates one daily-rvf run on the deployed API, manual only. The nightly itself is def 42 `daily-rvf` |
 | `az/azure-pipeline.engine-ab.yml` | PR gate, runs both engines on an agent. Nothing to do with the cluster |
 | `duck/build-pinned-forks.sh` | builds the three forked libraries the pom pins; CI calls it |
 | `duck/push-image.sh` | break-glass manual push; documents the subscription and tagging rules |

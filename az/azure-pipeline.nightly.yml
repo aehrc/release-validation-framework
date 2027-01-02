@@ -1,20 +1,27 @@
-# Nightly AMT validation on the deployed DuckDB RVF, published as test results.
+# Validate one daily-rvf release on the deployed DuckDB RVF, published as test
+# results. ADO definition 66 `rvf-duckdb-nightly`. MANUAL ONLY.
 #
-# This is the pipeline that runs ALONGSIDE def 42 `daily-rvf` and is meant to
-# replace it. It does not build or run RVF itself: it hands a release to the
-# deployed API and reports what comes back, so the thing under test is the
-# deployment, not an agent-local jar. That is the whole difference from
+# It does not build or run RVF itself: it hands a release to the deployed API
+# and reports what comes back, so the thing under test is the deployment, not an
+# agent-local jar. That is the whole difference from
 # `azure-pipeline.engine-ab.yml`, which is a PR gate that runs both engines on
 # the agent.
 #
-# TRIGGER: on the STAGE, not on the build.
+# THIS IS NO LONGER THE NIGHTLY.
 #
-# `trigger: true` on a pipeline resource fires only when the triggering run
-# succeeds OVERALL. On 2026-08-07 build 15816 ran RvfStage to success and
-# published a good report, then failed on `FileTests` - an unrelated
-# release-content assertion - so a build-level trigger never fired. Triggering on
-# the RvfStage stage decouples us from assertions that have nothing to do with
-# whether a release exists to validate.
+# The AU nightly on DuckDB is def 42 `daily-rvf` itself: its RvfStage runs job
+# RunRvfDuckdb, from az/pipelines/templates/rvf-duckdb.tasks.yml in the ADO
+# `default` repo, whenever rvf_engine_daily=duckdb in variable group
+# ncts-release. That template checks this repository out for ci/ and submits
+# the same request this file does. Definition 66 last ran from a trigger on
+# 2026-11-26 (build 17549) and was disabled on 2026-11-27, when the DuckDB run
+# moved into daily-rvf; MySQL was retired on 2026-12-24.
+#
+# So this file no longer triggers on daily-rvf. It did, on the RvfStage stage;
+# kept, enabling 66 would submit every nightly release to production twice.
+# Queue it by hand, choosing the daily-rvf run in the `dailyRvf` resource, to
+# validate that run's release again without re-running daily-rvf's SI sync and
+# FileTests.
 #
 # TOLERATING A PARTIAL daily-rvf.
 #
@@ -22,28 +29,13 @@
 # partiallySucceeded run publishes just `build-tempo`. Two of the eight nights to
 # 2026-08-06 were partial, including two consecutively. So a missing bundle is a
 # NORMAL outcome and must not read as a broken nightly: the run completes as
-# SucceededWithIssues with a warning naming the triggering build, and every
+# SucceededWithIssues with a warning naming the chosen build, and every
 # validation step is skipped.
 #
-# NOT YET VERIFIED. Nothing in this file has run, because it needs a deployed
-# API and a job store share that do not exist yet. The unknowns are explicit
-# parameters rather than guesses - see `Preconditions` below. Everything that
-# CAN be checked without a cluster has been: the YAML parses, and the JUnit
-# conversion is exercised against real RVF reports by ci/rvf_junit_selftest.py.
-#
-# Preconditions, all of which are deployment decisions in duck/ROADMAP.md:
-#
-#   1. `rvfBaseUrl` reachable from the agent pool, serving the deployed API.
-#   2. A job store share the API and its workers both mount, whose coordinates
-#      are `jobStoreAccount` / `jobStoreShare`. The AKS manifest currently uses a
-#      DYNAMIC azurefile PVC, whose share name is generated - so either bind a
-#      static share or read the generated name once and set it here. This is the
-#      one precondition that cannot be inferred from the repo.
-#   3. A Keycloak service-account client whose token this pipeline can obtain,
-#      and whose service-account user is in the group the gateway's
-#      SecurityPolicy requires. The gateway injects the `X-AUTH-*` headers RVF
-#      reads from the token's claims and strips any the client sent, so this
-#      pipeline sends a Bearer token and nothing else.
+# The token comes from a Keycloak service-account client whose service-account
+# user is in the group the gateway's SecurityPolicy requires. The gateway
+# injects the `X-AUTH-*` headers RVF reads from the token's claims and strips
+# any the client sent, so this pipeline sends a Bearer token and nothing else.
 
 name: 'nightly-rvf-duck-$(Date:yyyyMMdd)$(Rev:.r)'
 
@@ -52,12 +44,10 @@ pr: none
 
 resources:
   pipelines:
+    # No trigger: daily-rvf validates its own release now (see the header).
     - pipeline: dailyRvf
       # `source` is the pipeline NAME, not its id.
       source: daily-rvf
-      trigger:
-        stages:
-          - RvfStage
 
 parameters:
   - name: rvfBaseUrl
