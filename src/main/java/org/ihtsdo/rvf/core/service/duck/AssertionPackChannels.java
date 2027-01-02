@@ -48,8 +48,12 @@ import java.util.regex.Pattern;
  * <h2>Configuration</h2>
  *
  * <pre>
- * rvf.assertion.channels[0] = name=amtv4;index=https://.../amtv4-index.json;packs=amtv4;authHeader=Bearer ${TOKEN}
+ * rvf.assertion.channels[0] = name=amtv4;index=https://api.github.com/repos/aehrc/rvf/contents/amtv4-index.json?ref=pack-index;packs=amtv4;authHeader=Bearer ${TOKEN}
  * </pre>
+ *
+ * <p>The index is a file on a branch, not a release asset: an asset replaced on
+ * publish gets a new id, so a URL naming one stops resolving at the next
+ * publish. See {@link AssertionPackFetcher#acceptFor} for how it is read.
  *
  * <p>Same grammar as a pin - semicolons inside one entry, commas between - so
  * neither can drift into accepting what the other rejects. {@code packs} is the

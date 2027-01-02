@@ -520,6 +520,62 @@ class AssertionPackReloadTest {
 	}
 
 	/**
+	 * The index as GitHub serves a file on a branch, beside a pack served as a
+	 * release asset - each answering only the Accept header the real API
+	 * answers with bytes.
+	 *
+	 * <p>The index used to be a release asset, and re-uploading an asset
+	 * allocates a new id, so the configured URL died on every publish. A file
+	 * on a branch keeps its URL, but the contents API wants
+	 * {@code application/vnd.github.raw}: octet-stream is a 415, and no Accept
+	 * at all is the file's metadata. The asset wants octet-stream alone. One
+	 * fetcher reads both, so getting either wrong fails here.
+	 */
+	@Test
+	void anIndexOnABranchResolvesAPackThatIsAReleaseAsset(@TempDir Path dir) throws Exception {
+		String pack = store(UUID_PACK, "pack.sql", MACRO);
+		byte[] packBytes = pack.getBytes(StandardCharsets.UTF_8);
+		String base = "http://127.0.0.1:" + server.getAddress().getPort();
+		String assetPath = "/repos/aehrc/rvf/releases/assets/898862373";
+		byte[] indexBytes = """
+				{"formatVersion": 1, "channel": "amtv4",
+				 "versions": [{"version": "2026.09.2", "uri": "%s", "sha256": "sha256:%s"}]}
+				""".formatted(base + assetPath, sha256(pack)).getBytes(StandardCharsets.UTF_8);
+		byte[] metadata = "{\"name\": \"described, not served\"}".getBytes(StandardCharsets.UTF_8);
+
+		server.createContext("/repos/aehrc/rvf/contents/amtv4-index.json", exchange -> {
+			String accept = exchange.getRequestHeaders().getFirst("Accept");
+			boolean raw = "application/vnd.github.raw".equals(accept)
+					&& "ref=pack-index".equals(exchange.getRequestURI().getRawQuery());
+			int code = "application/octet-stream".equals(accept) ? 415 : 200;
+			byte[] body = raw ? indexBytes : metadata;
+			exchange.sendResponseHeaders(code, code == 200 ? body.length : -1);
+			if (code == 200) {
+				try (OutputStream out = exchange.getResponseBody()) {
+					out.write(body);
+				}
+			}
+			exchange.close();
+		});
+		server.createContext(assetPath, exchange -> {
+			boolean octets = "application/octet-stream".equals(exchange.getRequestHeaders().getFirst("Accept"));
+			byte[] body = octets ? packBytes : metadata;
+			exchange.sendResponseHeaders(200, body.length);
+			try (OutputStream out = exchange.getResponseBody()) {
+				out.write(body);
+			}
+			exchange.close();
+		});
+		DuckAssertionService service = serviceWith(dir, null, "name=amtv4;index=" + base
+				+ "/repos/aehrc/rvf/contents/amtv4-index.json?ref=pack-index;packs=amtv4");
+
+		DuckAssertionService.Corpus corpus = service.corpusFor(List.of("amtv4@2026.09.2"));
+
+		assertEquals(2, corpus.source().findAll().size(), "base plus the version the index named");
+		assertEquals("sha256:" + sha256(pack), corpus.packs().get(0).digest());
+	}
+
+	/**
 	 * A configured full spec still works, with or without channels configured.
 	 * Only the deployment's own rvf.assertion.packs may carry one; a run may not
 	 * (DuckPerRunPinsTest).

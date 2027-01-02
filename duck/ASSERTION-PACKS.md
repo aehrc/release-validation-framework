@@ -747,15 +747,66 @@ The same pack on the current production code answers 412 for `amtv4` and for
 
 ### Cutting over
 
-1. Merge the engine change; deploy the image.
+0. Production's channel index (asset `567877996`) is a 404, so no
+   `amtv4@<version>` resolves there (next section). Until step 3, the current
+   asset `898862918` works on the current image. Its id holds unless the OLD
+   workflow publishes again (the new one no longer touches it), but it lists
+   nothing published after 2026.12.17.1.
+1. Merge the engine change; deploy the image. It reads the index at its fixed
+   address; an older image gets 415 from that address.
 2. Merge the publisher (`rvf-duck`) and then the workflow (`main`) changes in
    `aehrc/rvf` - the workflow passes `--groups`, which an older publisher
    rejects. Dispatch `publish-pack.yml`; the summary must show `declares
    groups: amtv4`.
 3. In the deployment's values, in ONE change: remove
-   `env.assertionResourceLocalPath` and both `RVF_DUCK_STORE` entries, and set
-   `assertionPacks` to the new version. The pin and the staged overlay remain
-   mutually exclusive, so they must not coexist for even one sync.
+   `env.assertionResourceLocalPath` and both `RVF_DUCK_STORE` entries, set
+   `assertionPacks` to the new version, and set the channel's `index` to the
+   fixed address (the publish in step 2 creates the `pack-index` branch). The
+   pin and the staged overlay remain mutually exclusive, so they must not
+   coexist for even one sync.
 4. `GET /assertions/packs` shows `international` and `amtv4`; `GET /groups`
    shows `amtv4` with its assertion count. The nightly's SQL floor is unchanged:
    the merged corpus is the same 588 assertions the staged store held.
+
+## The channel index has a fixed address, 2027-01-02
+
+**What was wrong.** `publish-pack.yml` kept the index as the asset of a release
+tagged `amtv4-index` and replaced it on every publish with `gh release upload
+--clobber`, under a comment saying the URL never changes. It does: a release
+asset cannot be rewritten in place, so `--clobber` deletes it and uploads a new
+one with a new id. Deployments name the index by that id
+(`.../releases/assets/567877996`), which has answered 404 since the 2026-12-18
+publish, so every `amtv4@<version>` pin failed to resolve.
+
+**Where it lives now.** A file on the `pack-index` branch of `aehrc/rvf`,
+committed by the workflow, read through the contents API:
+
+    https://api.github.com/repos/aehrc/rvf/contents/amtv4-index.json?ref=pack-index
+
+A branch name and a path are the address, so republishing adds a commit and the
+URL stays. Same host as the packs, so the channel needs no `allowedHosts`; same
+token (`Contents: read`); served fresh (`max-age=60`, private).
+
+**The one engine change is the Accept header.** The contents API returns the
+file only for `application/vnd.github.raw`: `application/octet-stream` is a 415,
+and no Accept returns metadata. A release asset is the reverse, returning the
+bytes only for `application/octet-stream` and metadata for anything else,
+lists and q-values included. Both were checked against `api.github.com`, and no
+single header works for both. `AssertionPackFetcher.acceptFor` therefore sends
+`vnd.github.raw` to a `/repos/{owner}/{repo}/contents/...` path and
+octet-stream to everything else.
+
+Considered and not taken:
+
+| option | why not |
+|---|---|
+| keep the release, update the asset in place | the API cannot; it only renames or relabels an asset |
+| `/releases/tags/amtv4-index`, resolved by the engine | the engine would have to parse release metadata to find an asset: GitHub release logic inside the fetcher, for an address the contents API already gives |
+| `github.com/.../releases/download/amtv4-index/amtv4-index.json` | 404 with a token on a private repository |
+| `raw.githubusercontent.com/aehrc/rvf/pack-index/amtv4-index.json` | works with the bearer token and needs no Accept change, but it is CDN-cached (`max-age=300`), so a version just published would not resolve for up to five minutes. It is also a different host from the packs, so every channel would need `allowedHosts: api.github.com`, which the chart does not render |
+
+**The bogus `index` version.** `pack_index.py` listed every release tagged
+`amtv4-*`, the index's own release included, so the index offered a version
+called `index` with 0 assertions. A release now counts only if its asset is a
+pack (it has a `pack` section). The old `amtv4-index` release is no longer
+written and can be deleted once no deployment names it.

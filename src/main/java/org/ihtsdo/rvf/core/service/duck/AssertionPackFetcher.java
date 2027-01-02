@@ -17,6 +17,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Fetches assertion packs by URL and verifies each against a pinned digest.
@@ -55,10 +56,31 @@ import java.util.List;
  *     {@code Redirect.NEVER}, so the fetch died on "returned HTTP 302". The
  *     Authorization header is carried across, which that host requires.
  * </ul>
+ *
+ * <p>A channel index is a file on a branch, read through the GitHub contents
+ * API, because a release asset cannot be replaced in place: re-uploading one
+ * allocates a new asset id, so an index kept as an asset moved on every publish
+ * and every deployment configured with it resolved nothing. The contents API
+ * needs a different Accept header, and {@link #acceptFor} is the one place that
+ * knows which. No single header serves both: checked against api.github.com on
+ * 2027-01-02, a contents URL answers {@code application/octet-stream} with 415,
+ * and an asset URL answers anything that lists another type with its metadata.
  */
 public class AssertionPackFetcher {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(AssertionPackFetcher.class);
+
+	/**
+	 * The GitHub contents API: {@code /repos/{owner}/{repo}/contents/{path}},
+	 * under {@code /api/v3} on GitHub Enterprise Server.
+	 */
+	private static final Pattern GITHUB_CONTENTS = Pattern.compile("(?:/api/v3)?/repos/[^/]+/[^/]+/contents/.+");
+
+	/** What the contents API returns a file's bytes for; anything else gets its metadata, or 415. */
+	static final String GITHUB_RAW = "application/vnd.github.raw";
+
+	/** What a release asset URL returns the asset's bytes for. */
+	static final String OCTET_STREAM = "application/octet-stream";
 
 	/** One configured pack: where it is, and what it must hash to. */
 	public record Source(String name, String version, URI uri, String sha256, String authHeader) {
@@ -141,14 +163,7 @@ public class AssertionPackFetcher {
 		}
 		HttpRequest.Builder request = HttpRequest.newBuilder(uri)
 				.timeout(Duration.ofMinutes(5))
-				// ONLY octet-stream. Offered "application/octet-stream,
-				// application/json", the GitHub API picks json and returns the
-				// asset's METADATA - 1.8 KB describing the file - which then
-				// fails the digest check. Worse, that metadata carries
-				// download_count, so it hashes differently on every fetch and
-				// the error looks like a moving target rather than a wrong
-				// Accept header. A file: URL ignores this entirely.
-				.header("Accept", "application/octet-stream");
+				.header("Accept", acceptFor(uri));
 		if (authHeader != null && !authHeader.isBlank()) {
 			request.header("Authorization", authHeader);
 		}
@@ -165,6 +180,21 @@ public class AssertionPackFetcher {
 			Thread.currentThread().interrupt();
 			throw new IOException("interrupted fetching " + uri, e);
 		}
+	}
+
+	/**
+	 * The one media type that makes GitHub send a location's bytes rather than
+	 * a description of them. Exactly one, never a list: offered
+	 * "application/octet-stream, application/json", the API picks json and
+	 * returns a release asset's METADATA - 1.8 KB describing the file - which
+	 * fails the digest check, and hashes differently on every fetch because it
+	 * carries download_count, so the error looks like a moving target rather
+	 * than a wrong Accept header. A server that is not GitHub gets
+	 * octet-stream, which asks for bytes and nothing else.
+	 */
+	static String acceptFor(URI uri) {
+		String path = uri.getRawPath();
+		return path != null && GITHUB_CONTENTS.matcher(path).matches() ? GITHUB_RAW : OCTET_STREAM;
 	}
 
 	/** Accepts a bare hex digest or the {@code sha256:} prefixed form. */
