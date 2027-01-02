@@ -30,12 +30,10 @@
 # groups leave out, 16 are `resource` helpers every run executes anyway, and 13
 # (12 ICD-9-CM, one INT) are in no group, so no group-based run reaches them.
 #
-# NOT loinc-authoring, nor "every group in groups.xml". loinc-authoring selects
-# no assertion in the DuckDB store, DuckAssertionService.getAssertionGroupByName
-# returns null for a group that selects nothing, and the run is then refused
-# with HTTP 412 ("Assertion groups requested: ... but found in RVF: ...").
-# MySQL creates every group in groups.xml, empty or not, and accepts it. Naming
-# it would refuse the DuckDB leg for a group that adds no assertion anyway.
+# NOT loinc-authoring, nor "every group in groups.xml". loinc-authoring has no
+# rule and selects no assertion, so naming it adds nothing. Both engines accept
+# it now - DuckDB used to refuse a declared-but-empty group with HTTP 412, and
+# serves declared groups since packs could declare their own.
 #
 # WHAT IT SHOWS TODAY (2026-12-17, the default groups, pin daee4e8):
 #

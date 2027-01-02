@@ -2,6 +2,7 @@ package org.ihtsdo.rvf.core.service.duck;
 
 import org.ihtsdo.rvf.core.data.model.Assertion;
 import org.ihtsdo.rvf.importer.AssertionGroupImporter;
+import org.ihtsdo.rvf.importer.AssertionGroupingRules;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,8 +15,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
-import java.util.TreeSet;
 import java.util.UUID;
 
 /**
@@ -34,12 +35,17 @@ import java.util.UUID;
  * <li>{@link DuckStore} carries each assertion's uuid, text, keywords and
  *     severity alongside its precompiled statements. It is built from the same
  *     manifest the MySQL importer reads, so the metadata is the same metadata.
- * <li>{@link AssertionGroupImporter#resolveGroups} applies the {@code groups.xml}
- *     and {@code policies.xml} rules without touching a database. Those rules
- *     are subtle (exclusions beat includes, three include paths, special
- *     handling for the default categories) and reimplementing them here would be
- *     a second copy to keep in step with the corpus.
+ * <li>{@link AssertionGroupImporter#resolveGroups} applies the group rules
+ *     without touching a database. Those rules are subtle (exclusions beat
+ *     includes, three include paths, special handling for the default
+ *     categories) and reimplementing them here would be a second copy to keep
+ *     in step with the corpus.
  * </ul>
+ *
+ * <p>The RULES come from the store when it declares them - a pack carries its
+ * own groups, and a merged store the union of every pack's - and otherwise from
+ * the corpus's {@code groups.xml} and {@code policies.xml}, which is where every
+ * store published before packs could declare groups gets them.
  *
  * <p>Keyed on assertion UUID throughout. The numeric {@code assertionId} is a
  * MySQL AUTO_INCREMENT artefact - it is assigned by the insert order of a
@@ -55,10 +61,13 @@ public final class DuckAssertionSource {
 	private final List<Assertion> assertions;
 	private final Map<String, Assertion> byUuid;
 	private final Map<String, Set<String>> groupsByUuid;
+	private final Set<String> declaredGroups;
 
-	private DuckAssertionSource(List<Assertion> assertions, Map<String, Set<String>> groupsByUuid) {
+	private DuckAssertionSource(List<Assertion> assertions, Map<String, Set<String>> groupsByUuid,
+			Set<String> declaredGroups) {
 		this.assertions = List.copyOf(assertions);
 		this.groupsByUuid = Map.copyOf(groupsByUuid);
+		this.declaredGroups = java.util.Collections.unmodifiableSet(new LinkedHashSet<>(declaredGroups));
 		Map<String, Assertion> index = new LinkedHashMap<>();
 		assertions.forEach(a -> index.put(a.getUuid().toString(), a));
 		this.byUuid = Map.copyOf(index);
@@ -70,10 +79,16 @@ public final class DuckAssertionSource {
 	 * <p>{@code groups.xml} and {@code policies.xml} ship in the assertion corpus
 	 * root, beside the {@code manifest.xml} the store was published from. Passing
 	 * streams rather than paths keeps this usable from a resource manager, a jar
-	 * entry or a test fixture.
+	 * entry or a test fixture. Ignored when the store declares its own groups.
 	 */
 	public static DuckAssertionSource from(DuckStore store, InputStream groupsXml,
 			InputStream policiesXml) {
+		return from(store, store.grouping()
+				.orElseGet(() -> AssertionGroupingRules.fromXml(groupsXml, policiesXml)));
+	}
+
+	/** Reads the corpus from a store, grouped by these rules. */
+	public static DuckAssertionSource from(DuckStore store, AssertionGroupingRules rules) {
 		List<Assertion> assertions = new ArrayList<>();
 		for (DuckStore.StoredAssertion stored : store.assertions().values()) {
 			assertions.add(toAssertion(stored));
@@ -83,7 +98,7 @@ public final class DuckAssertionSource {
 		// what keeps the importer a MySQL-only bean while its rules stay
 		// available in a mode that has no MySQL.
 		Map<String, Set<String>> groups = new AssertionGroupImporter(null)
-				.resolveGroups(groupsXml, policiesXml, assertions);
+				.resolveGroups(rules, assertions);
 		// The @Transient groups field is what MysqlFailuresExtractor reads to
 		// decide whether a failure is whitelist-eligible, so it is populated
 		// here for the same reason the MySQL path populates it from the DB.
@@ -104,7 +119,7 @@ public final class DuckAssertionSource {
 			live.addAll(resolved);
 			a.setGroups(live);
 		});
-		return new DuckAssertionSource(assertions, groups);
+		return new DuckAssertionSource(assertions, groups, rules.groups().keySet());
 	}
 
 	/** Convenience for the on-disk layout: a store file and a corpus root. */
@@ -114,12 +129,25 @@ public final class DuckAssertionSource {
 
 	/**
 	 * For a store already read - by {@link DuckStoreLocator}, which may have
-	 * taken it off the classpath rather than a path.
+	 * taken it off the classpath rather than a path. The corpus is not read at
+	 * all when the store declares its own groups.
 	 */
 	public static DuckAssertionSource from(DuckStore store, Path corpusRoot) throws IOException {
+		Optional<AssertionGroupingRules> declared = store.grouping();
+		return from(store, declared.isPresent() ? declared.get() : corpusGrouping(corpusRoot));
+	}
+
+	/**
+	 * The corpus's {@code groups.xml} and {@code policies.xml}.
+	 *
+	 * @throws IOException if either file cannot be opened: with no grouping
+	 *     files every requested group resolves to nothing, and a run over zero
+	 *     assertions reports a clean pass
+	 */
+	public static AssertionGroupingRules corpusGrouping(Path corpusRoot) throws IOException {
 		try (InputStream groups = Files.newInputStream(corpusRoot.resolve("groups.xml"));
 				InputStream policies = Files.newInputStream(corpusRoot.resolve("policies.xml"))) {
-			return from(store, groups, policies);
+			return AssertionGroupingRules.fromXml(groups, policies);
 		}
 	}
 
@@ -217,16 +245,17 @@ public final class DuckAssertionSource {
 	}
 
 	/**
-	 * Every group name that selected at least one assertion, sorted.
+	 * Every group the rules declare, in declaration order, whether or not it
+	 * selects anything.
 	 *
-	 * <p>Diagnostic: a requested group missing from this set is a run that will
-	 * execute nothing, and saying which names ARE available turns that from a
-	 * silent pass into an answerable question.
+	 * <p>This, and not whether a group selects anything, is what decides whether
+	 * a requested group EXISTS. A declared group can legitimately select nothing
+	 * in one corpus - {@code loinc-authoring} has no rule at all - and MySQL,
+	 * which creates every declared group, accepts it. Refusing it here refused
+	 * a run for asking for a group that adds no assertion.
 	 */
-	public Set<String> populatedGroupNames() {
-		Set<String> names = new TreeSet<>();
-		groupsByUuid.values().forEach(names::addAll);
-		return names;
+	public Set<String> declaredGroupNames() {
+		return declaredGroups;
 	}
 
 	private static Assertion toAssertion(DuckStore.StoredAssertion stored) {

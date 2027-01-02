@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -187,7 +188,7 @@ public class DuckAssertionService implements AssertionService {
 						+ storeLocator.description(), e);
 			}
 			LOGGER.info("DuckDB assertion corpus: {} assertions in {} groups from {}",
-					loaded.findAll().size(), loaded.populatedGroupNames().size(),
+					loaded.findAll().size(), loaded.declaredGroupNames().size(),
 					storeLocator.description());
 			return loaded;
 		}
@@ -375,7 +376,7 @@ public class DuckAssertionService implements AssertionService {
 		this.packs = List.copyOf(incoming);
 
 		String description = candidate.findAll().size() + " assertions in "
-				+ candidate.populatedGroupNames().size() + " groups from "
+				+ candidate.declaredGroupNames().size() + " groups from "
 				+ (incoming.isEmpty() ? "the bundled store only"
 						: incoming.size() + " pack(s): " + incoming.stream()
 								.map(DuckStorePacks.Pack::label).toList());
@@ -393,11 +394,36 @@ public class DuckAssertionService implements AssertionService {
 	 * reads that way, which is honest: that store cannot say what it is.
 	 */
 	private DuckStorePacks.Pack basePack(DuckStore base) throws IOException {
-		return base.identity()
+		Optional<DuckStore.PackRecord> identity = base.identity();
+		DuckStore grouped = withCorpusGroups(base);
+		return identity
 				.map(id -> new DuckStorePacks.Pack(id.name(), id.version(),
-						id.digest(), base))
+						id.digest(), grouped))
 				.orElseGet(() -> new DuckStorePacks.Pack("bundled",
-						storeLocator.description(), "bundled", base));
+						storeLocator.description(), "bundled", grouped));
+	}
+
+	/**
+	 * The base store, declaring the corpus's groups when it declares none of
+	 * its own.
+	 *
+	 * <p>Every store published before packs could declare groups - the bundled
+	 * one included - has its groups in the corpus's {@code groups.xml}. Merged
+	 * as it is, a pack that declares groups would REPLACE them: the merged store
+	 * declares groups, so the corpus would no longer be consulted and every
+	 * international group would vanish. Attached here, the corpus's groups are
+	 * the base's like any pack's, so a pack adds to them and is refused if it
+	 * redefines one.
+	 *
+	 * <p>Identity is taken before this, by the caller: the digest a store
+	 * declares does not cover groups it never carried.
+	 */
+	private DuckStore withCorpusGroups(DuckStore base) throws IOException {
+		if (base.grouping().isPresent() || corpusRoot == null || corpusRoot.isBlank()
+				|| !Files.isRegularFile(Path.of(corpusRoot, "groups.xml"))) {
+			return base;
+		}
+		return base.withGrouping(DuckAssertionSource.corpusGrouping(Path.of(corpusRoot)));
 	}
 
 	/**
@@ -670,19 +696,48 @@ public class DuckAssertionService implements AssertionService {
 		return (long) source().findAll().size();
 	}
 
+	/**
+	 * A DECLARED group, empty or not.
+	 *
+	 * <p>Declared, not populated: this is what the submission check asks, and
+	 * a group that selects nothing in this corpus - {@code loinc-authoring} -
+	 * used to be refused with 412 where MySQL, which creates every declared
+	 * group, accepts it. Unknown stays null, and stays a 412.
+	 */
 	@Override
 	public AssertionGroup getAssertionGroupByName(String groupName) {
-		if (!source().populatedGroupNames().contains(groupName)) {
-			return null;
-		}
-		return group(groupName);
+		return group(source(), groupName);
 	}
 
 	@Override
 	public List<AssertionGroup> getAssertionGroupsByNames(List<String> groupNames) {
+		return groupsIn(source(), groupNames);
+	}
+
+	/**
+	 * The requested groups as the run's OWN corpus declares them.
+	 *
+	 * <p>A run that pins packs executes a corpus built for those pins, and a
+	 * pinned pack may declare the very group the run asks for. Checked against
+	 * what is serving instead, {@code amtv4@<version>} pinned on a deployment
+	 * that serves no amtv4 was refused with 412 for a group its own pack
+	 * declares. The corpus is built exactly as the worker will build it, and
+	 * cached, so the worker's build costs nothing more.
+	 *
+	 * @throws IOException if the pins cannot be resolved or fetched
+	 * @throws DuckStorePacks.ConflictException if the pinned packs cannot be
+	 *     merged with the base
+	 */
+	@Override
+	public List<AssertionGroup> getAssertionGroupsByNames(List<String> groupNames,
+			List<String> assertionPacks) throws IOException {
+		return groupsIn(corpusFor(assertionPacks).source(), groupNames);
+	}
+
+	private List<AssertionGroup> groupsIn(DuckAssertionSource corpus, List<String> groupNames) {
 		List<AssertionGroup> groups = new ArrayList<>();
 		for (String name : groupNames) {
-			AssertionGroup group = getAssertionGroupByName(name);
+			AssertionGroup group = group(corpus, name);
 			if (group != null) {
 				groups.add(group);
 			}
@@ -692,9 +747,10 @@ public class DuckAssertionService implements AssertionService {
 
 	@Override
 	public List<AssertionGroup> getAllAssertionGroups() {
+		DuckAssertionSource corpus = source();
 		List<AssertionGroup> groups = new ArrayList<>();
-		for (String name : source().populatedGroupNames()) {
-			groups.add(group(name));
+		for (String name : corpus.declaredGroupNames()) {
+			groups.add(group(corpus, name));
 		}
 		return groups;
 	}
@@ -703,17 +759,22 @@ public class DuckAssertionService implements AssertionService {
 	public List<AssertionGroup> getGroupsForAssertion(Assertion assertion) {
 		List<AssertionGroup> groups = new ArrayList<>();
 		if (assertion != null && assertion.getUuid() != null) {
-			for (String name : source().groupsOf(assertion.getUuid())) {
-				groups.add(group(name));
+			DuckAssertionSource corpus = source();
+			for (String name : corpus.groupsOf(assertion.getUuid())) {
+				groups.add(group(corpus, name));
 			}
 		}
 		return groups;
 	}
 
-	private AssertionGroup group(String name) {
+	/** The group as {@code corpus} declares it, or null when it declares no such group. */
+	private static AssertionGroup group(DuckAssertionSource corpus, String name) {
+		if (!corpus.declaredGroupNames().contains(name)) {
+			return null;
+		}
 		AssertionGroup group = new AssertionGroup();
 		group.setName(name);
-		group.setAssertions(new HashSet<>(source().getAssertionsInGroups(List.of(name))));
+		group.setAssertions(new HashSet<>(corpus.getAssertionsInGroups(List.of(name))));
 		return group;
 	}
 

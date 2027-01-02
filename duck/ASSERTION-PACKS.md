@@ -664,3 +664,98 @@ A PAT with `Contents: read` on `aehrc/rvf`, in a Secret the chart can name.
 never from the URL, so the token has to exist somewhere the pod can read: one
 key under the deployment's existing Vault path, surfaced as
 `rvf-assertion-pack-tokens`.
+
+## Packs declare their own groups, 2027-01-02
+
+**Why the 2026-09-17 pin was rolled back.** The nightly asked for `amtv4` and
+got HTTP 412. All 586 assertions had loaded with the right digests, but a pack
+carried assertions and their keywords and nothing else: group DECLARATIONS came
+only from the corpus's `groups.xml`, and with the pin in place the corpus was
+the image's, which has never heard of `amtv4`. So the pack could only ever be
+used on top of a staged corpus whose `groups.xml` already declared its group -
+and on top of the staged store the merge refused it. The pack mechanism could
+not replace the hand-staged corpus at all.
+
+**The store format.** Two optional sections, each an array of the XML
+element's attributes, `name` included:
+
+    "groups":   [{"name": "amtv4", "includeStandaloneCategories": "amtv4"}],
+    "policies": [{"name": "...", "assertionUuids": "..."}]
+
+`formatVersion` stays 1. A store without them - every store published before,
+the bundled one included - still loads and takes its groups from the corpus's
+`groups.xml`/`policies.xml` exactly as before. Attributes are the ones
+`AssertionGroupImporter` reads; anything else is refused at load and at publish,
+for the same reason as an unknown `requires` key. Published with
+`publish_store.py --groups corpus/groups.xml [--policies policies.xml]`, which
+`publish-pack.yml` now passes for the group `amt_wire.py` writes.
+
+**The digest covers them**, as a fifth section present only when the store
+declares groups, so no existing store's identity changed. A rule decides which
+assertions a named group runs: the same SQL under a different rule is a
+different store.
+
+**The merge** (`DuckStorePacks.merge`) unions groups and policies BY NAME:
+
+| case | outcome |
+|---|---|
+| a pack adds a group no one else declares | added |
+| the same name, identical definition | fine - a combined-corpus pack restates the base's |
+| the same name, a different definition | **refused**, naming both packs and the attributes that differ |
+| a group names a policy nothing in the merge declares | **refused** - the rule would silently select nothing by it |
+
+A pack's assertions may still JOIN another pack's group through their keywords,
+as they always could in a combined corpus - that is the rule applied, not
+changed. What a pack may not do is change the rule, because that changes which
+of the OTHER pack's assertions its users run.
+
+**The base's groups are the corpus's.** The bundled store declares none, so
+before merging, `DuckAssertionService` attaches the corpus's `groups.xml` and
+`policies.xml` to the base as its declarations. Without that, a merged store
+declaring only `amtv4` would replace every international group. The base's
+identity is taken before attaching: its digest never covered groups.
+
+**Lookup serves declared groups, empty or not.** `getAssertionGroupByName` used
+to answer only for a group that selected at least one assertion, so
+`loinc-authoring` - declared in `groups.xml` with no rule - was refused with 412
+on DuckDB while MySQL, which creates every declared group, accepted it. An
+undeclared group is still unknown and still 412, now with the message in the
+body (it used to arrive empty). `GET /groups` lists declared groups, as MySQL
+does.
+
+**A per-run pin is checked against its own corpus.** `/run-post` and
+`/run-post-via-s3` check groups against the corpus the run will execute, pins
+included, so `amtv4@<version>` on a deployment serving no amtv4 is accepted when
+that version declares the group. The corpus is built exactly as the worker
+builds it and cached by pin set. A pin that cannot be resolved is now a 400 at
+submission rather than a failure on the worker.
+
+**Proven end to end** on the AMT fixture (`SnomedCT_RegressionTest_20130731`
+over `_20130131`), groups `amtv4 AustralianEdition file-centric-validation
+component-centric-validation release-type-validation loinc-authoring`:
+
+    staged  rvf.duck.store = combined store (588), corpus = combined, amtv4 in its groups.xml
+    pack    bundled store (362) + amtv4 pack (226, declares amtv4), corpus = the image's
+
+    staged  COMPLETE run=504 failures=442 warnings=2 incomplete=0
+    pack    COMPLETE run=504 failures=442 warnings=2 incomplete=0
+    453 SQL assertions each, 226 of them amtv4; every assertion agrees on
+    status, failure count and its first 100 instances
+
+The same pack on the current production code answers 412 for `amtv4` and for
+`loinc-authoring`; on this code, 201.
+
+### Cutting over
+
+1. Merge the engine change; deploy the image.
+2. Merge the publisher (`rvf-duck`) and then the workflow (`main`) changes in
+   `aehrc/rvf` - the workflow passes `--groups`, which an older publisher
+   rejects. Dispatch `publish-pack.yml`; the summary must show `declares
+   groups: amtv4`.
+3. In the deployment's values, in ONE change: remove
+   `env.assertionResourceLocalPath` and both `RVF_DUCK_STORE` entries, and set
+   `assertionPacks` to the new version. The pin and the staged overlay remain
+   mutually exclusive, so they must not coexist for even one sync.
+4. `GET /assertions/packs` shows `international` and `amtv4`; `GET /groups`
+   shows `amtv4` with its assertion count. The nightly's SQL floor is unchanged:
+   the merged corpus is the same 588 assertions the staged store held.

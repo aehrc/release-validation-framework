@@ -276,12 +276,15 @@ class DuckStorePacksTest {
 	 * store executes, for {@link #identified}'s fixture.
 	 */
 	private static String digestOf(String uuid, String sourceHash) {
-		String material = uuid + "\t" + sourceHash + "\t" + sqlHash("SELECT 1")
+		return "sha256:" + sha256Hex(digestMaterial(uuid, sourceHash));
+	}
+
+	private static String digestMaterial(String uuid, String sourceHash) {
+		return uuid + "\t" + sourceHash + "\t" + sqlHash("SELECT 1")
 				+ "\n--\npre-requisites.sql\th1\t" + sqlHash(
 						"CREATE OR REPLACE TABLE rvfph_prospective_.concept_active AS SELECT * FROM concept_s")
 				+ "\n--\n" + sqlHash(MACRO_A)
 				+ "\n--\nconcept_s\tid BIGINT, active VARCHAR";
-		return "sha256:" + sha256Hex(material);
 	}
 
 	private static String sqlHash(String... statements) {
@@ -620,5 +623,170 @@ class DuckStorePacksTest {
 						packOf("extension-pack", "2", pack(UUID_C, "c.sql", "SELECT 3", MACRO_B, "h1")))));
 		assertTrue(conflict.getMessage().contains("two packs in this merge are named extension-pack"),
 				conflict.getMessage());
+	}
+
+	// ---- groups a pack declares
+
+	private static final String BASE_GROUPS = """
+			[{"name": "component-centric-validation", "includeStandaloneCategories": "component-centric-validation"},
+			 {"name": "AustralianEdition", "excludeByPolicy": "stated-relationship",
+			  "includeStandaloneCategories": "component-centric-validation,AU"},
+			 {"name": "loinc-authoring"}]""";
+	private static final String BASE_POLICIES = """
+			[{"name": "stated-relationship", "assertionUuids": "%s"}]""".formatted(UUID_C);
+	private static final String AMT_GROUPS = """
+			[{"name": "amtv4", "includeStandaloneCategories": "amtv4"}]""";
+
+	/** {@code json} declaring these groups and policies; either may be null for none. */
+	private static String declaring(String json, String groups, String policies) {
+		return json.replace(" \"assertions\": {",
+				(groups == null ? "" : " \"groups\": " + groups + ",\n")
+						+ (policies == null ? "" : " \"policies\": " + policies + ",\n")
+						+ " \"assertions\": {");
+	}
+
+	private static String amtPack(String groups, String policies) {
+		return declaring(pack(UUID_B, "b.sql", "SELECT 2", MACRO_B, "h1")
+				.replace("\"keywords\": \"component-centric-validation\"", "\"keywords\": \"amtv4\""),
+				groups, policies);
+	}
+
+	private static DuckStorePacks.Pack groupedBase() throws IOException {
+		return packOf("international", "2026.12.17",
+				declaring(pack(UUID_A, "a.sql", "SELECT 1", MACRO_A, "h1"), BASE_GROUPS, BASE_POLICIES));
+	}
+
+	@Test
+	void aPackAddsItsGroupToTheBasesGroupsAndTheMergedStoreResolvesThem() throws Exception {
+		// The 2026-09-17 rollback: a pinned amtv4 merged cleanly and no group
+		// named its assertions, because groups came only from the corpus XML.
+		// Declared by the pack, the group arrives with its assertions.
+		DuckStore merged = DuckStorePacks.merge(List.of(groupedBase(),
+				packOf("amtv4", "2027.01.02", amtPack(AMT_GROUPS, null))));
+
+		var grouping = merged.grouping().orElseThrow();
+		assertEquals(List.of("component-centric-validation", "AustralianEdition", "loinc-authoring", "amtv4"),
+				List.copyOf(grouping.groups().keySet()), "the base's groups first, in order, then the pack's");
+		assertEquals(List.of("stated-relationship"), List.copyOf(grouping.policies().keySet()));
+
+		DuckAssertionSource source = DuckAssertionSource.from(DuckStore.parse(merged.toJson()), grouping);
+		assertEquals(List.of(UUID_B), source.getAssertionsInGroups(List.of("amtv4")).stream()
+				.map(a -> a.getUuid().toString()).toList());
+		assertEquals(List.of(UUID_A), source.getAssertionsInGroups(List.of("component-centric-validation"))
+				.stream().map(a -> a.getUuid().toString()).toList(), "the base's groups still resolve");
+		assertTrue(source.declaredGroupNames().contains("loinc-authoring"),
+				"a declared group that selects nothing still exists");
+		assertTrue(source.getAssertionsInGroups(List.of("loinc-authoring")).isEmpty());
+	}
+
+	@Test
+	void aPackRedefiningAGroupIsRefusedNamingBothPacksAndTheAttribute() {
+		// amtv4 widening AustralianEdition would change which INTERNATIONAL
+		// assertions every AU run executes, and no report would show why.
+		String redefinition = """
+				[{"name": "AustralianEdition", "excludeByPolicy": "stated-relationship",
+				  "includeStandaloneCategories": "component-centric-validation,AU,amtv4"}]""";
+		var conflict = assertThrows(DuckStorePacks.ConflictException.class, () ->
+				DuckStorePacks.merge(List.of(groupedBase(),
+						packOf("amtv4", "2027.01.02", amtPack(redefinition, null)))));
+		assertEquals(1, conflict.getConflicts().size(), conflict.getMessage());
+		String message = conflict.getConflicts().get(0);
+		assertTrue(message.contains("group AustralianEdition is defined differently by "
+				+ "international@2026.12.17 and amtv4@2027.01.02"), message);
+		assertTrue(message.contains("includeStandaloneCategories: 'component-centric-validation,AU' vs "
+				+ "'component-centric-validation,AU,amtv4'"), message);
+	}
+
+	@Test
+	void aPackRedefiningAPolicyIsRefused() {
+		// A policy is read by the base's groups, so changing it changes them.
+		String policies = """
+				[{"name": "stated-relationship", "assertionUuids": "%s,%s"}]""".formatted(UUID_C, UUID_A);
+		var conflict = assertThrows(DuckStorePacks.ConflictException.class, () ->
+				DuckStorePacks.merge(List.of(groupedBase(),
+						packOf("amtv4", "2027.01.02", amtPack(AMT_GROUPS, policies)))));
+		assertTrue(conflict.getMessage().contains("policy stated-relationship is defined differently"),
+				conflict.getMessage());
+	}
+
+	@Test
+	void aGroupRestatedIdenticallyIsNotAConflict() throws Exception {
+		// A pack built from a combined corpus restates the base's groups, as it
+		// restates the base's assertions.
+		String restated = BASE_GROUPS.replace("]", ",") + AMT_GROUPS.substring(AMT_GROUPS.indexOf('[') + 1);
+		DuckStore merged = DuckStorePacks.merge(List.of(groupedBase(),
+				packOf("amtv4", "2027.01.02", amtPack(restated, BASE_POLICIES))));
+		assertEquals(4, merged.grouping().orElseThrow().groups().size());
+	}
+
+	@Test
+	void aGroupNamingAPolicyNothingDeclaresIsRefused() {
+		// The importer reads an unknown policy as selecting nothing, so the group
+		// would silently run fewer assertions than its author wrote it for.
+		String groups = """
+				[{"name": "amtv4", "includeStandaloneCategories": "amtv4", "excludeByPolicy": "amt-retired"}]""";
+		var conflict = assertThrows(DuckStorePacks.ConflictException.class, () ->
+				DuckStorePacks.merge(List.of(groupedBase(),
+						packOf("amtv4", "2027.01.02", amtPack(groups, null)))));
+		assertTrue(conflict.getMessage().contains("group amtv4, declared by amtv4@2027.01.02, names policy "
+				+ "amt-retired, which nothing in this merge declares"), conflict.getMessage());
+	}
+
+	@Test
+	void storesThatDeclareNoGroupsMergeIntoOneThatDeclaresNone() throws Exception {
+		// Every store published before this: the merged store must not claim an
+		// empty set of groups, or the corpus XML they come from would be ignored.
+		DuckStore merged = DuckStorePacks.merge(List.of(
+				packOf("international", "1", pack(UUID_A, "a.sql", "SELECT 1", MACRO_A, "h1")),
+				packOf("amtv4", "1", pack(UUID_B, "b.sql", "SELECT 2", MACRO_B, "h1"))));
+		assertTrue(merged.grouping().isEmpty());
+		assertFalse(merged.toJson().contains("\"groups\""), merged.toJson());
+	}
+
+	@Test
+	void aGroupAttributeThisRuntimeCannotReadIsRefusedNotIgnored() {
+		// An ignored rule attribute resolves the group differently from what its
+		// publisher declared - the same reasoning as an unknown requirement key.
+		String groups = """
+				[{"name": "amtv4", "includeStandaloneCategories": "amtv4", "includeModules": "900062011000036108"}]""";
+		IOException e = assertThrows(IOException.class, () -> DuckStore.parse(amtPack(groups, null)));
+		assertTrue(e.getMessage().contains("[includeModules]"), e.getMessage());
+	}
+
+	@Test
+	void aGroupDeclaredTwiceInOneStoreIsRefused() {
+		String groups = AMT_GROUPS.replace("]", ", {\"name\": \"amtv4\"}]");
+		IOException e = assertThrows(IOException.class, () -> DuckStore.parse(amtPack(groups, null)));
+		assertTrue(e.getMessage().contains("declares amtv4 twice"), e.getMessage());
+	}
+
+	@Test
+	void theDigestCoversDeclaredGroups() throws Exception {
+		// Rules decide which assertions a named group runs, so a store whose
+		// groups changed runs differently under the same request. Spelled out
+		// independently, as digestOf is: the publisher's store_digest appends
+		// exactly this section, and only when the store declares groups.
+		String plain = identified("amtv4", "2027.01.02", UUID_A, "aaaa");
+		String groups = """
+				[{"name": "amtv4", "includeStandaloneCategories": "amtv4"},
+				 {"name": "a-first", "excludeByPolicy": "p", "includeByPolicy": "p"}]""";
+		String policies = """
+				[{"name": "p", "assertionUuids": "%s"}]""".formatted(UUID_A);
+		DuckStore grouped = DuckStore.parse(declaring(plain, groups, policies));
+
+		String material = "\n--\ngroup\ta-first\texcludeByPolicy=p\tincludeByPolicy=p"
+				+ "\ngroup\tamtv4\tincludeStandaloneCategories=amtv4"
+				+ "\npolicy\tp\tassertionUuids=" + UUID_A;
+		String withoutGroups = digestOf(UUID_A, "aaaa");
+		assertEquals(withoutGroups, DuckStore.parse(plain).digest(),
+				"a store without groups keeps the digest it was published with");
+		assertEquals("sha256:" + sha256Hex(digestMaterial(UUID_A, "aaaa") + material), grouped.digest());
+
+		DuckStore changed = DuckStore.parse(declaring(plain,
+				groups.replace("\"amtv4\"}", "\"amtv4,mdrs\"}"), policies));
+		assertFalse(grouped.digest().equals(changed.digest()), "a changed rule is a changed store");
+		IOException e = assertThrows(IOException.class, () -> changed.identity(),
+				"and a store whose groups were edited after publication cannot claim its identity");
+		assertTrue(e.getMessage().contains("declares digest"), e.getMessage());
 	}
 }

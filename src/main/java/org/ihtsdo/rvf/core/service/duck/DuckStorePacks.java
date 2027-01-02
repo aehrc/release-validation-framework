@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.ihtsdo.rvf.importer.AssertionGroupingRules;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -63,6 +64,17 @@ import java.util.regex.Pattern;
  *     a refresh name a pack by its name alone, so two inputs sharing one could
  *     not be told apart - and a {@code requires} check would run against
  *     whichever was recorded last.
+ * <li><b>{@code groups} and {@code policies} union BY NAME; a redefinition is
+ *     refused, and so is a group naming a policy nothing declares.</b> A pack
+ *     may ADD a group - that is how {@code amtv4} reaches a server whose corpus
+ *     never heard of it - but a group is a rule over every assertion in the
+ *     merge, so redefining another pack's group or policy changes which of THAT
+ *     pack's assertions its users run, and nothing in the report would show it.
+ *     Identical repetition is fine, as for assertions. A policy reference that
+ *     resolves to nothing makes the rule silently select nothing by it, which
+ *     is the same quiet narrowing. A pack's assertions may still JOIN another
+ *     pack's group through their keywords, as they always could in a combined
+ *     corpus: that is the group's rule applied, not changed.
  * </ul>
  *
  * <p>Every refusal names the packs and the key, because a merge conflict is
@@ -231,9 +243,16 @@ public final class DuckStorePacks {
 		}
 
 		checkRequirements(packs, conflicts);
+		AssertionGroupingRules grouping = mergeGrouping(packs, conflicts);
 
 		if (!conflicts.isEmpty()) {
 			throw new ConflictException(conflicts);
+		}
+
+		out.remove("groups");
+		out.remove("policies");
+		if (grouping != null) {
+			DuckStore.writeGrouping(out, grouping);
 		}
 
 		ArrayNode tables = out.putArray("knownTables");
@@ -263,6 +282,79 @@ public final class DuckStorePacks {
 		}
 
 		return DuckStore.parse(out.toString());
+	}
+
+	/**
+	 * Every input's groups and policies, united by name; null when no input declares any, so a
+	 * merge of stores that predate groups still takes them from the corpus XML.
+	 */
+	private static AssertionGroupingRules mergeGrouping(List<Pack> packs, List<String> conflicts) {
+		Map<String, Map<String, String>> groups = new LinkedHashMap<>();
+		Map<String, String> groupOwners = new LinkedHashMap<>();
+		Map<String, Map<String, String>> policies = new LinkedHashMap<>();
+		Map<String, String> policyOwners = new LinkedHashMap<>();
+		boolean declared = false;
+		for (Pack pack : packs) {
+			AssertionGroupingRules rules = pack.store().grouping().orElse(null);
+			if (rules == null) {
+				continue;
+			}
+			declared = true;
+			unite("group", rules.groups(), pack, groups, groupOwners, conflicts);
+			unite("policy", rules.policies(), pack, policies, policyOwners, conflicts);
+		}
+		if (!declared) {
+			return null;
+		}
+		groups.forEach((name, rule) -> {
+			for (String policy : AssertionGroupingRules.policiesReferencedBy(rule)) {
+				if (!policies.containsKey(policy)) {
+					conflicts.add("group " + name + ", declared by " + groupOwners.get(name)
+							+ ", names policy " + policy + ", which nothing in this merge declares"
+							+ " - the group would silently select nothing by it");
+				}
+			}
+		});
+		return AssertionGroupingRules.of(groups, policies);
+	}
+
+	private static void unite(String kind, Map<String, Map<String, String>> incoming, Pack pack,
+			Map<String, Map<String, String>> into, Map<String, String> owners, List<String> conflicts) {
+		incoming.forEach((name, definition) -> {
+			Map<String, String> existing = into.putIfAbsent(name, definition);
+			owners.putIfAbsent(name, pack.label());
+			if (existing != null && !existing.equals(definition)) {
+				conflicts.add(kind + " " + name + " is defined differently by " + owners.get(name)
+						+ " and " + pack.label() + " (" + difference(existing, definition)
+						+ ") - a pack may add a " + kind + ", not redefine one another pack declares,"
+						+ " because that changes which of the other pack's assertions its users run");
+			}
+		});
+	}
+
+	/**
+	 * Which attributes differ, each value shortened: a policy's uuid list runs to thousands of
+	 * characters, and a refusal that prints it whole buries the one attribute that matters.
+	 */
+	private static String difference(Map<String, String> earlier, Map<String, String> later) {
+		List<String> out = new ArrayList<>();
+		Set<String> keys = new java.util.TreeSet<>(earlier.keySet());
+		keys.addAll(later.keySet());
+		for (String key : keys) {
+			String a = earlier.get(key);
+			String b = later.get(key);
+			if (!java.util.Objects.equals(a, b)) {
+				out.add(key + ": " + shorten(a) + " vs " + shorten(b));
+			}
+		}
+		return String.join("; ", out);
+	}
+
+	private static String shorten(String value) {
+		if (value == null) {
+			return "absent";
+		}
+		return "'" + (value.length() > 80 ? value.substring(0, 77) + "..." : value) + "'";
 	}
 
 	/** {@code key -> label} for every key, all owned by {@code pack}. */

@@ -136,9 +136,10 @@ class DuckAssertionSourceTest {
 		// getAssertionGroupsByNames skips names it cannot find, so a run against
 		// a misspelled group reports zero findings and passes. Matched here
 		// rather than fixed, because diverging would be a second behaviour to
-		// explain; populatedGroupNames is what makes it diagnosable.
+		// explain; declaredGroupNames is what makes it diagnosable.
 		assertEquals(List.of(), source().getAssertionsInGroups(List.of("NoSuchEdition")));
-		assertTrue(source().populatedGroupNames().contains("AustralianEdition"));
+		assertTrue(source().declaredGroupNames().contains("AustralianEdition"));
+		assertFalse(source().declaredGroupNames().contains("NoSuchEdition"));
 	}
 
 	@Test
@@ -197,6 +198,32 @@ class DuckAssertionSourceTest {
 		assertTrue(source.groupsOf(UUID.fromString("994b5ff0-79b9-11e1-b0c4-0800200c9a66"))
 				.contains("stated-relationships-release-validation"),
 				"a group without that exclusion still selects it");
+	}
+
+	@Test
+	void aStoreThatDeclaresItsGroupsUsesThemAndNotTheCorpusFiles() throws IOException {
+		// A pack carries its groups so that no corpus has to know about it. The
+		// store's declaration is the whole answer: the corpus path here does not
+		// even exist, and the XML below - which declares other groups - is ignored.
+		DuckStore store = DuckStore.parse(STORE.replace(" \"assertions\": {",
+				" \"groups\": [{\"name\": \"AustralianEdition\", \"excludeByPolicy\": \"stated-relationship\","
+						+ " \"includeStandaloneCategories\": \"file-centric-validation,AU\"},"
+						+ " {\"name\": \"empty-here\"}],\n"
+						+ " \"policies\": [{\"name\": \"stated-relationship\","
+						+ " \"assertionUuids\": \"994b5ff0-79b9-11e1-b0c4-0800200c9a66\"}],\n"
+						+ " \"assertions\": {"));
+
+		DuckAssertionSource fromPath = DuckAssertionSource.from(store, Path.of("no-such-corpus"));
+		DuckAssertionSource fromStreams = DuckAssertionSource.from(store, stream(GROUPS), stream(POLICIES));
+
+		for (DuckAssertionSource source : List.of(fromPath, fromStreams)) {
+			assertEquals(List.of("AustralianEdition", "empty-here"), List.copyOf(source.declaredGroupNames()));
+			assertEquals(List.of("33333333-3333-3333-3333-333333333333"),
+					source.getAssertionsInGroups(List.of("AustralianEdition")).stream()
+							.map(a -> a.getUuid().toString()).toList());
+			assertTrue(source.getAssertionsInGroups(List.of("empty-here")).isEmpty(),
+					"declared and empty: it exists, and selects nothing");
+		}
 	}
 
 	private static DuckAssertionSource source() throws IOException {

@@ -29,7 +29,6 @@ import org.springframework.util.CollectionUtils;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
@@ -1228,9 +1227,8 @@ public class DuckDbValidationService implements SqlAssertionValidationService {
 	}
 
 	private DuckAssertionSource assertionSource(DuckStore store) {
-		try (InputStream groups = Files.newInputStream(Path.of(corpusRoot, "groups.xml"));
-				InputStream policies = Files.newInputStream(Path.of(corpusRoot, "policies.xml"))) {
-			return DuckAssertionSource.from(store, groups, policies);
+		try {
+			return DuckAssertionSource.from(store, Path.of(corpusRoot));
 		} catch (IOException e) {
 			// Fatal rather than an empty source: with no grouping files every
 			// requested group resolves to nothing, and a run over zero

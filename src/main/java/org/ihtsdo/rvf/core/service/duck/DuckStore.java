@@ -2,6 +2,9 @@ package org.ihtsdo.rvf.core.service.duck;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.ihtsdo.rvf.importer.AssertionGroupingRules;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -48,8 +51,12 @@ public final class DuckStore {
 
 	private final JsonNode root;
 
-	private DuckStore(JsonNode root) {
+	/** What the store's {@code groups} and {@code policies} declare; null when it declares neither. */
+	private final AssertionGroupingRules grouping;
+
+	private DuckStore(JsonNode root, AssertionGroupingRules grouping) {
 		this.root = root;
+		this.grouping = grouping;
 	}
 
 	public static DuckStore read(Path storeFile) throws IOException {
@@ -68,7 +75,112 @@ public final class DuckStore {
 					+ " is not supported (expected " + SUPPORTED_FORMAT_VERSION + ")");
 		}
 		checkTableColumns(root.path("tableColumns"));
-		return new DuckStore(root);
+		return new DuckStore(root, readGrouping(root));
+	}
+
+	/**
+	 * The {@code groups} and {@code policies} sections, or null for a store with neither.
+	 *
+	 * <p>Optional sections, so {@code formatVersion} stays 1 and every store published before them
+	 * still loads: a store without them takes its groups from the corpus's {@code groups.xml}, as
+	 * every store did. The converse - a store WITH them read by a runtime that predates them - is
+	 * not silent either: a group only the store declares is unknown to that runtime, so a run
+	 * asking for it is refused with 412 (shown against the 2026-12 production code), and used as
+	 * a base store its identity fails, because that runtime recomputes the digest without the
+	 * groups.
+	 *
+	 * <p>Each entry is the XML element's attributes as a JSON object, {@code name} included:
+	 * <pre>"groups": [{"name": "amtv4", "includeStandaloneCategories": "amtv4"}]</pre>
+	 * An attribute this runtime does not read is refused rather than ignored - see
+	 * {@link AssertionGroupingRules#of}.
+	 */
+	private static AssertionGroupingRules readGrouping(JsonNode root) throws IOException {
+		JsonNode groups = root.path("groups");
+		JsonNode policies = root.path("policies");
+		if (groups.isMissingNode() && policies.isMissingNode()) {
+			return null;
+		}
+		try {
+			return AssertionGroupingRules.of(definitions("groups", groups),
+					definitions("policies", policies));
+		} catch (IllegalArgumentException e) {
+			throw new IOException("the store's group declarations cannot be read: " + e.getMessage(), e);
+		}
+	}
+
+	private static Map<String, Map<String, String>> definitions(String section, JsonNode array)
+			throws IOException {
+		Map<String, Map<String, String>> out = new LinkedHashMap<>();
+		if (array.isMissingNode()) {
+			return out;
+		}
+		if (!array.isArray()) {
+			throw new IOException("the store's " + section + " is not an array");
+		}
+		for (JsonNode entry : array) {
+			if (!entry.isObject() || !entry.path("name").isTextual()) {
+				throw new IOException("the store's " + section + " has an entry that is not an object "
+						+ "with a name: " + entry);
+			}
+			String name = entry.path("name").asText();
+			Map<String, String> attributes = new LinkedHashMap<>();
+			List<String> fields = new ArrayList<>();
+			entry.fieldNames().forEachRemaining(fields::add);
+			for (String field : fields) {
+				if (field.equals("name")) {
+					continue;
+				}
+				if (!entry.path(field).isTextual()) {
+					throw new IOException("the store's " + section + " entry " + name + " declares "
+							+ field + " as " + entry.path(field) + ", not a string");
+				}
+				attributes.put(field, entry.path(field).asText());
+			}
+			if (out.put(name, attributes) != null) {
+				throw new IOException("the store's " + section + " declares " + name + " twice");
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * The groups and policies this store declares, empty for a store that declares none - one
+	 * published before packs could, or one whose groups live in a corpus's {@code groups.xml}.
+	 *
+	 * <p>A merged store declares the union of what its packs declared, the base's corpus XML
+	 * included; see {@link DuckStorePacks#merge}.
+	 */
+	public Optional<AssertionGroupingRules> grouping() {
+		return Optional.ofNullable(grouping);
+	}
+
+	/**
+	 * This store, declaring {@code rules} as its groups and policies.
+	 *
+	 * <p>For a base store published before stores carried groups: its groups are the corpus's
+	 * {@code groups.xml}, and attaching them lets a merge treat them exactly like any pack's -
+	 * including refusing a pack that redefines one. The store's own identity block is carried
+	 * unchanged, so take {@link #identity()} from the store BEFORE attaching: the digest it
+	 * declares does not cover groups it never had.
+	 */
+	public DuckStore withGrouping(AssertionGroupingRules rules) {
+		ObjectNode copy = (ObjectNode) root.deepCopy();
+		writeGrouping(copy, rules);
+		return new DuckStore(copy, rules);
+	}
+
+	/** Writes {@code rules} into a store's JSON as its {@code groups} and {@code policies}. */
+	static void writeGrouping(ObjectNode store, AssertionGroupingRules rules) {
+		writeDefinitions(store.putArray("groups"), rules.groups());
+		writeDefinitions(store.putArray("policies"), rules.policies());
+	}
+
+	private static void writeDefinitions(ArrayNode array, Map<String, Map<String, String>> definitions) {
+		definitions.forEach((name, attributes) -> {
+			ObjectNode entry = array.addObject();
+			entry.put("name", name);
+			attributes.forEach(entry::put);
+		});
 	}
 
 	private static final Pattern IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z0-9_]*");
@@ -168,6 +280,13 @@ public final class DuckStore {
 	 * </ol>
 	 * A sql hash is the sha256 of the statements' own sha256s joined by newlines.
 	 *
+	 * <p>A store that declares groups adds a fifth section: per group, then per policy, each
+	 * sorted by name, {@code group|policy \t name} followed by {@code \t key=value} for each
+	 * attribute sorted by key. Group rules decide which assertions a named group RUNS, so two
+	 * stores with the same SQL and different rules run different things for the same request.
+	 * The section is absent - not empty - for a store without groups, so every store published
+	 * before groups existed keeps the digest it was published with.
+	 *
 	 * <p>Over identities rather than the serialised store, so key order,
 	 * indentation and a later added field cannot change it. Over the compiled
 	 * statements and ports, not only the source hashes, because those are what
@@ -206,7 +325,28 @@ public final class DuckStore {
 				+ "\n--\n" + String.join("\n", prerequisites)
 				+ "\n--\n" + sqlHash(root.path("ports"))
 				+ "\n--\n" + String.join("\n", tableLines);
+		if (grouping != null) {
+			material += "\n--\n" + String.join("\n", groupingLines(grouping));
+		}
 		return "sha256:" + sha256Hex(material);
+	}
+
+	/** The fifth digest section; the publisher's {@code grouping_lines} reproduces it. */
+	private static List<String> groupingLines(AssertionGroupingRules rules) {
+		List<String> lines = new ArrayList<>();
+		definitionLines(lines, "group", rules.groups());
+		definitionLines(lines, "policy", rules.policies());
+		return lines;
+	}
+
+	private static void definitionLines(List<String> lines, String kind,
+			Map<String, Map<String, String>> definitions) {
+		for (String name : new TreeSet<>(definitions.keySet())) {
+			StringBuilder line = new StringBuilder(kind).append('\t').append(name);
+			// Attribute maps are already sorted by key - AssertionGroupingRules keeps them so.
+			definitions.get(name).forEach((key, value) -> line.append('\t').append(key).append('=').append(value));
+			lines.add(line.toString());
+		}
 	}
 
 	/** sha256 over a statement list, order-sensitive: the hashes of each, joined. */

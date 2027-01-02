@@ -3,13 +3,6 @@ package org.ihtsdo.rvf.importer;
 import org.ihtsdo.rvf.core.data.model.Assertion;
 import org.ihtsdo.rvf.core.data.model.AssertionGroup;
 import org.ihtsdo.rvf.core.service.AssertionService;
-import org.jdom2.Document;
-import org.jdom2.Element;
-import org.jdom2.JDOMException;
-import org.jdom2.filter.ElementFilter;
-import org.jdom2.input.SAXBuilder;
-import org.jdom2.xpath.XPathExpression;
-import org.jdom2.xpath.XPathFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -68,7 +60,7 @@ public class AssertionGroupImporter {
     private Map<String, List<String>> manifestPolicyUuids = Map.of();
     private Map<String, List<String>> manifestPolicyTextPhrases = Map.of();
     private Map<String, List<List<String>>> manifestPolicyCategoryCentrePairs = Map.of();
-    private List<Element> manifestGroupElements = List.of();
+    private Map<String, Map<String, String>> manifestGroups = Map.of();
     /** Keyword tokens treated as default "category" dimensions for standalone and centre matching. */
     private final List<String> defaultStandaloneCategories = List.of("file-centric-validation", "component-centric-validation", "release-type-validation");
 
@@ -88,12 +80,7 @@ public class AssertionGroupImporter {
      * @param policiesInputStream {@link AssertionGroupingXml#POLICIES_RESOURCE_FILENAME} content
      */
     public void importAssertionGroups(InputStream groupsInputStream, InputStream policiesInputStream) {
-        manifestPolicyUuids = new HashMap<>();
-        manifestPolicyTextPhrases = new HashMap<>();
-        manifestPolicyCategoryCentrePairs = new HashMap<>();
-        manifestGroupElements = List.of();
-        loadPoliciesConfiguration(policiesInputStream);
-        loadGroupsConfiguration(groupsInputStream);
+        load(AssertionGroupingRules.fromXml(groupsInputStream, policiesInputStream));
         importAssertionGroupsCore();
     }
 
@@ -112,108 +99,54 @@ public class AssertionGroupImporter {
      */
     public Map<String, Set<String>> resolveGroups(InputStream groupsInputStream,
             InputStream policiesInputStream, Collection<Assertion> assertions) {
-        manifestPolicyUuids = new HashMap<>();
-        manifestPolicyTextPhrases = new HashMap<>();
-        manifestPolicyCategoryCentrePairs = new HashMap<>();
-        manifestGroupElements = List.of();
-        loadPoliciesConfiguration(policiesInputStream);
-        loadGroupsConfiguration(groupsInputStream);
-        if (manifestGroupElements.isEmpty()) {
+        return resolveGroups(AssertionGroupingRules.fromXml(groupsInputStream, policiesInputStream), assertions);
+    }
+
+    /**
+     * As {@link #resolveGroups(InputStream, InputStream, Collection)}, for definitions already
+     * parsed - from the corpus XML, or declared by assertion packs and merged.
+     *
+     * @return assertion uuid to the set of group names containing it
+     */
+    public Map<String, Set<String>> resolveGroups(AssertionGroupingRules rules,
+            Collection<Assertion> assertions) {
+        load(rules);
+        if (manifestGroups.isEmpty()) {
             throw new IllegalStateException(AssertionGroupingXml.GROUPS_RESOURCE_FILENAME
                     + " must define <assertionGroupingStrategy> with one or more <group> elements.");
         }
         Map<String, Set<String>> out = new LinkedHashMap<>();
         for (Assertion assertion : assertions) {
             Set<String> groups = new LinkedHashSet<>();
-            for (Element group : manifestGroupElements) {
-                if (assertionMatchesGroupRule(assertion, group)) {
-                    groups.add(group.getAttributeValue(AssertionGroupingXml.ATTR_NAME));
+            manifestGroups.forEach((name, rule) -> {
+                if (assertionMatchesGroupRule(assertion, rule)) {
+                    groups.add(name);
                 }
-            }
+            });
             out.put(assertion.getUuid().toString(), groups);
         }
         return out;
     }
 
-    private SAXBuilder createSecureSaxBuilder() {
-        SAXBuilder saxBuilder = new SAXBuilder();
-        saxBuilder.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        return saxBuilder;
-    }
-
-    private void loadPoliciesConfiguration(InputStream policiesInputStream) {
-        if (policiesInputStream == null) {
-            return;
-        }
-        try {
-            Document doc = createSecureSaxBuilder().build(policiesInputStream);
-            Element policyValuesEl = doc.getRootElement();
-            if (!AssertionGroupingXml.POLICY_VALUES_ELEMENT.equals(policyValuesEl.getName())) {
-                XPathFactory xpf = XPathFactory.instance();
-                String expr = "//" + AssertionGroupingXml.POLICY_VALUES_ELEMENT;
-                XPathExpression<Element> path = xpf.compile(expr, new ElementFilter(AssertionGroupingXml.POLICY_VALUES_ELEMENT));
-                List<Element> found = path.evaluate(doc);
-                if (found.isEmpty()) {
-                    LOGGER.warn("No {} element in {}", AssertionGroupingXml.POLICY_VALUES_ELEMENT,
-                            AssertionGroupingXml.POLICIES_RESOURCE_FILENAME);
-                    return;
-                }
-                policyValuesEl = found.get(0);
-            }
-            loadPoliciesFromElement(policyValuesEl);
-        } catch (JDOMException | IOException e) {
-            LOGGER.warn("Failed to parse policies from {}: {}", AssertionGroupingXml.POLICIES_RESOURCE_FILENAME, e.getMessage());
-        }
-    }
-
-    private void loadPoliciesFromElement(Element policyValuesEl) {
-        for (Element policy : policyValuesEl.getChildren(AssertionGroupingXml.POLICY_ELEMENT)) {
-            String name = policy.getAttributeValue(AssertionGroupingXml.ATTR_NAME);
-            if (name == null || name.isBlank()) {
-                continue;
-            }
-            String uuids = policy.getAttributeValue(AssertionGroupingXml.ATTR_ASSERTION_UUIDS);
-            if (uuids != null && !uuids.isBlank()) {
+    private void load(AssertionGroupingRules rules) {
+        manifestPolicyUuids = new HashMap<>();
+        manifestPolicyTextPhrases = new HashMap<>();
+        manifestPolicyCategoryCentrePairs = new HashMap<>();
+        rules.policies().forEach((name, policy) -> {
+            String uuids = policy.get(AssertionGroupingXml.ATTR_ASSERTION_UUIDS);
+            if (uuids != null) {
                 manifestPolicyUuids.put(name, parseCommaUuidList(uuids));
             }
-            String textPhrases = policy.getAttributeValue(AssertionGroupingXml.ATTR_ASSERTION_TEXT_PHRASES);
-            if (textPhrases != null && !textPhrases.isBlank()) {
+            String textPhrases = policy.get(AssertionGroupingXml.ATTR_ASSERTION_TEXT_PHRASES);
+            if (textPhrases != null) {
                 manifestPolicyTextPhrases.put(name, parsePipeSeparatedPhrases(textPhrases));
             }
-            String categoryCentrePairs = policy.getAttributeValue(AssertionGroupingXml.ATTR_CATEGORY_WITH_CENTRE_PAIRS);
-            if (categoryCentrePairs != null && !categoryCentrePairs.isBlank()) {
+            String categoryCentrePairs = policy.get(AssertionGroupingXml.ATTR_CATEGORY_WITH_CENTRE_PAIRS);
+            if (categoryCentrePairs != null) {
                 manifestPolicyCategoryCentrePairs.put(name, parseCategoryWithCentrePairs(categoryCentrePairs));
             }
-        }
-    }
-
-    private void loadGroupsConfiguration(InputStream groupsInputStream) {
-        if (groupsInputStream == null) {
-            return;
-        }
-        try {
-            Document doc = createSecureSaxBuilder().build(groupsInputStream);
-            XPathFactory xpf = XPathFactory.instance();
-            String stratExpr = "//" + AssertionGroupingXml.STRATEGY_ELEMENT;
-            XPathExpression<Element> stratPath = xpf.compile(stratExpr, new ElementFilter(AssertionGroupingXml.STRATEGY_ELEMENT));
-            List<Element> strategies = stratPath.evaluate(doc);
-            if (strategies.isEmpty()) {
-                LOGGER.warn("No {} element in {}", AssertionGroupingXml.STRATEGY_ELEMENT,
-                        AssertionGroupingXml.GROUPS_RESOURCE_FILENAME);
-                return;
-            }
-            Element strategy = strategies.get(0);
-            List<Element> groups = new ArrayList<>();
-            for (Element g : strategy.getChildren(AssertionGroupingXml.GROUP_ELEMENT)) {
-                String gn = g.getAttributeValue(AssertionGroupingXml.ATTR_NAME);
-                if (gn != null && !gn.isBlank()) {
-                    groups.add(g);
-                }
-            }
-            manifestGroupElements = groups;
-        } catch (JDOMException | IOException e) {
-            LOGGER.warn("Failed to parse groups from {}: {}", AssertionGroupingXml.GROUPS_RESOURCE_FILENAME, e.getMessage());
-        }
+        });
+        manifestGroups = rules.groups();
     }
 
     /** Splits a comma-separated UUID list from manifest policy definitions. */
@@ -292,8 +225,8 @@ public class AssertionGroupImporter {
      * any remaining token from the group list that appears in assertion keywords (excluding default
      * categories from both sides for the overlap pass) yields a match.
      */
-    private boolean matchesIncludeStandaloneCategories(Assertion assertion, Element group) {
-        String includeStandaloneCategoriesCsv = group.getAttributeValue(AssertionGroupingXml.ATTR_INCLUDE_STANDALONE_CATEGORIES);
+    private boolean matchesIncludeStandaloneCategories(Assertion assertion, Map<String, String> group) {
+        String includeStandaloneCategoriesCsv = group.get(AssertionGroupingXml.ATTR_INCLUDE_STANDALONE_CATEGORIES);
         if (includeStandaloneCategoriesCsv == null || includeStandaloneCategoriesCsv.isBlank()) {
             return false;
         }
@@ -406,15 +339,15 @@ public class AssertionGroupImporter {
     }
 
     /**
-     * Whether {@code assertion} belongs in the group described by {@code group}'s XML attributes:
+     * Whether {@code assertion} belongs in the group described by {@code group}'s rule attributes:
      * exclusions first, then {@code includeByPolicy} and {@code includeStandaloneCategories}.
      */
-    private boolean assertionMatchesGroupRule(Assertion assertion, Element group) {
-        if (violatesExcludeByPolicy(assertion, group.getAttributeValue(AssertionGroupingXml.ATTR_EXCLUDE_BY_POLICY), group.getAttributeValue(AssertionGroupingXml.ATTR_EXCLUDE_CATEGORIES))) {
+    private boolean assertionMatchesGroupRule(Assertion assertion, Map<String, String> group) {
+        if (violatesExcludeByPolicy(assertion, group.get(AssertionGroupingXml.ATTR_EXCLUDE_BY_POLICY), group.get(AssertionGroupingXml.ATTR_EXCLUDE_CATEGORIES))) {
             return false;
         }
 
-        String includeByPolicyCsv = group.getAttributeValue(AssertionGroupingXml.ATTR_INCLUDE_BY_POLICY);
+        String includeByPolicyCsv = group.get(AssertionGroupingXml.ATTR_INCLUDE_BY_POLICY);
         if (StringUtils.hasLength(includeByPolicyCsv) && matchesIncludeByPolicy(assertion, includeByPolicyCsv)) {
             return true;
         }
@@ -430,7 +363,7 @@ public class AssertionGroupImporter {
      * @throws IllegalStateException if no group definitions were loaded from the manifest
      */
     private void importAssertionGroupsCore() {
-        if (manifestGroupElements.isEmpty()) {
+        if (manifestGroups.isEmpty()) {
             throw new IllegalStateException(AssertionGroupingXml.GROUPS_RESOURCE_FILENAME
                     + " must define <assertionGroupingStrategy> with one or more <group> elements.");
         }
@@ -445,7 +378,7 @@ public class AssertionGroupImporter {
             existingGroups.add(group.getName());
         }
 
-        List<String> allGroupNames = manifestGroupElements.stream().map(ge -> ge.getAttributeValue(AssertionGroupingXml.ATTR_NAME)).collect(Collectors.toCollection(ArrayList::new));
+        List<String> allGroupNames = new ArrayList<>(manifestGroups.keySet());
 
         for (String groupName : allGroupNames) {
             if (!existingGroups.contains(groupName)) {
@@ -460,11 +393,8 @@ public class AssertionGroupImporter {
         Set<String> nameSet = new LinkedHashSet<>(allGroupNames);
         allGroups = allGroups.stream().filter(ag -> nameSet.contains(ag.getName())).collect(Collectors.toList());
 
-        Map<String, Element> groupDefByName = manifestGroupElements.stream()
-                .collect(Collectors.toMap(ge -> ge.getAttributeValue(AssertionGroupingXml.ATTR_NAME), ge -> ge, (a, b) -> a));
-
         for (AssertionGroup group : allGroups) {
-            Element def = groupDefByName.get(group.getName());
+            Map<String, String> def = manifestGroups.get(group.getName());
             if (def == null) {
                 LOGGER.warn("Missing <group> definition for name {}", group.getName());
                 continue;
