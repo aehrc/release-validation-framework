@@ -108,9 +108,14 @@ env:
 # like any other change. A channel only makes it possible to ASK for something
 # else, per run.
 #
+# `index` is a file on a branch, read through the GitHub contents API, NOT a
+# release asset: publish-pack.yml rewrites the index on every publish, and a
+# replaced release asset gets a new id, so an asset URL stops resolving at the
+# next publish. The engine sends the contents API the Accept header it needs.
+#
 # assertionChannels:
 #   - name: amtv4
-#     index: "https://api.github.com/repos/aehrc/rvf/releases/assets/<index asset id>"
+#     index: "https://api.github.com/repos/aehrc/rvf/contents/amtv4-index.json?ref=pack-index"
 #     packs: amtv4
 #     tokenSecret:
 #       name: rvf-assertion-pack-tokens

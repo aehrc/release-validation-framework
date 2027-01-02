@@ -664,3 +664,149 @@ A PAT with `Contents: read` on `aehrc/rvf`, in a Secret the chart can name.
 never from the URL, so the token has to exist somewhere the pod can read: one
 key under the deployment's existing Vault path, surfaced as
 `rvf-assertion-pack-tokens`.
+
+## Packs declare their own groups, 2027-01-02
+
+**Why the 2026-09-17 pin was rolled back.** The nightly asked for `amtv4` and
+got HTTP 412. All 586 assertions had loaded with the right digests, but a pack
+carried assertions and their keywords and nothing else: group DECLARATIONS came
+only from the corpus's `groups.xml`, and with the pin in place the corpus was
+the image's, which has never heard of `amtv4`. So the pack could only ever be
+used on top of a staged corpus whose `groups.xml` already declared its group -
+and on top of the staged store the merge refused it. The pack mechanism could
+not replace the hand-staged corpus at all.
+
+**The store format.** Two optional sections, each an array of the XML
+element's attributes, `name` included:
+
+    "groups":   [{"name": "amtv4", "includeStandaloneCategories": "amtv4"}],
+    "policies": [{"name": "...", "assertionUuids": "..."}]
+
+`formatVersion` stays 1. A store without them - every store published before,
+the bundled one included - still loads and takes its groups from the corpus's
+`groups.xml`/`policies.xml` exactly as before. Attributes are the ones
+`AssertionGroupImporter` reads; anything else is refused at load and at publish,
+for the same reason as an unknown `requires` key. Published with
+`publish_store.py --groups corpus/groups.xml [--policies policies.xml]`, which
+`publish-pack.yml` now passes for the group `amt_wire.py` writes.
+
+**The digest covers them**, as a fifth section present only when the store
+declares groups, so no existing store's identity changed. A rule decides which
+assertions a named group runs: the same SQL under a different rule is a
+different store.
+
+**The merge** (`DuckStorePacks.merge`) unions groups and policies BY NAME:
+
+| case | outcome |
+|---|---|
+| a pack adds a group no one else declares | added |
+| the same name, identical definition | fine - a combined-corpus pack restates the base's |
+| the same name, a different definition | **refused**, naming both packs and the attributes that differ |
+| a group names a policy nothing in the merge declares | **refused** - the rule would silently select nothing by it |
+
+A pack's assertions may still JOIN another pack's group through their keywords,
+as they always could in a combined corpus - that is the rule applied, not
+changed. What a pack may not do is change the rule, because that changes which
+of the OTHER pack's assertions its users run.
+
+**The base's groups are the corpus's.** The bundled store declares none, so
+before merging, `DuckAssertionService` attaches the corpus's `groups.xml` and
+`policies.xml` to the base as its declarations. Without that, a merged store
+declaring only `amtv4` would replace every international group. The base's
+identity is taken before attaching: its digest never covered groups.
+
+**Lookup serves declared groups, empty or not.** `getAssertionGroupByName` used
+to answer only for a group that selected at least one assertion, so
+`loinc-authoring` - declared in `groups.xml` with no rule - was refused with 412
+on DuckDB while MySQL, which creates every declared group, accepted it. An
+undeclared group is still unknown and still 412, now with the message in the
+body (it used to arrive empty). `GET /groups` lists declared groups, as MySQL
+does.
+
+**A per-run pin is checked against its own corpus.** `/run-post` and
+`/run-post-via-s3` check groups against the corpus the run will execute, pins
+included, so `amtv4@<version>` on a deployment serving no amtv4 is accepted when
+that version declares the group. The corpus is built exactly as the worker
+builds it and cached by pin set. A pin that cannot be resolved is now a 400 at
+submission rather than a failure on the worker.
+
+**Proven end to end** on the AMT fixture (`SnomedCT_RegressionTest_20130731`
+over `_20130131`), groups `amtv4 AustralianEdition file-centric-validation
+component-centric-validation release-type-validation loinc-authoring`:
+
+    staged  rvf.duck.store = combined store (588), corpus = combined, amtv4 in its groups.xml
+    pack    bundled store (362) + amtv4 pack (226, declares amtv4), corpus = the image's
+
+    staged  COMPLETE run=504 failures=442 warnings=2 incomplete=0
+    pack    COMPLETE run=504 failures=442 warnings=2 incomplete=0
+    453 SQL assertions each, 226 of them amtv4; every assertion agrees on
+    status, failure count and its first 100 instances
+
+The same pack on the current production code answers 412 for `amtv4` and for
+`loinc-authoring`; on this code, 201.
+
+### Cutting over
+
+0. Production's channel index (asset `567877996`) is a 404, so no
+   `amtv4@<version>` resolves there (next section). Until step 3, the current
+   asset `898862918` works on the current image. Its id holds unless the OLD
+   workflow publishes again (the new one no longer touches it), but it lists
+   nothing published after 2026.12.17.1.
+1. Merge the engine change; deploy the image. It reads the index at its fixed
+   address; an older image gets 415 from that address.
+2. Merge the publisher (`rvf-duck`) and then the workflow (`main`) changes in
+   `aehrc/rvf` - the workflow passes `--groups`, which an older publisher
+   rejects. Dispatch `publish-pack.yml`; the summary must show `declares
+   groups: amtv4`.
+3. In the deployment's values, in ONE change: remove
+   `env.assertionResourceLocalPath` and both `RVF_DUCK_STORE` entries, set
+   `assertionPacks` to the new version, and set the channel's `index` to the
+   fixed address (the publish in step 2 creates the `pack-index` branch). The
+   pin and the staged overlay remain mutually exclusive, so they must not
+   coexist for even one sync.
+4. `GET /assertions/packs` shows `international` and `amtv4`; `GET /groups`
+   shows `amtv4` with its assertion count. The nightly's SQL floor is unchanged:
+   the merged corpus is the same 588 assertions the staged store held.
+
+## The channel index has a fixed address, 2027-01-02
+
+**What was wrong.** `publish-pack.yml` kept the index as the asset of a release
+tagged `amtv4-index` and replaced it on every publish with `gh release upload
+--clobber`, under a comment saying the URL never changes. It does: a release
+asset cannot be rewritten in place, so `--clobber` deletes it and uploads a new
+one with a new id. Deployments name the index by that id
+(`.../releases/assets/567877996`), which has answered 404 since the 2026-12-18
+publish, so every `amtv4@<version>` pin failed to resolve.
+
+**Where it lives now.** A file on the `pack-index` branch of `aehrc/rvf`,
+committed by the workflow, read through the contents API:
+
+    https://api.github.com/repos/aehrc/rvf/contents/amtv4-index.json?ref=pack-index
+
+A branch name and a path are the address, so republishing adds a commit and the
+URL stays. Same host as the packs, so the channel needs no `allowedHosts`; same
+token (`Contents: read`); served fresh (`max-age=60`, private).
+
+**The one engine change is the Accept header.** The contents API returns the
+file only for `application/vnd.github.raw`: `application/octet-stream` is a 415,
+and no Accept returns metadata. A release asset is the reverse, returning the
+bytes only for `application/octet-stream` and metadata for anything else,
+lists and q-values included. Both were checked against `api.github.com`, and no
+single header works for both. `AssertionPackFetcher.acceptFor` therefore sends
+`vnd.github.raw` to a `/repos/{owner}/{repo}/contents/...` path and
+octet-stream to everything else.
+
+Considered and not taken:
+
+| option | why not |
+|---|---|
+| keep the release, update the asset in place | the API cannot; it only renames or relabels an asset |
+| `/releases/tags/amtv4-index`, resolved by the engine | the engine would have to parse release metadata to find an asset: GitHub release logic inside the fetcher, for an address the contents API already gives |
+| `github.com/.../releases/download/amtv4-index/amtv4-index.json` | 404 with a token on a private repository |
+| `raw.githubusercontent.com/aehrc/rvf/pack-index/amtv4-index.json` | works with the bearer token and needs no Accept change, but it is CDN-cached (`max-age=300`), so a version just published would not resolve for up to five minutes. It is also a different host from the packs, so every channel would need `allowedHosts: api.github.com`, which the chart does not render |
+
+**The bogus `index` version.** `pack_index.py` listed every release tagged
+`amtv4-*`, the index's own release included, so the index offered a version
+called `index` with 0 assertions. A release now counts only if its asset is a
+pack (it has a `pack` section). The old `amtv4-index` release is no longer
+written and can be deleted once no deployment names it.

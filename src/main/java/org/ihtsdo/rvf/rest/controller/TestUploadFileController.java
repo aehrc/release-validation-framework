@@ -13,6 +13,7 @@ import org.ihtsdo.rvf.core.service.AssertionService;
 import org.ihtsdo.rvf.core.service.ValidationRunner;
 import org.ihtsdo.rvf.core.service.config.ValidationRunConfig;
 import org.ihtsdo.rvf.core.service.duck.AssertionPackChannels;
+import org.ihtsdo.rvf.core.service.duck.DuckStorePacks;
 import org.ihtsdo.rvf.core.service.structure.listing.ManifestFile;
 import org.ihtsdo.rvf.core.service.structure.resource.ResourceProvider;
 import org.ihtsdo.rvf.core.service.structure.resource.TextFileResourceProvider;
@@ -293,18 +294,18 @@ public class TestUploadFileController {
 				.setUsername(username)
 				.setAuthenticationToken(authenticationToken);
 
+		ResponseEntity<Map<String, String>> refused = refuseUnknownGroups(vrConfig);
+		if (refused != null) {
+			return refused;
+		}
 		// Before we start running, ensure that we've made our mark in the storage location
 		// Init will fail if we can't write the "running" state to storage
 		final Map<String, String> responseMap = new HashMap<>();
-		if (isAssertionGroupsValid(vrConfig.getGroupsList(), responseMap)) {
-			// Queue incoming validation request
-			queueManager.queueValidationRequest(vrConfig, responseMap);
-			URI uri = createResultURI(runId, storageLocation, uriComponentsBuilder);
-			LOGGER.info("RVF result url:{}", uri.toURL());
-			return ResponseEntity.created(uri).body(responseMap);
-		} else {
-			return new ResponseEntity<>(HttpStatus.PRECONDITION_FAILED);
-		}
+		// Queue incoming validation request
+		queueManager.queueValidationRequest(vrConfig, responseMap);
+		URI uri = createResultURI(runId, storageLocation, uriComponentsBuilder);
+		LOGGER.info("RVF result url:{}", uri.toURL());
+		return ResponseEntity.created(uri).body(responseMap);
 	}
 
 	@PostMapping(value = "/run-post-via-s3")
@@ -392,21 +393,45 @@ public class TestUploadFileController {
 				.setUsername(username)
 				.setAuthenticationToken(authenticationToken);
 
+		ResponseEntity<Map<String, String>> refused = refuseUnknownGroups(vrConfig);
+		if (refused != null) {
+			return refused;
+		}
 		// Before we start running, ensure that we've made our mark in the storage location
 		// Init will fail if we can't write the "running" state to storage
 		final Map<String, String> responseMap = new HashMap<>();
-		if (isAssertionGroupsValid(vrConfig.getGroupsList(), responseMap)) {
-			// Queue incoming validation request
-			queueManager.queueValidationRequest(vrConfig, responseMap);
-			URI uri = createResultURI(runId, storageLocation, uriComponentsBuilder);
-			LOGGER.info("RVF result url: {}", uri.toURL());
-			if (responseMap.containsKey("failureMessage")) {
-				return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-			}
-			return ResponseEntity.created(uri).body(responseMap);
-		} else {
-			return new ResponseEntity<>(HttpStatus.PRECONDITION_FAILED);
+		// Queue incoming validation request
+		queueManager.queueValidationRequest(vrConfig, responseMap);
+		URI uri = createResultURI(runId, storageLocation, uriComponentsBuilder);
+		LOGGER.info("RVF result url: {}", uri.toURL());
+		if (responseMap.containsKey("failureMessage")) {
+			return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
 		}
+		return ResponseEntity.created(uri).body(responseMap);
+	}
+
+	/**
+	 * Null when every requested group exists in the corpus this run will execute, otherwise the
+	 * refusal: 412 naming what was asked for and what exists, or 400 when the run's pinned packs
+	 * cannot be resolved, so no corpus exists to check against.
+	 *
+	 * <p>Against the run's OWN corpus, pins included, because a pinned pack may declare the group
+	 * the run asks for. The 412 carries its message in the body: it used to arrive empty, and "412
+	 * and no explanation" cost a pipeline more than one investigation.
+	 */
+	private ResponseEntity<Map<String, String>> refuseUnknownGroups(ValidationRunConfig vrConfig) {
+		final Map<String, String> responseMap = new HashMap<>();
+		try {
+			if (isAssertionGroupsValid(vrConfig.getGroupsList(), vrConfig.getAssertionPacks(), responseMap)) {
+				return null;
+			}
+		} catch (IOException | DuckStorePacks.ConflictException e) {
+			LOGGER.warn("Pinned assertion packs {} could not be resolved: {}", vrConfig.getAssertionPacks(), e.getMessage());
+			return ResponseEntity.badRequest().body(Map.of("failureMessage", "The pinned assertion packs "
+					+ vrConfig.getAssertionPacks() + " could not be resolved, so the assertion groups this run "
+					+ "asks for cannot be checked: " + e.getMessage()));
+		}
+		return ResponseEntity.status(HttpStatus.PRECONDITION_FAILED).body(responseMap);
 	}
 		
 	private static String invalidRunChannelMessage(final String runChannel) {
@@ -414,15 +439,15 @@ public class TestUploadFileController {
 				+ " letter or digit, up to 64 characters.";
 	}
 
-	private boolean isAssertionGroupsValid(List<String> validationGroups,
-			Map<String, String> responseMap) {
+	private boolean isAssertionGroupsValid(List<String> validationGroups, List<String> assertionPacks,
+			Map<String, String> responseMap) throws IOException {
 		// check assertion groups
 
 		if (CollectionUtils.isEmpty(validationGroups) || ValidationRunner.EMPTY_TEST_ASSERTION_GROUPS.equals(validationGroups)) {
 			return true;
 		}
 
-		List<AssertionGroup> groups = assertionService.getAssertionGroupsByNames(validationGroups);
+		List<AssertionGroup> groups = assertionService.getAssertionGroupsByNames(validationGroups, assertionPacks);
 		if (groups.size() != validationGroups.size()) {
 			final List<String> found = new ArrayList<>();
 			for (final AssertionGroup group : groups) {

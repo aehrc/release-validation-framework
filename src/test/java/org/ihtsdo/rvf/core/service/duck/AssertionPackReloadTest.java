@@ -520,6 +520,62 @@ class AssertionPackReloadTest {
 	}
 
 	/**
+	 * The index as GitHub serves a file on a branch, beside a pack served as a
+	 * release asset - each answering only the Accept header the real API
+	 * answers with bytes.
+	 *
+	 * <p>The index used to be a release asset, and re-uploading an asset
+	 * allocates a new id, so the configured URL died on every publish. A file
+	 * on a branch keeps its URL, but the contents API wants
+	 * {@code application/vnd.github.raw}: octet-stream is a 415, and no Accept
+	 * at all is the file's metadata. The asset wants octet-stream alone. One
+	 * fetcher reads both, so getting either wrong fails here.
+	 */
+	@Test
+	void anIndexOnABranchResolvesAPackThatIsAReleaseAsset(@TempDir Path dir) throws Exception {
+		String pack = store(UUID_PACK, "pack.sql", MACRO);
+		byte[] packBytes = pack.getBytes(StandardCharsets.UTF_8);
+		String base = "http://127.0.0.1:" + server.getAddress().getPort();
+		String assetPath = "/repos/aehrc/rvf/releases/assets/898862373";
+		byte[] indexBytes = """
+				{"formatVersion": 1, "channel": "amtv4",
+				 "versions": [{"version": "2026.09.2", "uri": "%s", "sha256": "sha256:%s"}]}
+				""".formatted(base + assetPath, sha256(pack)).getBytes(StandardCharsets.UTF_8);
+		byte[] metadata = "{\"name\": \"described, not served\"}".getBytes(StandardCharsets.UTF_8);
+
+		server.createContext("/repos/aehrc/rvf/contents/amtv4-index.json", exchange -> {
+			String accept = exchange.getRequestHeaders().getFirst("Accept");
+			boolean raw = "application/vnd.github.raw".equals(accept)
+					&& "ref=pack-index".equals(exchange.getRequestURI().getRawQuery());
+			int code = "application/octet-stream".equals(accept) ? 415 : 200;
+			byte[] body = raw ? indexBytes : metadata;
+			exchange.sendResponseHeaders(code, code == 200 ? body.length : -1);
+			if (code == 200) {
+				try (OutputStream out = exchange.getResponseBody()) {
+					out.write(body);
+				}
+			}
+			exchange.close();
+		});
+		server.createContext(assetPath, exchange -> {
+			boolean octets = "application/octet-stream".equals(exchange.getRequestHeaders().getFirst("Accept"));
+			byte[] body = octets ? packBytes : metadata;
+			exchange.sendResponseHeaders(200, body.length);
+			try (OutputStream out = exchange.getResponseBody()) {
+				out.write(body);
+			}
+			exchange.close();
+		});
+		DuckAssertionService service = serviceWith(dir, null, "name=amtv4;index=" + base
+				+ "/repos/aehrc/rvf/contents/amtv4-index.json?ref=pack-index;packs=amtv4");
+
+		DuckAssertionService.Corpus corpus = service.corpusFor(List.of("amtv4@2026.09.2"));
+
+		assertEquals(2, corpus.source().findAll().size(), "base plus the version the index named");
+		assertEquals("sha256:" + sha256(pack), corpus.packs().get(0).digest());
+	}
+
+	/**
 	 * A configured full spec still works, with or without channels configured.
 	 * Only the deployment's own rvf.assertion.packs may carry one; a run may not
 	 * (DuckPerRunPinsTest).
@@ -535,5 +591,92 @@ class AssertionPackReloadTest {
 
 		assertEquals(2, service.findAll().size(),
 				"a pin carrying its own uri and digest never touches the index");
+	}
+
+	// ---- groups a pack declares
+
+	/** A pack whose one assertion is keyworded {@code amtv4}, declaring these groups. */
+	private static String groupedStore(String groups) {
+		return store(UUID_PACK, "pack.sql", MACRO)
+				.replace("\"keywords\": \"component-centric-validation\"", "\"keywords\": \"amtv4\"")
+				.replace(" \"assertions\": {", " \"groups\": " + groups + ",\n \"assertions\": {");
+	}
+
+	private static final String AMT_GROUP = "[{\"name\": \"amtv4\", \"includeStandaloneCategories\": \"amtv4\"}]";
+
+	private static List<String> names(List<org.ihtsdo.rvf.core.data.model.AssertionGroup> groups) {
+		return groups.stream().map(org.ihtsdo.rvf.core.data.model.AssertionGroup::getName).toList();
+	}
+
+	@Test
+	void aPinnedPackServesTheGroupItDeclaresBesideTheCorpusGroups(@TempDir Path dir) throws Exception {
+		// The 2026-09-17 rollback, reproduced and fixed: the pack's assertions
+		// loaded with the right digests and no group named them, because groups
+		// came only from the corpus's groups.xml, which knows nothing of amtv4.
+		String pack = groupedStore(AMT_GROUP);
+		serve(pack);
+		DuckAssertionService service = serviceWith(dir, spec(sha256(pack)));
+
+		var amt = service.getAssertionGroupByName("amtv4");
+		assertTrue(amt != null, "the group the pack declares exists");
+		assertEquals(1, amt.getAssertions().size());
+		assertEquals(UUID_PACK, amt.getAssertions().iterator().next().getUuid().toString());
+		assertEquals(UUID_BASE, service.getAssertionGroupByName("component-centric-validation")
+				.getAssertions().iterator().next().getUuid().toString(), "and the corpus's groups still resolve");
+		assertEquals(List.of("component-centric-validation", "amtv4"), names(service.getAllAssertionGroups()));
+		assertEquals(List.of("component-centric-validation", "amtv4"), names(service.getAssertionGroupsByNames(
+				List.of("component-centric-validation", "amtv4"))), "what the submission check asks");
+	}
+
+	@Test
+	void aPackRedefiningACorpusGroupIsRefusedAndNothingChanges(@TempDir Path dir) throws Exception {
+		// The corpus's groups are the base's, so a pack may add to them but not
+		// change one - here, widening it to pull its own assertions into every
+		// run that asks for the international group.
+		String pack = groupedStore("[{\"name\": \"component-centric-validation\", "
+				+ "\"includeStandaloneCategories\": \"component-centric-validation,amtv4\"}]");
+		serve(pack);
+		DuckAssertionService service = serviceWith(dir, null);
+		assertEquals(1, service.findAll().size(), "serving the corpus alone");
+
+		DuckAssertionService refreshing = serviceWith(dir, spec(sha256(pack)));
+		var conflict = assertThrows(DuckStorePacks.ConflictException.class, refreshing::refreshConfiguredPacks);
+		assertTrue(conflict.getMessage().contains("group component-centric-validation is defined differently"),
+				conflict.getMessage());
+		assertEquals(1, service.findAll().size());
+	}
+
+	@Test
+	void aDeclaredGroupThatSelectsNothingIsFoundNotRefused(@TempDir Path dir) throws Exception {
+		// loinc-authoring in the real groups.xml has no rule at all. MySQL creates
+		// it and accepts a run naming it; the DuckDB engine answered 412.
+		DuckAssertionService service = serviceWith(dir, null);
+		Files.writeString(dir.resolve("groups.xml"), """
+				<assertionGroupingStrategy>
+				 <group name="component-centric-validation" includeStandaloneCategories="component-centric-validation"/>
+				 <group name="loinc-authoring" />
+				</assertionGroupingStrategy>
+				""");
+
+		var empty = service.getAssertionGroupByName("loinc-authoring");
+		assertTrue(empty != null, "declared, so it exists");
+		assertTrue(empty.getAssertions().isEmpty());
+		assertEquals(null, service.getAssertionGroupByName("no-such-group"), "undeclared is still unknown");
+	}
+
+	@Test
+	void aRunIsCheckedAgainstTheGroupsItsOwnPinsDeclare(@TempDir Path dir) throws Exception {
+		// The serving corpus has no amtv4. A run pinning amtv4 executes a corpus
+		// that does, so the submission check has to ask THAT corpus.
+		String pack = groupedStore(AMT_GROUP);
+		serve(pack);
+		serveIndex(index("amtv4", "2026.09.2", "sha256:" + sha256(pack)));
+		DuckAssertionService service = serviceWith(dir, null, channel());
+
+		assertTrue(service.getAssertionGroupsByNames(List.of("amtv4"), List.of()).isEmpty(),
+				"no pins: the serving corpus, which has no amtv4");
+		assertEquals(List.of("amtv4"), names(service.getAssertionGroupsByNames(
+				List.of("amtv4"), List.of("amtv4@2026.09.2"))));
+		assertTrue(service.getAssertionGroupByName("amtv4") == null, "and what is serving is unchanged");
 	}
 }

@@ -5,6 +5,7 @@ import org.ihtsdo.rvf.core.data.model.AssertionGroup;
 import org.ihtsdo.rvf.core.data.model.AssertionTest;
 import org.ihtsdo.rvf.core.data.model.Test;
 
+import java.io.IOException;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
@@ -54,6 +55,17 @@ public interface AssertionService {
 	AssertionGroup getAssertionGroupByName(String groupName);
 
 	List<AssertionGroup> getAssertionGroupsByNames(List<String> groupNames);
+
+	/**
+	 * The requested groups as a run pinning {@code assertionPacks} would see them. An engine
+	 * without assertion packs has one corpus and ignores the pins.
+	 *
+	 * @throws IOException if the pinned packs cannot be resolved
+	 */
+	default List<AssertionGroup> getAssertionGroupsByNames(List<String> groupNames,
+			List<String> assertionPacks) throws IOException {
+		return getAssertionGroupsByNames(groupNames);
+	}
 
 	List<AssertionGroup> getAllAssertionGroups();
 
